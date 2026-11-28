@@ -555,6 +555,60 @@ public class SessionTraceCorpusTests
             },
             Metered: true),
 
+        // Scheduled mode, recorded 2026-11-28. Here the car chooses the operating point and the station
+        // only bounds it: the same two stations now put a DischargingSchedule beside the charging one
+        // in the tuple ([V2G20-1319]), and the car decides to give back inside it ([V2G20-1547],
+        // [V2G20-1559]). Granted once, at PowerDeliveryReq, as the smaller of what the car wants and the
+        // slot active then. The EVPowerProfile follows the discharging schedule with negative entries
+        // (NOTE 2 to [V2G20-1010]). DC asks for a negative EVTargetCurrent, AC reports a negative
+        // EVPresentActivePower, and in both the meter's discharge register rises.
+
+        new("iso20-dc-eim-bpt-sched-discharge", "iso15118-20", "dc",
+            "-20 DC, EIM, bidirectional in Scheduled mode, at a station that offers a DischargingSchedule " +
+            "of -40 kW: the car gives back 20 kW inside it, so its EVPowerProfile is negative, it asks " +
+            "for -50 A in every charge loop, and the meter's discharge register rises.",
+            async (stream, clock, ct) =>
+            {
+                await SapHandshake.RunEvccSideAsync(stream, ProtocolVariant.Iso15118_20, ct, PowerMode.Dc);
+                await new Evcc20Dc(stream, clock, new ImmediateAsyncDelay(),
+                                   LoopbackTimeouts.PerMessage)
+                          { PreferBidirectionalService = true, ScheduledDischargePowerW = 20_000 }.RunAsync(ct);
+            },
+            async (stream, clock, backend, ct) =>
+            {
+                await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_20, ct, PowerMode.Dc);
+                await new Secc20Dc(SeccSequenceTimeout, clock)
+                          { FixedSessionId     = RecordedSessionId,
+                            FixedGenChallenge  = RecordedGenChallenge,
+                            InstalledMeter     = Meter(clock),
+                            DischargeCurrent_A = 100,
+                            Backend            = backend }.RunAsync(stream, ct);
+            },
+            Metered: true),
+
+        new("iso20-ac-eim-bpt-sched-discharge", "iso15118-20", "ac",
+            "-20 AC, EIM, bidirectional in Scheduled mode, at a station that offers a DischargingSchedule " +
+            "of -11 kW: the car gives back 5 kW inside it, so its EVPowerProfile is negative, it reports " +
+            "-5 kW as its EVPresentActivePower in every charge loop, and the meter's discharge register rises.",
+            async (stream, clock, ct) =>
+            {
+                await SapHandshake.RunEvccSideAsync(stream, ProtocolVariant.Iso15118_20, ct, PowerMode.Ac);
+                await new Evcc20Ac(stream, clock, new ImmediateAsyncDelay(),
+                                   LoopbackTimeouts.PerMessage)
+                          { PreferBidirectionalService = true, ScheduledDischargePowerW = 5_000 }.RunAsync(ct);
+            },
+            async (stream, clock, backend, ct) =>
+            {
+                await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_20, ct, PowerMode.Ac);
+                await new Secc20Ac(SeccSequenceTimeout, clock)
+                          { FixedSessionId    = RecordedSessionId,
+                            FixedGenChallenge = RecordedGenChallenge,
+                            InstalledMeter    = Meter(clock),
+                            DischargePowerW   = 11_000,
+                            Backend           = backend }.RunAsync(stream, ct);
+            },
+            Metered: true),
+
         // ── the multi-protocol offer ──────────────────────────────────────
         //
         // Both protocols in ONE SupportedAppProtocol request, the state machine chosen after the
@@ -1799,7 +1853,8 @@ public class SessionTraceCorpusTests
     [Test]
     public void EveryRecordedMeterReadingVerifies(
         [Values("iso2-ac-eim-meter", "iso2-ac-pnc-meter", "iso2-ac-pnc-meter-norecord", "iso20-dc-eim-meter", "iso20-dc-eim-meter-deviation", "iso20-dc-pnc-meterconfirm",
-                "iso20-dc-eim-bpt-discharge", "iso20-ac-eim-bpt-discharge")] string name)
+                "iso20-dc-eim-bpt-discharge", "iso20-ac-eim-bpt-discharge",
+                "iso20-dc-eim-bpt-sched-discharge", "iso20-ac-eim-bpt-sched-discharge")] string name)
     {
 
         var trace   = SessionTrace.ReadFrom(TracePath(name));
@@ -2160,7 +2215,8 @@ public class SessionTraceCorpusTests
     /// </remarks>
     [Test]
     public void TheStationDischargesAndTheMeterSignsWhatWentBack(
-        [Values("iso20-dc-eim-bpt-discharge", "iso20-ac-eim-bpt-discharge")] string name)
+        [Values("iso20-dc-eim-bpt-discharge", "iso20-ac-eim-bpt-discharge",
+                "iso20-dc-eim-bpt-sched-discharge", "iso20-ac-eim-bpt-sched-discharge")] string name)
     {
 
         var trace = SessionTrace.ReadFrom(TracePath(name));
@@ -2193,17 +2249,21 @@ public class SessionTraceCorpusTests
                 else
                 {
                     var ac  = (Ac20Msg.AC_ChargeLoopRes) response;
-                    var ask = (Ac20Msg.Dynamic_AC_CLResControlModeType) ac.CLResControlMode;
-                    Assert.That(Amount(ask.EVSETargetActivePower.Value, ask.EVSETargetActivePower.Exponent), Is.Negative,
-                                $"loop {i + 1}: the station does not ask for energy back");
 
-                    // The vehicle follows from the loop after the first ask on.
-                    var said = ((Ac20Msg.Dynamic_AC_CLReqControlModeType) ((Ac20Msg.AC_ChargeLoopReq) request).CLReqControlMode)
-                                   .EVPresentActivePower;
-                    if (i > 0)
-                        Assert.That(Amount(said.Value, said.Exponent), Is.EqualTo(Amount(ask.EVSETargetActivePower.Value,
-                                                                                          ask.EVSETargetActivePower.Exponent)),
-                                    $"loop {i + 1}: the vehicle did not follow the station's ask ([V2G20-1825])");
+                    // Dynamic: the station asks, and the vehicle follows from the loop after the first ask on.
+                    // Scheduled: nobody asks, the vehicle chose (InScheduledModeTheCarGivesBackInsideTheSchedule).
+                    if (ac.CLResControlMode is Ac20Msg.Dynamic_AC_CLResControlModeType ask)
+                    {
+                        Assert.That(Amount(ask.EVSETargetActivePower.Value, ask.EVSETargetActivePower.Exponent), Is.Negative,
+                                    $"loop {i + 1}: the station does not ask for energy back");
+
+                        var said = ((Ac20Msg.Dynamic_AC_CLReqControlModeType) ((Ac20Msg.AC_ChargeLoopReq) request).CLReqControlMode)
+                                       .EVPresentActivePower;
+                        if (i > 0)
+                            Assert.That(Amount(said.Value, said.Exponent), Is.EqualTo(Amount(ask.EVSETargetActivePower.Value,
+                                                                                              ask.EVSETargetActivePower.Exponent)),
+                                        $"loop {i + 1}: the vehicle did not follow the station's ask ([V2G20-1825])");
+                    }
 
                     var m = ac.MeterInfo!;
                     reading = (m.MeterID, m.ChargedEnergyReadingWh, m.BPT_DischargedEnergyReadingWh, m.MeterSignature,
@@ -2224,6 +2284,81 @@ public class SessionTraceCorpusTests
 
             Assert.That(discharged, Is.Ordered.Ascending, "the discharge register went backwards");
             Assert.That(discharged[^1], Is.GreaterThan(0), "nothing was discharged");
+        });
+
+    }
+
+    /// <summary>
+    /// In the two Scheduled discharge sessions the car, not the station, decides to give back, and does so
+    /// inside the <c>DischargingSchedule</c> the station offered.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The station's half: the tuple carries a discharging schedule beside the charging one
+    /// (`[V2G20-1319]`), every slot of it at or below zero (`[V2G20-1035]`), with a price schedule
+    /// (`[V2G20-2176]`).
+    /// </para>
+    /// <para>
+    /// The car's half: every <c>EVPowerProfile</c> entry in <c>PowerDeliveryReq(Start)</c> is negative and
+    /// no larger in size than the slot it falls in (`[V2G20-1559]`, NOTE 2 to `[V2G20-1010]`), and every
+    /// charge loop asks for exactly the granted discharge: −50 A at the DC loop's 400 V for 20 kW, and an
+    /// <c>EVPresentActivePower</c> of −5 kW over AC. These are the figures the Kotlin and Swift cars replay.
+    /// </para>
+    /// </remarks>
+    [Test]
+    public void InScheduledModeTheCarGivesBackInsideTheSchedule(
+        [Values("iso20-dc-eim-bpt-sched-discharge", "iso20-ac-eim-bpt-sched-discharge")] string name)
+    {
+
+        var trace = SessionTrace.ReadFrom(TracePath(name));
+        var dc    = name.Contains("-dc-");
+
+        static double Amount(short value, sbyte exponent) => value * Math.Pow(10, exponent);
+
+        var scheduleRes = (Common20Msg.ScheduleExchangeRes) SignedFrame.DecodeWithSet(
+                              trace.Exchanges.Single(e => e.Response.Message == "ScheduleExchangeRes").Response.Bytes).Message;
+        var tuple       = scheduleRes.Scheduled_SEResControlMode!.ScheduleTuple.First();
+
+        var start       = trace.Exchanges.Where(e => e.Request.Message == "PowerDeliveryReq")
+                               .Select(e => (Common20Msg.PowerDeliveryReq) SignedFrame.DecodeWithSet(e.Request.Bytes).Message)
+                               .First(r => r.ChargeProgress == Common20Msg.ChargeProgress.Start);
+
+        var loops       = trace.Exchanges.Where(e => e.Request.Message is "DC_ChargeLoopReq" or "AC_ChargeLoopReq").ToList();
+
+        Assert.Multiple(() =>
+        {
+
+            Assert.That(tuple.DischargingSchedule, Is.Not.Null, "the station offered no DischargingSchedule");
+            var slots = tuple.DischargingSchedule!.PowerSchedule.PowerScheduleEntries.PowerScheduleEntry;
+            Assert.That(slots.Select(s => Amount(s.Power.Value, s.Power.Exponent)), Is.All.LessThanOrEqualTo(0.0),
+                        "a DischargingSchedule slot above zero ([V2G20-1035])");
+            Assert.That(tuple.DischargingSchedule.PriceLevelSchedule ?? (object?) tuple.DischargingSchedule.AbsolutePriceSchedule,
+                        Is.Not.Null, "a DischargingSchedule without a price schedule ([V2G20-2176])");
+
+            var bound   = Amount(slots[0].Power.Value, slots[0].Power.Exponent);
+            var entries = start.EVPowerProfile!.EVPowerProfileEntries.EVPowerProfileEntry
+                               .Select(e => Amount(e.Power.Value, e.Power.Exponent)).ToList();
+            Assert.That(entries, Is.All.Negative, "the EVPowerProfile does not give back");
+            Assert.That(entries, Is.All.GreaterThanOrEqualTo(bound), "the EVPowerProfile undercuts the DischargingSchedule ([V2G20-1559])");
+            Assert.That(entries[0], Is.EqualTo(dc ? -20_000 : -5_000), "the profile does not project the granted discharge");
+
+            Assert.That(loops, Has.Count.EqualTo(3), "three charge loops, as in every -20 session of the corpus");
+            foreach (var loop in loops)
+            {
+                var request = SignedFrame.DecodeWithSet(loop.Request.Bytes).Message;
+                var asked   = dc
+                    ? ((Dc20Msg.BPT_Scheduled_DC_CLReqControlModeType) ((Dc20Msg.DC_ChargeLoopReq) request).CLReqControlMode).EVTargetCurrent
+                    : null;
+                if (dc)
+                    Assert.That(Amount(asked!.Value, asked.Exponent), Is.EqualTo(-50), $"exchange {loop.Index}: EVTargetCurrent");
+                else
+                {
+                    var said = ((Ac20Msg.BPT_Scheduled_AC_CLReqControlModeType) ((Ac20Msg.AC_ChargeLoopReq) request).CLReqControlMode)
+                                   .EVPresentActivePower;
+                    Assert.That(Amount(said.Value, said.Exponent), Is.EqualTo(-5_000), $"exchange {loop.Index}: EVPresentActivePower");
+                }
+            }
+
         });
 
     }
@@ -2299,7 +2434,8 @@ public class SessionTraceCorpusTests
     [Test]
     public void EveryDischargeLimitOnTheWireIsNegative(
         [Values("iso20-dc-eim-bpt", "iso20-dc-eim-bpt-dynamic", "iso20-ac-eim-bpt", "iso20-ac-eim-bpt-dynamic",
-                "iso20-dc-eim-bpt-discharge", "iso20-ac-eim-bpt-discharge")] string name)
+                "iso20-dc-eim-bpt-discharge", "iso20-ac-eim-bpt-discharge",
+                "iso20-dc-eim-bpt-sched-discharge", "iso20-ac-eim-bpt-sched-discharge")] string name)
     {
 
         var trace    = SessionTrace.ReadFrom(TracePath(name));
@@ -2376,7 +2512,8 @@ public class SessionTraceCorpusTests
     [Test]
     public async Task TheBackendRecordCarriesTheSameSignedValuesTheCarSaw(
         [Values("iso2-ac-eim-meter", "iso2-ac-pnc-meter", "iso20-dc-eim-meter", "iso20-dc-eim-meter-deviation", "iso20-dc-pnc-meterconfirm",
-                "iso20-dc-eim-bpt-discharge", "iso20-ac-eim-bpt-discharge")] string name)
+                "iso20-dc-eim-bpt-discharge", "iso20-ac-eim-bpt-discharge",
+                "iso20-dc-eim-bpt-sched-discharge", "iso20-ac-eim-bpt-sched-discharge")] string name)
     {
 
         var (trace, ocpp) = await RecordWithBackendAsync(Scenarios.Single(s => s.Name == name));

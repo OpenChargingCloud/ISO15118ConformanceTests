@@ -247,7 +247,7 @@ The honest backlog. No counterparty defect in the way, no missing capability on 
   - Still not covered against anybody: Scheduled-mode discharge, and an AC car of theirs that follows a
     target.
 - **Scheduled-mode discharge.** ~~Untested~~ **In the stack and in loopback since 2026-11-28
-  (WWCP_ISO15118#64); not yet in the corpus, the ports, or against anybody.**
+  (WWCP_ISO15118#64), and recorded and ported the same day; not yet against anybody.**
   - **What exists.** In a bidirectional Scheduled session our stations put a `DischargingSchedule` beside
     the charging one in the tuple (`[V2G20-1319]`): one hour at minus `Secc20Dc.DischargeCurrent_A` × 400 V
     or `Secc20Ac.DischargePowerW`, with a flat `PriceLevelSchedule` (`[V2G20-2176]`, `[V2G20-2168]`).
@@ -259,9 +259,17 @@ The honest backlog. No counterparty defect in the way, no missing capability on 
   - **A hole it closed.** `Secc20Dc` had served any negative Scheduled `EVTargetCurrent` as asked, BPT or
     not, at a station that had offered nothing. Now it serves one only inside an offered schedule, and
     as zero otherwise.
-  - **Open, ours:** a recorded trace (`iso20-*-eim-bpt-sched-discharge`). It needs the Kotlin and
-    Swift cars to give back in Scheduled mode too, because the ports replay the corpus, and it means
-    regenerating `Bridge.events.json` and the OCPP record.
+  - ~~**Open, ours:** a recorded trace.~~ **Recorded 2026-11-28** as `iso20-dc-eim-bpt-sched-discharge`
+    and `iso20-ac-eim-bpt-sched-discharge`: the stations of the Dynamic discharge traces (100 A at
+    400 V, 11 kW) offer −40 kW and −11 kW, and the car gives back 20 kW and 5 kW inside them. So the
+    profile is negative, DC asks for −50 A in every loop, AC reports −5 kW, and the meter's discharge
+    register rises and is signed over both registers. `InScheduledModeTheCarGivesBackInsideTheSchedule`
+    holds the offer and the car's figures to the wire. The Kotlin and Swift cars give back the same
+    way (`scheduledDischargePowerW`) and replay both traces byte for byte. Their count matches the
+    station's registers at −999 Wh and −249 Wh. Without the discharge the replay diverges at
+    `PowerDeliveryReq`, and with the setpoint port taken out at the first charge loop. The OCPP
+    record and `Bridge.events.json` grow by these two sessions only, and every other trace is
+    byte-unchanged. Swift runs only on macOS CI.
   - **Open, against a counterparty:** EVerest's station would have to offer a `DischargingSchedule`, and
     their SIL car would have to choose one. Neither has been looked at.
 
@@ -1111,8 +1119,8 @@ open from the 2026-08-08 EVerest run until the requirement text settled it, and 
   the parts only a person can do. This is the largest single block of finished work waiting on a human,
   and by a wide margin. *Ours to fix* is empty again: the one item the discharge run against EVerest
   left, our car's battery past empty, is fixed. *Open questions about our own stack* has none again. *Untested, nothing
-  stopping us* holds only Scheduled-mode discharge, now in the stack and in loopback but not yet in the
-  corpus, the ports or against a counterparty (counted 2026-11-28).
+  stopping us* holds only Scheduled-mode discharge. It is now in the stack, in loopback, in the
+  corpus and in the ports, but not yet against a counterparty (counted 2026-11-28).
   <br>**The EVerest ones are now reproduced against the release, not only read in it.** On 2026-11-27
   every still-present finding that a session can reach was driven on the wire against 2026.10.0. That
   covers client-auth §1 and §2, trust-anchor, `isomux` §1 and §2, meter-info, sequence-timeout,
