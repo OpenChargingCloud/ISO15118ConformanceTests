@@ -1,0 +1,271 @@
+2026-11-28 23:15:33.302843 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Manager state transition: Idle -> Initializing
+2026-11-28 23:15:33.309945 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m:   [0;1;35;95m_[0;1;31;91m__[0;1;33;93m__[0;1;32;92m__[0;1;36;96m_[0m      [0;1;31;91m_[0;1;33;93m_[0m                [0;1;36;96m_[0m   
+2026-11-28 23:15:33.309990 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m:  [0;1;31;91m|[0m  [0;1;33;93m_[0;1;32;92m__[0;1;36;96m_\[0m [0;1;34;94m\[0m    [0;1;33;93m/[0m [0;1;32;92m/[0m               [0;1;34;94m|[0m [0;1;35;95m|[0m
+2026-11-28 23:15:33.309996 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m:  [0;1;33;93m|[0m [0;1;32;92m|_[0;1;36;96m_[0m   [0;1;35;95m\[0m [0;1;31;91m\[0m  [0;1;33;93m/[0m [0;1;32;92m/[0;1;36;96m__[0m [0;1;34;94m_[0m [0;1;35;95m_[0;1;31;91m_[0m [0;1;33;93m__[0;1;32;92m_[0m  [0;1;36;96m_[0;1;34;94m__[0;1;35;95m|[0m [0;1;31;91m|_[0m
+2026-11-28 23:15:33.310001 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m:  [0;1;32;92m|[0m  [0;1;36;96m_[0;1;34;94m_|[0m   [0;1;31;91m\[0m [0;1;33;93m\[0;1;32;92m/[0m [0;1;36;96m/[0m [0;1;34;94m_[0m [0;1;35;95m\[0m [0;1;31;91m'_[0;1;33;93m_/[0m [0;1;32;92m_[0m [0;1;36;96m\[0;1;34;94m/[0m [0;1;35;95m__[0;1;31;91m|[0m [0;1;33;93m__[0;1;32;92m|[0m
+2026-11-28 23:15:33.310006 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m:  [0;1;36;96m|[0m [0;1;34;94m|_[0;1;35;95m__[0;1;31;91m_[0m   [0;1;32;92m\[0m  [0;1;36;96m/[0m  [0;1;35;95m__[0;1;31;91m/[0m [0;1;33;93m|[0m [0;1;32;92m|[0m  [0;1;36;96m_[0;1;34;94m_/[0;1;35;95m\_[0;1;31;91m_[0m [0;1;33;93m\[0m [0;1;32;92m|_[0m
+2026-11-28 23:15:33.310011 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m:  [0;1;34;94m|_[0;1;35;95m__[0;1;31;91m__[0;1;33;93m_|[0m   [0;1;36;96m\[0;1;34;94m/[0m [0;1;35;95m\_[0;1;31;91m__[0;1;33;93m|_[0;1;32;92m|[0m  [0;1;36;96m\[0;1;34;94m__[0;1;35;95m_|[0;1;31;91m|_[0;1;33;93m__[0;1;32;92m/\[0;1;36;96m__[0;1;34;94m|[0m
+2026-11-28 23:15:33.310016 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: 
+2026-11-28 23:15:33.310022 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: everest-framework 0.26.0-dev 2026.10.0
+2026-11-28 23:15:33.310027 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: everest-core 2026.10.0-dev 2026.10.0
+2026-11-28 23:15:33.310032 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: 
+2026-11-28 23:15:33.310038 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Using MQTT broker localhost:1883
+2026-11-28 23:15:33.310754 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Migration files to apply:
+2026-11-28 23:15:33.310774 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Migration file [up] version 1, path: /home/ahzf/everest/dist-2610/share/everest/migrations/1_up-initial.sql
+2026-11-28 23:15:33.310784 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Migration file [up] version 2, path: /home/ahzf/everest/dist-2610/share/everest/migrations/2_up-forward-exceptions.sql
+2026-11-28 23:15:33.310790 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Migration file [up] version 3, path: /home/ahzf/everest/dist-2610/share/everest/migrations/3_up-access_config.sql
+2026-11-28 23:15:33.310795 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Migration file [up] version 4, path: /home/ahzf/everest/dist-2610/share/everest/migrations/4_up-multi_config.sql
+2026-11-28 23:15:33.315602 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Database not initialized, seeding from YAML config file: "/home/ahzf/everest/configs-2610/config-mux-fwd2610.yaml"
+2026-11-28 23:15:33.328825 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Loading config file at: /home/ahzf/everest/configs-2610/config-mux-fwd2610.yaml
+2026-11-28 23:15:33.511811 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module configs written to database successfully
+2026-11-28 23:15:33.533070 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Loading module configs from pre-loaded database configuration
+2026-11-28 23:15:33.714083 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Loading module configs from pre-loaded database configuration
+2026-11-28 23:15:33.888193 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Loading module configs from pre-loaded database configuration
+2026-11-28 23:15:34.060481 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Config loading completed in 185ms
+2026-11-28 23:15:34.061586 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Manager state transition: Initializing -> StartingModules
+2026-11-28 23:15:34.061967 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Starting 19 modules
+2026-11-28 23:15:36.436245 [[1;33mWARN[0m] [1;32mev_api:EvAPI   [0m [1;36mvoid module::EvAPI::init()[0m [1;30m:[0m[1;32m[0m: DEPRECATED MODULE
+  component       : EvAPI
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : none, the module is removed without a replacement
+2026-11-28 23:15:36.437690 [[1;37mINFO[0m] [1;32mev_api:EvAPI   [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mev_api[0m initialized [2334ms]
+2026-11-28 23:15:36.440235 [[1;37mINFO[0m] [1;32merror_history:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Using database at "/tmp/error_history.db"
+2026-11-28 23:15:36.440389 [[1;37mINFO[0m] [1;32merror_history:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Checking database
+2026-11-28 23:15:36.441342 [[1;37mINFO[0m] [1;32mgrid_connection[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mgrid_connection_point[0m initialized [2330ms]
+2026-11-28 23:15:36.444234 [[1;37mINFO[0m] [1;32merror_history:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34merror_history[0m initialized [2349ms]
+2026-11-28 23:15:36.445273 [[1;37mINFO[0m] [1;32menergy_manager:[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34menergy_manager[0m initialized [2349ms]
+2026-11-28 23:15:36.447366 [[1;33mWARN[0m] [1;32mapi:API        [0m [1;36mvoid module::API::init()[0m [1;30m:[0m[1;32m[0m: DEPRECATED MODULE
+  component       : API
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : use the EVerest API modules (evse_manager_consumer_API and others)
+2026-11-28 23:15:36.449039 [[1;37mINFO[0m] [1;32mapi:API        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mapi[0m initialized [2359ms]
+2026-11-28 23:15:36.450127 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mevse_security[0m initialized [2341ms]
+2026-11-28 23:15:36.472757 [[1;37mINFO[0m] [1;32mimd:IMDSimulato[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mimd[0m initialized [2359ms]
+2026-11-28 23:15:36.473624 [[1;37mINFO[0m] [1;32mpowersupply_dc:[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mpowersupply_dc[0m initialized [2341ms]
+2026-11-28 23:15:36.476625 [[1;37mINFO[0m] [1;32mslac:SlacSimula[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mslac[0m initialized [2344ms]
+2026-11-28 23:15:36.481359 [[1;37mINFO[0m] [1;32mauth:Auth      [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mauth[0m initialized [2387ms]
+2026-11-28 23:15:36.484001 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mev_manager[0m initialized [2381ms]
+2026-11-28 23:15:36.484802 [[1;33mWARN[0m] [1;32miso_mux:IsoMux [0m [1;36mvoid module::IsoMux::init()[0m [1;30m:[0m[1;32m[0m: DEPRECATED MODULE
+  component       : IsoMux
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : Migrate from EvseV2G and IsoMux to Evse15118D20
+2026-11-28 23:15:36.488996 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34miso_mux[0m initialized [2356ms]
+2026-11-28 23:15:36.493250 [[1;37mINFO[0m] [1;32miso15118_car:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34miso15118_car[0m initialized [2375ms]
+2026-11-28 23:15:36.495737 [[1;37mINFO[0m] [1;32miso15118_20:Evs[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34miso15118_20[0m initialized [2380ms]
+2026-11-28 23:15:36.500365 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mevse_manager[0m initialized [2397ms]
+2026-11-28 23:15:36.528825 [[1;33mWARN[0m] [1;32miso15118_2:Evse[0m [1;36mvoid module::EvseV2G::init()[0m [1;30m:[0m[1;32m[0m: DEPRECATED MODULE
+  component       : EvseV2G
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : Migrate from EvseV2G and IsoMux to Evse15118D20
+2026-11-28 23:15:36.529612 [[1;37mINFO[0m] [1;32miso15118_2:Evse[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34miso15118_2[0m initialized [2412ms]
+2026-11-28 23:15:36.529858 [[1;37mINFO[0m] [1;32mtoken_validator[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mtoken_validator[0m initialized [2391ms]
+2026-11-28 23:15:36.532226 [[1;37mINFO[0m] [1;32mtoken_provider:[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mtoken_provider[0m initialized [2395ms]
+2026-11-28 23:15:36.535198 [[1;37mINFO[0m] [1;32myeti_driver:Yet[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34myeti_driver[0m initialized [2393ms]
+2026-11-28 23:15:36.579196 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Clearing retained topics published by manager during startup
+2026-11-28 23:15:36.580030 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: [1m[32m🚙🚙🚙 All modules are initialized. EVerest up and running [2518ms] 🚙🚙🚙[0m
+2026-11-28 23:15:36.580117 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Manager state transition: StartingModules -> Running
+2026-11-28 23:15:36.583250 [[1;37mINFO[0m] [1;32miso15118_car:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Ev15118: using the EVCC MAC of interface lo
+
+2026-11-28 23:15:36.583859 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SLAC state: UNMATCHED2026-11-28 23:15:36.583868 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: TCP server on eth0 is listening on port [fe80::215:5dff:fefd:8161%2]:61342
+
+
+2026-11-28 23:15:36.584109 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: TLS server on eth0 is listening on port [fe80::215:5dff:fefd:8161%2]:64110
+2026-11-28 23:15:36.584443 [[1;37mINFO[0m] [1;32miso15118_car:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Ev15118: set_dc_params
+2026-11-28 23:15:36.589573 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting certificate file: [V2G] file:"/home/ahzf/everest/dist-2610/etc/everest/certs/ca/v2g/V2G_ROOT_CA.pem"
+2026-11-28 23:15:36.589807 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting leaf certificate info: V2G
+2026-11-28 23:15:36.592559 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Found valid leaf: ["/home/ahzf/everest/dist-2610/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-11-28 23:15:36.592600 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Not requiring all valid leafs, returning
+
+2026-11-28 23:15:36.615896 [[1;37mINFO[0m] [1;32miso15118_2:Evse[0m [1;36m[0m [1;30m:[0m[1;32m[0m: TCP server on lo is listening on port [::1%0]:61341
+
+2026-11-28 23:15:36.616034 [[1;37mINFO[0m] [1;32miso15118_2:Evse[0m [1;36m[0m [1;30m:[0m[1;32m[0m: TLS server on lo is listening on port [::1%0]:64109
+2026-11-28 23:15:36.635609 [[1;33mWARN[0m] [1;32miso_mux:IsoMux [0m [1;36mvoid {anonymous}::log_handler(openssl::log_level_t, const std::string&)[0m [1;30m:[0m[1;32m[0m: <n> certificates != <n> OCSP responses
+2026-11-28 23:15:36.635768 [[1;33mWARN[0m] [1;32miso_mux:IsoMux [0m [1;36mvoid {anonymous}::log_handler(openssl::log_level_t, const std::string&)[0m [1;30m:[0m[1;32m[0m: No trust anchors for certificate: C:DE CN:SECCCert DC:CPO O:EVerest
+2026-11-28 23:15:36.635793 [[1;33mWARN[0m] [1;32miso_mux:IsoMux [0m [1;36mvoid {anonymous}::log_handler(openssl::log_level_t, const std::string&)[0m [1;30m:[0m[1;32m[0m: trusted_ca_keys support disabled
+2026-11-28 23:15:36.635806 [[1;33mWARN[0m] [1;32miso_mux:IsoMux [0m [1;36mvoid {anonymous}::log_handler(openssl::log_level_t, const std::string&)[0m [1;30m:[0m[1;32m[0m: no configured chain passed verification; the SSL_CTX default certificate remains chains[0] and clients may not be able to build a path for it
+2026-11-28 23:15:36.643155 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting leaf certificate info: V2G
+2026-11-28 23:15:36.644537 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Found valid leaf: ["/home/ahzf/everest/dist-2610/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-11-28 23:15:36.644890 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Found valid leaf: ["/home/ahzf/everest/dist-2610/etc/everest/certs/client/cso/SECC_LEAF.pem"]
+
+2026-11-28 23:15:36.651790 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SDP socket setup succeeded
+2026-11-28 23:15:36.675978 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting certificate file: [MO] file:"/home/ahzf/everest/dist-2610/etc/everest/certs/ca/mo/MO_ROOT_CA.pem"
+2026-11-28 23:15:36.720611 [[1;33mWARN[0m] [1;32mauth:Auth      [0m [1;36mvoid module::ReservationHandler::load_reservations()[0m [1;30m:[0m[1;32m[0m: Can not load reservations because no storage was configured.
+2026-11-28 23:15:36.763475 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting leaf certificate info: V2G
+2026-11-28 23:15:36.764764 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Found valid leaf: ["/home/ahzf/everest/dist-2610/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-11-28 23:15:36.764990 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Found valid leaf: ["/home/ahzf/everest/dist-2610/etc/everest/certs/client/cso/SECC_LEAF.pem"]
+2026-11-28 23:15:36.807347 [[1;37mINFO[0m] [1;32miso15118_20:Evs[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SECC leaf certificate /home/ahzf/everest/dist-2610/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem (prime256v1) is presented on TLS 1.2 (ISO 15118-2)
+2026-11-28 23:15:36.838840 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting leaf certificate info: V2G20
+2026-11-28 23:15:36.839582 [[1;33mWARN[0m] [1;32mevse_security:E[0m [1;36mevse_security::GetCertificateFullInfoResult evse_security::EvseSecurity::get_full_leaf_certificate_info_internal(const evse_security::CertificateQueryParams&)[0m [1;30m:[0m[1;32m[0m: Could not find valid certificate
+2026-11-28 23:15:36.851124 [[1;33mWARN[0m] [1;32miso15118_20:Evs[0m [1;36mstd::vector<iso15118::config::ChainConfig> module::charger::map_valid_chains(const types::evse_security::GetCertificateFullInfoResult&)[0m [1;30m:[0m[1;32m[0m: get_all_valid_certificates_info returned non-Accepted status: NotFoundValid
+2026-11-28 23:15:36.851224 [[1;33mWARN[0m] [1;32miso15118_20:Evs[0m [1;36mvirtual void module::charger::ISO15118_chargerImpl::ready()[0m [1;30m:[0m[1;32m[0m: Evse15118D20: ISO 15118-20 is offered but no secp521r1 / Ed448 SECC leaf certificate is installed; TLS 1.3 sessions will be presented the ISO 15118-2 (secp256r1) leaf, which ISO 15118-20 EVs may reject
+2026-11-28 23:15:36.880585 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Ignoring BSP Event, BSP is not enabled yet.
+
+2026-11-28 23:15:37.419314 [[1;37mINFO[0m] [1;32miso15118_2:Evse[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Ignoring bidirectional SupportedEnergyTransferMode
+2026-11-28 23:15:38.083527 [[1;37mINFO[0m] [1;32miso15118_20:Evs[0m [1;36m[0m [1;30m:[0m[1;32m[0m: debug_mode enabled: publishing v2g_messages (message id plus the raw V2GTP frame as hex and base64) and ev_app_protocol
+2026-11-28 23:15:38.254849 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting certificate file: [V2G] file:"/home/ahzf/everest/dist-2610/etc/everest/certs/ca/v2g/V2G_ROOT_CA.pem"
+2026-11-28 23:15:38.299285 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting certificate file: [MO] file:"/home/ahzf/everest/dist-2610/etc/everest/certs/ca/mo/MO_ROOT_CA.pem"
+2026-11-28 23:15:38.383648 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting certificate file: [V2G] file:"/home/ahzf/everest/dist-2610/etc/everest/certs/ca/v2g/V2G_ROOT_CA.pem"
+2026-11-28 23:15:38.428479 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting certificate file: [MO] file:"/home/ahzf/everest/dist-2610/etc/everest/certs/ca/mo/MO_ROOT_CA.pem"
+2026-11-28 23:15:38.473276 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting leaf certificate info: V2G
+2026-11-28 23:15:38.474684 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Found valid leaf: ["/home/ahzf/everest/dist-2610/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-11-28 23:15:38.474966 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Found valid leaf: ["/home/ahzf/everest/dist-2610/etc/everest/certs/client/cso/SECC_LEAF.pem"]
+2026-11-28 23:15:38.515533 [[1;37mINFO[0m] [1;32miso15118_20:Evs[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SECC leaf certificate /home/ahzf/everest/dist-2610/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem (prime256v1) is presented on TLS 1.2 (ISO 15118-2)
+2026-11-28 23:15:38.555128 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting leaf certificate info: V2G20
+2026-11-28 23:15:38.555907 [[1;33mWARN[0m] [1;32mevse_security:E[0m [1;36mevse_security::GetCertificateFullInfoResult evse_security::EvseSecurity::get_full_leaf_certificate_info_internal(const evse_security::CertificateQueryParams&)[0m [1;30m:[0m[1;32m[0m: Could not find valid certificate
+2026-11-28 23:15:38.559179 [[1;33mWARN[0m] [1;32miso15118_20:Evs[0m [1;36mstd::vector<iso15118::config::ChainConfig> module::charger::map_valid_chains(const types::evse_security::GetCertificateFullInfoResult&)[0m [1;30m:[0m[1;32m[0m: get_all_valid_certificates_info returned non-Accepted status: NotFoundValid
+2026-11-28 23:15:38.559264 [[1;37mINFO[0m] [1;32miso15118_20:Evs[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SSL config refresh: applying SSL config with 1 chain(s)
+2026-11-28 23:15:38.560242 [[1;37mINFO[0m] [1;32miso15118_20:Evs[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Network device lo appeared
+2026-11-28 23:15:38.609294 [[1;37mINFO[0m] [1;32miso15118_20:Evs[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Using ethernet interface: lo
+2026-11-28 23:15:38.609998 [[1;33mWARN[0m] [1;32miso15118_20:Evs[0m [1;36mmodule::charger::ISO15118_chargerImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)>[0m [1;30m:[0m[1;32m[0m: The supported energy services contain DC_BPT or MCS_BPT, but dc limits does not contain BPT limits. This can lead to session shutdowns.
+2026-11-28 23:15:38.807454 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Cleaning up any other transaction on start up
+2026-11-28 23:15:39.028957 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: [1m[32m🌀🌀🌀 Ready to start charging 🌀🌀🌀[0m
+2026-11-28 23:15:39.123327 [[1;33mWARN[0m] [1;32mapi:API        [0m [1;36mvoid module::API::ready()[0m [1;30m:[0m[1;32m[0m: No evse energy sink configured for evse_id: 1. API module does therefore not allow control of amps or power limits for this EVSE
+2026-11-28 23:15:41.486629 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: <<< UNPLUGGED: resetting the vehicle - CP state A (resistor released), power off, SLAC unmatched, charging stopped
+2026-11-28 23:15:41.754715 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Vehicle reset complete - ready for the next plug-in
+2026-11-28 23:15:41.754810 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Finished simulation. The vehicle keeps its state until a stop or unplug.
+2026-11-28 23:15:41.754890 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: CP measured at the vehicle inlet: Disconnected -> A
+2026-11-28 23:15:45.507035 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Simulation waiting on: sleep
+2026-11-28 23:15:45.507127 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: <<< UNPLUGGED: resetting the vehicle - CP state A (resistor released), power off, SLAC unmatched, charging stopped
+2026-11-28 23:15:45.682886 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Vehicle reset complete - ready for the next plug-in
+2026-11-28 23:15:47.684365 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Simulation waiting on: iso_wait_slac_matched
+2026-11-28 23:15:47.858923 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: CP measured at the vehicle inlet: A -> B
+2026-11-28 23:15:48.247170 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SLAC state: MATCHING
+2026-11-28 23:15:48.676911 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SYS  Session logging started.
+2026-11-28 23:15:48.677158 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: [1;34mEVSE IEC Session Started: EVConnected[1;0m
+2026-11-28 23:15:48.678612 [[1;37mINFO[0m] [1;32mtoken_provider:[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Publishing new dummy token: {
+    "authorization_type": "RFID",
+    "id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    },
+    "parent_id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    }
+}
+2026-11-28 23:15:48.678790 [[1;37mINFO[0m] [1;32mauth:Auth      [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Plug In event for evse#1, starting auth
+2026-11-28 23:15:48.680051 [[1;37mINFO[0m] [1;32mauth:Auth      [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received new token: {
+    "authorization_type": "RFID",
+    "id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    },
+    "parent_id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    }
+}
+2026-11-28 23:15:48.723342 [[1;37mINFO[0m] [1;32mtoken_validator[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Got validation request for token: [redacted] hash: CE55F71752B68164
+2026-11-28 23:15:48.973644 [[1;37mINFO[0m] [1;32mtoken_validator[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Returning validation status: Accepted
+2026-11-28 23:15:48.975776 [[1;37mINFO[0m] [1;32mauth:Auth      [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Providing authorization to evse#1
+2026-11-28 23:15:49.177945 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: [1;34mEVSE IEC Set PWM On (5.0%) took 0 ms[1;0m
+2026-11-28 23:15:49.363755 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: [1;34mEVSE IEC EIM Authorization received[1;0m
+2026-11-28 23:15:49.365224 [[1;37mINFO[0m] [1;32mauth:Auth      [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Result for token: [redacted] hash: CE55F71752B68164: USED_TO_START_TRANSACTION
+2026-11-28 23:15:49.454838 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: [1;34mEVSE IEC Transaction Started (0 kWh)[1;0m
+2026-11-28 23:15:49.455248 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: [1;34mEVSE IEC DC mode. We are in 5percent mode so we can continue without further action.[1;0m
+2026-11-28 23:15:49.455309 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: [1;34mEVSE IEC Charger state: Wait for Auth->PrepareCharging[1;0m
+2026-11-28 23:15:50.842529 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SLAC state: MATCHED
+2026-11-28 23:15:50.843001 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: [1;34mEVSE ISO SLAC MATCHED[1;0m
+2026-11-28 23:15:50.843230 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m: [1;34mEVSE ISO D-LINK_READY (true)[1;0m
+
+2026-11-28 23:15:50.887350 [[1;37mINFO[0m] [1;32miso15118_2:Evse[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SDP dlink_ready set to true
+2026-11-28 23:15:51.091128 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Simulation waiting on: sleep
+2026-11-28 23:15:51.178988 [[1;37mINFO[0m] [1;32mev_manager:EvMa[0m [1;36m[0m [1;30m:[0m[1;32m[0m: CP measured at the vehicle inlet: B -> C
+2026-11-28 23:15:51.651047 [[1;37mINFO[0m] [1;32mevse_manager:Ev[0m [1;36m[0m [1;30m:[0m[1;32m[0m:                                     [1;33mCAR IEC Event CarRequestedPower[1;0m
+
+2026-11-28 23:15:52.420717 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received packet from [fe80::215:5dff:fefd:8161]:37732 with security 0x00 and protocol 0x00
+
+2026-11-28 23:15:52.420777 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SDP requested TLS, announcing TLS
+
+2026-11-28 23:15:52.420870 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: sendto([fe80::215:5dff:fefd:8161]:37732) succeeded
+
+2026-11-28 23:15:54.925272 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received packet from [fe80::215:5dff:fefd:8161]:48148 with security 0x20 and protocol 0x00
+
+2026-11-28 23:15:54.925322 [[1;31mERRO[0m] [1;32miso_mux:IsoMux [0m [1;36mvoid dlog_func(dloglevel_t, const char*, int, const char*, const char*, ...)[0m [1;30m:[0m[1;32m[0m: SDP requested unsupported security 0x20, announcing nothing
+
+2026-11-28 23:15:57.429019 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received packet from [fe80::215:5dff:fefd:8161]:34316 with security 0x00 and protocol 0x00
+
+2026-11-28 23:15:57.429063 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SDP requested TLS, announcing TLS
+
+2026-11-28 23:15:57.429190 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: sendto([fe80::215:5dff:fefd:8161]:34316) succeeded
+
+2026-11-28 23:15:59.933262 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received packet from [fe80::215:5dff:fefd:8161]:49770 with security 0x10 and protocol 0x00
+
+2026-11-28 23:15:59.933310 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SDP requested NO-TLS, announcing NO-TLS
+
+2026-11-28 23:15:59.933397 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: sendto([fe80::215:5dff:fefd:8161]:49770) succeeded
+
+2026-11-28 23:16:02.437391 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received packet from [fe80::215:5dff:fefd:8161]:48720 with security 0x20 and protocol 0x00
+
+2026-11-28 23:16:02.437446 [[1;31mERRO[0m] [1;32miso_mux:IsoMux [0m [1;36mvoid dlog_func(dloglevel_t, const char*, int, const char*, const char*, ...)[0m [1;30m:[0m[1;32m[0m: SDP requested unsupported security 0x20, announcing nothing
+
+2026-11-28 23:16:04.941403 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received packet from [fe80::215:5dff:fefd:8161]:59789 with security 0xff and protocol 0x00
+
+2026-11-28 23:16:04.941464 [[1;31mERRO[0m] [1;32miso_mux:IsoMux [0m [1;36mvoid dlog_func(dloglevel_t, const char*, int, const char*, const char*, ...)[0m [1;30m:[0m[1;32m[0m: SDP requested unsupported security 0xff, announcing nothing
+
+2026-11-28 23:16:07.445387 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received packet from [fe80::215:5dff:fefd:8161]:34084 with security 0x01 and protocol 0x00
+
+2026-11-28 23:16:07.445442 [[1;31mERRO[0m] [1;32miso_mux:IsoMux [0m [1;36mvoid dlog_func(dloglevel_t, const char*, int, const char*, const char*, ...)[0m [1;30m:[0m[1;32m[0m: SDP requested unsupported security 0x01, announcing nothing
+
+2026-11-28 23:16:09.949319 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received packet from [fe80::215:5dff:fefd:8161]:51838 with security 0x00 and protocol 0x00
+
+2026-11-28 23:16:09.949375 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SDP requested TLS, announcing TLS
+
+2026-11-28 23:16:09.949484 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: sendto([fe80::215:5dff:fefd:8161]:51838) succeeded
+
+2026-11-28 23:16:12.453650 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received packet from [fe80::215:5dff:fefd:8161]:51555 with security 0x20 and protocol 0x10
+
+2026-11-28 23:16:12.453717 [[1;31mERRO[0m] [1;32miso_mux:IsoMux [0m [1;36mvoid dlog_func(dloglevel_t, const char*, int, const char*, const char*, ...)[0m [1;30m:[0m[1;32m[0m: SDP requested unsupported protocol 0x10, announcing nothing
+
+2026-11-28 23:16:14.958300 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received packet from [fe80::215:5dff:fefd:8161]:38530 with security 0x00 and protocol 0x00
+
+2026-11-28 23:16:14.958908 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SDP requested TLS, announcing TLS
+
+2026-11-28 23:16:14.959113 [[1;37mINFO[0m] [1;32miso_mux:IsoMux [0m [1;36m[0m [1;30m:[0m[1;32m[0m: sendto([fe80::215:5dff:fefd:8161]:38530) succeeded
+2026-11-28 23:16:17.500727 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGINT/SIGTERM received
+2026-11-28 23:16:17.500832 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Manager state transition: Running -> ShutdownRequested
+2026-11-28 23:16:17.501209 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Shutting down modules...
+2026-11-28 23:16:17.501235 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Manager state transition: ShutdownRequested -> ForceTerminating
+2026-11-28 23:16:17.501247 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Terminating modules (graceful shutdown not enabled)...
+2026-11-28 23:16:17.502176 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: api (pid: 2447317) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.502416 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: auth (pid: 2447318) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.502599 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: energy_manager (pid: 2447319) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.502761 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: error_history (pid: 2447320) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.502960 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: ev_api (pid: 2447321) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.503171 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: ev_manager (pid: 2447322) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.503414 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: evse_manager (pid: 2447323) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.505277 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: evse_security (pid: 2447324) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.506144 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: grid_connection_point (pid: 2447329) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.506489 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: imd (pid: 2447331) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.506626 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: iso15118_2 (pid: 2447340) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.506766 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: iso15118_20 (pid: 2447348) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.506880 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: iso15118_car (pid: 2447349) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.507008 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: iso_mux (pid: 2447360) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.507145 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: powersupply_dc (pid: 2447380) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.507251 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: slac (pid: 2447385) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.507368 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: token_provider (pid: 2447396) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.507511 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: token_validator (pid: 2447399) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.507682 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: yeti_driver (pid: 2447400) [1m[32msucceeded[0m.
+2026-11-28 23:16:17.507793 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mapi[0m (pid 2447317) shutdown [6ms] with status: signal=15
+2026-11-28 23:16:17.507854 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34menergy_manager[0m (pid 2447319) shutdown [7ms] with status: signal=15
+2026-11-28 23:16:17.507926 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34merror_history[0m (pid 2447320) shutdown [7ms] with status: signal=15
+2026-11-28 23:16:17.507960 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mev_api[0m (pid 2447321) shutdown [7ms] with status: signal=15
+2026-11-28 23:16:17.508023 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mev_manager[0m (pid 2447322) shutdown [7ms] with status: signal=15
+2026-11-28 23:16:17.509695 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mimd[0m (pid 2447331) shutdown [8ms] with status: signal=15
+2026-11-28 23:16:17.510138 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mslac[0m (pid 2447385) shutdown [9ms] with status: signal=15
+2026-11-28 23:16:17.512108 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34myeti_driver[0m (pid 2447400) shutdown [11ms] with status: signal=15
+2026-11-28 23:16:17.512370 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mevse_manager[0m (pid 2447323) shutdown [11ms] with status: signal=15
+2026-11-28 23:16:17.513245 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34miso15118_20[0m (pid 2447348) shutdown [12ms] with status: signal=15
+2026-11-28 23:16:17.514165 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mtoken_provider[0m (pid 2447396) shutdown [13ms] with status: signal=15
+2026-11-28 23:16:17.515164 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mtoken_validator[0m (pid 2447399) shutdown [14ms] with status: signal=15
+2026-11-28 23:16:17.520156 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mevse_security[0m (pid 2447324) shutdown [19ms] with status: signal=15
+2026-11-28 23:16:17.522571 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34miso15118_2[0m (pid 2447340) shutdown [21ms] with status: signal=15
+2026-11-28 23:16:17.524269 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mauth[0m (pid 2447318) shutdown [23ms] with status: signal=15
+2026-11-28 23:16:17.524621 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34miso15118_car[0m (pid 2447349) shutdown [23ms] with status: signal=15
+2026-11-28 23:16:17.526353 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mpowersupply_dc[0m (pid 2447380) shutdown [25ms] with status: signal=15
+2026-11-28 23:16:17.527729 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mgrid_connection_point[0m (pid 2447329) shutdown [26ms] with status: signal=15
+2026-11-28 23:16:17.527786 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34miso_mux[0m (pid 2447360) shutdown [26ms] with status: signal=15
+2026-11-28 23:16:17.527799 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Manager state transition: ForceTerminating -> ShutdownFinalizing
+2026-11-28 23:16:17.528203 [[1;33mWARN[0m] [1;32mmanager        [0m [1;36mstd::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&)[0m [1;30m:[0m[1;32m[0m: Modules that did not shut down cleanly: api (signal=15) energy_manager (signal=15) error_history (signal=15) ev_api (signal=15) ev_manager (signal=15) imd (signal=15) slac (signal=15) yeti_driver (signal=15) evse_manager (signal=15) iso15118_20 (signal=15) token_provider (signal=15) token_validator (signal=15) evse_security (signal=15) iso15118_2 (signal=15) auth (signal=15) iso15118_car (signal=15) powersupply_dc (signal=15) grid_connection_point (signal=15) iso_mux (signal=15)
+2026-11-28 23:16:17.528231 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: [1m[31m👋👋👋 [1m[31mEVerest manager is exiting [27ms] 👋👋👋[0m[0m
+2026-11-28 23:16:17.528241 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Manager state transition: ShutdownFinalizing -> Exiting

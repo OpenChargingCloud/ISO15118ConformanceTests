@@ -1,0 +1,1764 @@
+------BEGIN OF CONFIG-----
+-- {
+--   "name": "afb-evse",
+--   "port": 1235,
+--   "httpd": true,
+--   "alias": [
+--     "/devtools:/usr/share/afb-ui-devtools/binder"
+--   ],
+--   "binding": [
+--     {
+--       "uid": "iso15118-evse",
+--       "path": "/home/ahzf/tux-evse/cargo/release/libafb_sim15118_evse.so",
+--       "info": "RUST ISO-15118 EVSE simulator binding",
+--       "iface": "evcc-veth",
+--       "ip6_prefix": 65152,
+--       "sdp_port": 15118,
+--       "tcp_port": 61341,
+--       "target": "iso15118-responder",
+--       "prefix": "evse:1"
+--     },
+--     {
+--       "uid": "iso15118-simulator",
+--       "info": "./afb-test/trace-logs/audi-dc-iso2.pcap",
+--       "api": "iso15118-responder",
+--       "path": "/home/ahzf/tux-evse/cargo/release/libafb_injector.so",
+--       "simulation": "responder",
+--       "target": "iso15118-simulator",
+--       "autorun": 1,
+--       "delay": {
+--         "percent": 10,
+--         "min": 50,
+--         "max": 100
+--       },
+--       "compact": "basic",
+--       "scenarios": [
+--         {
+--           "uid": "audi-dc-iso2:1",
+--           "timeout": 748,
+--           "transactions": [
+--             {
+--               "uid": "sdp-evse",
+--               "verb": "iso2:sdp_evse_req",
+--               "injector_only": true,
+--               "query": {
+--                 "action": "discover"
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 100,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "app-set-protocol",
+--               "verb": "iso2:app_proto_req",
+--               "injector_only": true,
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 100,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:51",
+--               "verb": "iso2:session_setup_req",
+--               "delay": 56,
+--               "query": {
+--                 "id": "[00,7d,fa,07,5e,4a]",
+--                 "tagid": "session_setup_req",
+--                 "proto": "iso2",
+--                 "msgid": 0
+--               },
+--               "ruid": "pkg:53",
+--               "expect": {
+--                 "id": "DE*PNX*E12345*1",
+--                 "rcode": "new_session",
+--                 "tagid": "session_setup_res",
+--                 "proto": "iso2",
+--                 "msgid": 1
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 56,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:56",
+--               "verb": "iso2:service_discovery_req",
+--               "delay": 111,
+--               "query": {
+--                 "tagid": "service_discovery_req",
+--                 "proto": "iso2",
+--                 "msgid": 2
+--               },
+--               "ruid": "pkg:58",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "transfers": [
+--                   "dc_extended"
+--                 ],
+--                 "payments": [
+--                   "external"
+--                 ],
+--                 "tagid": "service_discovery_res",
+--                 "proto": "iso2",
+--                 "msgid": 3
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 111,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:61",
+--               "verb": "iso2:payment_selection_req",
+--               "delay": 81,
+--               "query": {
+--                 "option": "external",
+--                 "services": [
+--                   {
+--                     "service_id": 1
+--                   }
+--                 ],
+--                 "tagid": "payment_selection_req",
+--                 "proto": "iso2",
+--                 "msgid": 25
+--               },
+--               "ruid": "pkg:63",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "tagid": "payment_selection_res",
+--                 "proto": "iso2",
+--                 "msgid": 26
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 81,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:68",
+--               "verb": "iso2:authorization_req",
+--               "delay": 51,
+--               "query": {
+--                 "tagid": "authorization_req",
+--                 "proto": "iso2",
+--                 "msgid": 6
+--               },
+--               "ruid": "pkg:70",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "processing": "customer_interaction",
+--                 "tagid": "authorization_res",
+--                 "proto": "iso2",
+--                 "msgid": 7
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 51,
+--                 "count": 2
+--               }
+--             },
+--             {
+--               "uid": "pkg:78",
+--               "verb": "iso2:param_discovery_req",
+--               "delay": 131,
+--               "query": {
+--                 "transfer_mode": "dc_extended",
+--                 "max_shed_tuple": 192,
+--                 "dc_param": {
+--                   "status": {
+--                     "ready": false,
+--                     "error": "no_error",
+--                     "evresssoc": 55
+--                   },
+--                   "max_voltage": {
+--                     "value": 4080,
+--                     "multiplier": -1,
+--                     "unit": "volt"
+--                   },
+--                   "max_current": {
+--                     "value": 5000,
+--                     "multiplier": -1,
+--                     "unit": "ampere"
+--                   },
+--                   "energy_request": {
+--                     "value": 5300,
+--                     "multiplier": 0,
+--                     "unit": "wh"
+--                   }
+--                 },
+--                 "tagid": "param_discovery_req",
+--                 "proto": "iso2",
+--                 "msgid": 15
+--               },
+--               "ruid": "pkg:80",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "processing": "finished",
+--                 "tuples": [
+--                   {
+--                     "schedule_id": 1,
+--                     "pmaxs": [
+--                       {
+--                         "pmax": {
+--                           "value": 11000,
+--                           "multiplier": 0,
+--                           "unit": "watt"
+--                         },
+--                         "time_interval": {
+--                           "start": 0,
+--                           "duration": 86400
+--                         }
+--                       }
+--                     ]
+--                   }
+--                 ],
+--                 "evse_dc_charge_param": {
+--                   "status": {
+--                     "error": "ready",
+--                     "notification": "none",
+--                     "delay": 0,
+--                     "isolation_status": "invalid"
+--                   },
+--                   "max_voltage": {
+--                     "value": 5200,
+--                     "multiplier": -1,
+--                     "unit": "volt"
+--                   },
+--                   "min_voltage": {
+--                     "value": 500,
+--                     "multiplier": -1,
+--                     "unit": "volt"
+--                   },
+--                   "max_current": {
+--                     "value": 3000,
+--                     "multiplier": -2,
+--                     "unit": "ampere"
+--                   },
+--                   "min_current": {
+--                     "value": 0,
+--                     "multiplier": -1,
+--                     "unit": "ampere"
+--                   },
+--                   "max_power": {
+--                     "value": 11000,
+--                     "multiplier": 0,
+--                     "unit": "watt"
+--                   },
+--                   "current_ripple": {
+--                     "value": 10,
+--                     "multiplier": -1,
+--                     "unit": "ampere"
+--                   },
+--                   "regul_tolerance": {
+--                     "value": 5,
+--                     "multiplier": -1,
+--                     "unit": "ampere"
+--                   },
+--                   "energy_to_deliver": {
+--                     "value": 10000,
+--                     "multiplier": 0,
+--                     "unit": "wh"
+--                   }
+--                 },
+--                 "tagid": "param_discovery_res",
+--                 "proto": "iso2",
+--                 "msgid": 16
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 131,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:85",
+--               "verb": "iso2:cable_check_req",
+--               "delay": 740,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "tagid": "cable_check_req",
+--                 "proto": "iso2",
+--                 "msgid": 9
+--               },
+--               "ruid": "pkg:87",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "invalid"
+--                 },
+--                 "processing": "ongoing",
+--                 "tagid": "cable_check_res",
+--                 "proto": "iso2",
+--                 "msgid": 10
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 740,
+--                 "count": 32
+--               }
+--             },
+--             {
+--               "uid": "pkg:261",
+--               "verb": "iso2:pre_charge_req",
+--               "delay": 70,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "target_voltage": {
+--                   "value": 3612,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "target_current": {
+--                   "value": 20,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "tagid": "pre_charge_req",
+--                 "proto": "iso2",
+--                 "msgid": 29
+--               },
+--               "ruid": "pkg:263",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 4996,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "tagid": "pre_charge_res",
+--                 "proto": "iso2",
+--                 "msgid": 30
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 70,
+--                 "count": 11
+--               }
+--             },
+--             {
+--               "uid": "pkg:322",
+--               "verb": "iso2:power_delivery_req",
+--               "delay": 100,
+--               "query": {
+--                 "charge_progress": "start",
+--                 "schedule_id": 1,
+--                 "charging_profiles": [
+--                   {
+--                     "start": 0,
+--                     "power_max": {
+--                       "value": 110,
+--                       "multiplier": 2,
+--                       "unit": "watt"
+--                     }
+--                   }
+--                 ],
+--                 "dc_delivery_params": {
+--                   "status": {
+--                     "ready": true,
+--                     "error": "no_error",
+--                     "evresssoc": 55
+--                   },
+--                   "charge_complete": false
+--                 },
+--                 "tagid": "power_delivery_req",
+--                 "proto": "iso2",
+--                 "msgid": 27
+--               },
+--               "ruid": "pkg:324",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "dc_evse_status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "tagid": "power_delivery_res",
+--                 "proto": "iso2",
+--                 "msgid": 28
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 100,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:327",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 110,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 0,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 0,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:331",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3723,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 0,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": false,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": false,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 2582,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "meter_info": {
+--                   "id": "YETI_POWERMETER",
+--                   "reading": 0
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 110,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:334",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 120,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 36,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 0,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:336",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3723,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 0,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": false,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": false,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 2582,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 120,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:339",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 121,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 78,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 0,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:341",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3644,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 0,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": false,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": false,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 2582,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 121,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:344",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 119,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 126,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 0,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:346",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3622,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 0,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": false,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": false,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 2582,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "meter_info": {
+--                   "id": "YETI_POWERMETER",
+--                   "reading": 0
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 119,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:349",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 120,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 168,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 0,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:351",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3621,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 513,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": false,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": false,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 2582,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 120,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:356",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 120,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 210,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 0,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:358",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3622,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 1990,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": false,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": false,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 3000,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 120,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:361",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 120,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 258,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 0,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:363",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3622,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 1990,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": false,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": false,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 3000,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 120,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:366",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 120,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 300,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 0,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:368",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3624,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 3487,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": true,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": true,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 3000,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 120,
+--                 "count": 7
+--               }
+--             },
+--             {
+--               "uid": "pkg:405",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 120,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 300,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 660,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:407",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3649,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 15076,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": true,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": true,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 3000,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 120,
+--                 "count": 146
+--               }
+--             },
+--             {
+--               "uid": "pkg:1214",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 120,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 300,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 0,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:1216",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3655,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 15113,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": true,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": true,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 3000,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 120,
+--                 "count": 528
+--               }
+--             },
+--             {
+--               "uid": "pkg:4134",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 121,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 270,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 0,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:4136",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3664,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 15133,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": false,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": true,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 3000,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 121,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:4139",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 120,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 60,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 0,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:4141",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3664,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 15269,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": false,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": false,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 3000,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "meter_info": {
+--                   "id": "YETI_POWERMETER",
+--                   "reading": 0
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 120,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:4144",
+--               "verb": "iso2:current_demand_req",
+--               "delay": 121,
+--               "query": {
+--                 "status": {
+--                   "ready": true,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "voltage_target": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_target": {
+--                   "value": 0,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "charging_complete": false,
+--                 "voltage_limit": {
+--                   "value": 4080,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 5000,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "time_to_full_sock": {
+--                   "value": 0,
+--                   "multiplier": 1,
+--                   "unit": "second"
+--                 },
+--                 "tagid": "current_demand_req",
+--                 "proto": "iso2",
+--                 "msgid": 19
+--               },
+--               "ruid": "pkg:4146",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "evse_id": "DE*PNX*E12345*1",
+--                 "status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 3664,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current": {
+--                   "value": 15043,
+--                   "multiplier": -1,
+--                   "unit": "ampere"
+--                 },
+--                 "current_limit_reach": false,
+--                 "voltage_limit_reach": false,
+--                 "power_limit_reach": false,
+--                 "tuple_id": 1,
+--                 "voltage_limit": {
+--                   "value": 5200,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "current_limit": {
+--                   "value": 3000,
+--                   "multiplier": -2,
+--                   "unit": "ampere"
+--                 },
+--                 "power_limit": {
+--                   "value": 11000,
+--                   "multiplier": 0,
+--                   "unit": "watt"
+--                 },
+--                 "tagid": "current_demand_res",
+--                 "proto": "iso2",
+--                 "msgid": 20
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 121,
+--                 "count": 2
+--               }
+--             },
+--             {
+--               "uid": "pkg:4156",
+--               "verb": "iso2:power_delivery_req",
+--               "delay": 30,
+--               "query": {
+--                 "charge_progress": "stop",
+--                 "schedule_id": 1,
+--                 "charging_profiles": [
+--                   {
+--                     "start": 0,
+--                     "power_max": {
+--                       "value": 110,
+--                       "multiplier": 2,
+--                       "unit": "watt"
+--                     }
+--                   }
+--                 ],
+--                 "dc_delivery_params": {
+--                   "status": {
+--                     "ready": true,
+--                     "error": "no_error",
+--                     "evresssoc": 55
+--                   },
+--                   "charge_complete": false
+--                 },
+--                 "tagid": "power_delivery_req",
+--                 "proto": "iso2",
+--                 "msgid": 27
+--               },
+--               "ruid": "pkg:4158",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "dc_evse_status": {
+--                   "error": "ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "tagid": "power_delivery_res",
+--                 "proto": "iso2",
+--                 "msgid": 28
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 30,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:4161",
+--               "verb": "iso2:welding_detection_req",
+--               "delay": 691,
+--               "query": {
+--                 "status": {
+--                   "ready": false,
+--                   "error": "no_error",
+--                   "evresssoc": 55
+--                 },
+--                 "tagid": "welding_detection_req",
+--                 "proto": "iso2",
+--                 "msgid": 33
+--               },
+--               "ruid": "pkg:4163",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "status": {
+--                   "error": "not_ready",
+--                   "notification": "none",
+--                   "delay": 0,
+--                   "isolation_status": "valid"
+--                 },
+--                 "voltage": {
+--                   "value": 2639,
+--                   "multiplier": -1,
+--                   "unit": "volt"
+--                 },
+--                 "tagid": "welding_detection_res",
+--                 "proto": "iso2",
+--                 "msgid": 34
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 691,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "pkg:4168",
+--               "verb": "iso2:session_stop_req",
+--               "delay": 50,
+--               "query": {
+--                 "action": "terminate",
+--                 "tagid": "session_stop_req",
+--                 "proto": "iso2",
+--                 "msgid": 31
+--               },
+--               "ruid": "pkg:4170",
+--               "expect": {
+--                 "rcode": "ok",
+--                 "tagid": "session_stop_res",
+--                 "proto": "iso2",
+--                 "msgid": 32
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 50,
+--                 "count": 1
+--               }
+--             },
+--             {
+--               "uid": "sdp-evse",
+--               "verb": "iso2:sdp_evse_req",
+--               "injector_only": true,
+--               "query": {
+--                 "action": "forget"
+--               },
+--               "retry": {
+--                 "timeout": 3000,
+--                 "delay": 100,
+--                 "count": 1
+--               }
+--             }
+--           ]
+--         }
+--       ]
+--     }
+--   ],
+--   "cache-eol": 100000,
+--   "apitimeout": 20,
+--   "cntxtimeout": 32000000,
+--   "session-max": 200,
+--   "jobs-max": 200,
+--   "threads-max": 5,
+--   "threads-init": 1,
+--   "uploaddir": ".",
+--   "rootbase": "/opa",
+--   "rootapi": "/api",
+--   "workdir": ".",
+--   "rootdir": ".",
+--   "log": "error+warning+notice+info"
+-- }
+------END OF CONFIG-----
+<6> INFO: running with pid 2449251 [/home/ahzf/tux-evse/src/afb-binder/src/main-afb-binder.c:1498,main]
+<6> INFO: API monitor added [/home/ahzf/tux-evse/src/afb-libafb/src/libafb/core/afb-apiset.c:528,afb_apiset_add]
+<5> NOTICE: Browser URL= http://localhost:1235 [/home/ahzf/tux-evse/src/afb-binder/src/main-afb-binder.c:549,http_server_create]
+<5> NOTICE: Serving rootdir=. uploaddir=. [/home/ahzf/tux-evse/src/afb-binder/src/main-afb-binder.c:559,http_server_create]
+<6> INFO: Alias for url=/devtools to path=/usr/share/afb-ui-devtools/binder [/home/ahzf/tux-evse/src/afb-binder/src/main-afb-binder.c:443,init_alias]
+<6> INFO: binding [/home/ahzf/tux-evse/cargo/release/libafb_sim15118_evse.so] looks like an AFB binding V4 [/home/ahzf/tux-evse/src/afb-libafb/src/libafb/apis/afb-api-so-v4.c:170,afb_api_so_v4_add_config]
+<6> INFO: API iso15118-evse added [/home/ahzf/tux-evse/src/afb-libafb/src/libafb/core/afb-apiset.c:528,afb_apiset_add]
+<5> NOTICE: [API iso15118-evse] api preinit: uid:iso15118-evse, name:iso15118-evse, config:{"binding-path":"/home/ahzf/tux-evse/cargo/release/libafb_sim15118_evse.so"} [afb-librs/src/./apiv4-mod.rs:358,afbv4::apiv4::AfbApiControls::config]
+<5> NOTICE: [API libafb_sim15118_evse.so] Rust API uid=iso15118-evse started [afb-evse/src/binding.rs:170,afb_sim15118_evse::binding::afbBindingV4entry]
+<6> INFO: binding [/home/ahzf/tux-evse/cargo/release/libafb_injector.so] looks like an AFB binding V4 [/home/ahzf/tux-evse/src/afb-libafb/src/libafb/apis/afb-api-so-v4.c:170,afb_api_so_v4_add_config]
+<5> NOTICE: [API libafb_injector.so] uid:evse scenario:app-set-protocol verb:iso2:app_proto_req ignored (injector_only==true) [src/verbs.rs:421,afb_injector::verbs::create_transaction_group]
+<5> NOTICE: [API libafb_injector.so] uid:evse scenario:sdp-evse verb:iso2:sdp_evse_req ignored (injector_only==true) [src/verbs.rs:421,afb_injector::verbs::create_transaction_group]
+<5> NOTICE: [API libafb_injector.so] uid:evse scenario:sdp-evse verb:iso2:sdp_evse_req ignored (injector_only==true) [src/verbs.rs:421,afb_injector::verbs::create_transaction_group]
+<6> INFO: API iso15118-responder added [/home/ahzf/tux-evse/src/afb-libafb/src/libafb/core/afb-apiset.c:528,afb_apiset_add]
+<5> NOTICE: [API libafb_injector.so] Rust API uid=iso15118-responder started [src/binding.rs:168,afb_injector::binding::afbBindingV4entry]
+<5> NOTICE: API iso15118-evse starting... [/home/ahzf/tux-evse/src/afb-libafb/src/libafb/core/afb-apiset.c:822,start_api]
+<5> NOTICE: API iso15118-responder starting... [/home/ahzf/tux-evse/src/afb-libafb/src/libafb/core/afb-apiset.c:822,start_api]
+<6> INFO: API iso15118-responder started [/home/ahzf/tux-evse/src/afb-libafb/src/libafb/core/afb-apiset.c:839,start_api]
+<5> NOTICE: [API iso15118-evse] iface:evcc-veth sdp:15118 prefix:0xfe80 [afb-evse/src/binding.rs:34,<afb_sim15118_evse::binding::ApiUserData as afbv4::apiv4::AfbApiControls>::start]
+<5> NOTICE: [API iso15118-evse] tcp-wserver listen socket:[fe80::648c:41ff:fe2a:37e7%1061]:61341 [/home/ahzf/.cargo/git/checkouts/iso15118-network-rs-2e9c5304568f4a89/f1ab338/src/ipv6-tcp.rs:162,nettls::tcp::TcpServer::new]
+<5> NOTICE: [API libafb_sim15118_evse.so] sdp-server accept anycast-ipv6 udp:15118@evcc-veth [/home/ahzf/.cargo/git/checkouts/iso15118-network-rs-2e9c5304568f4a89/f1ab338/src/ipv6-udp.rs:35,nettls::udp::SdpServer::new]
+<6> INFO: API iso15118-evse started [/home/ahzf/tux-evse/src/afb-libafb/src/libafb/core/afb-apiset.c:839,start_api]
+<5> NOTICE: API monitor starting... [/home/ahzf/tux-evse/src/afb-libafb/src/libafb/core/afb-apiset.c:822,start_api]
+<6> INFO: API monitor started [/home/ahzf/tux-evse/src/afb-libafb/src/libafb/core/afb-apiset.c:839,start_api]
+<6> INFO: HTTP server starting [/home/ahzf/tux-evse/src/afb-binder/src/main-afb-binder.c:727,http_server_start]
+<5> NOTICE: Listening interface *:1235 [/home/ahzf/tux-evse/src/afb-libafb/src/libafb/http/afb-hsrv.c:828,hsrv_itf_connect]
+<7> DEBUG: [API libafb_sim15118_evse.so] Respond sdp TCP:TLS:[fe80::648c:41ff:fe2a:37e7]:0 [afb-evse/src/verbs.rs:62,afb_sim15118_evse::verbs::async_sdp_cb]
+<7> DEBUG: [API libafb_sim15118_evse.so] Responding sdp to addr6:ipv6:[0xfe80:0x0:0x0:0x0:0x90cc:0xb7ff:0xfe5d:0x8088:] [/home/ahzf/.cargo/git/checkouts/iso15118-network-rs-2e9c5304568f4a89/f1ab338/src/ipv6-udp.rs:101,nettls::udp::SdpServer::send_buffer]
+<7> DEBUG: [API libafb_sim15118_evse.so] Respond sdp TCP:NONE:[fe80::648c:41ff:fe2a:37e7]:61341 [afb-evse/src/verbs.rs:62,afb_sim15118_evse::verbs::async_sdp_cb]
+<7> DEBUG: [API libafb_sim15118_evse.so] Responding sdp to addr6:ipv6:[0xfe80:0x0:0x0:0x0:0x90cc:0xb7ff:0xfe5d:0x8088:] [/home/ahzf/.cargo/git/checkouts/iso15118-network-rs-2e9c5304568f4a89/f1ab338/src/ipv6-udp.rs:101,nettls::udp::SdpServer::send_buffer]
+<7> DEBUG: [API libafb_sim15118_evse.so] Respond sdp TCP:TLS:[fe80::648c:41ff:fe2a:37e7]:0 [afb-evse/src/verbs.rs:62,afb_sim15118_evse::verbs::async_sdp_cb]
+<7> DEBUG: [API libafb_sim15118_evse.so] Responding sdp to addr6:ipv6:[0xfe80:0x0:0x0:0x0:0x90cc:0xb7ff:0xfe5d:0x8088:] [/home/ahzf/.cargo/git/checkouts/iso15118-network-rs-2e9c5304568f4a89/f1ab338/src/ipv6-udp.rs:101,nettls::udp::SdpServer::send_buffer]
+<7> DEBUG: [API libafb_sim15118_evse.so] Respond sdp TCP:NONE:[fe80::648c:41ff:fe2a:37e7]:61341 [afb-evse/src/verbs.rs:62,afb_sim15118_evse::verbs::async_sdp_cb]
+<7> DEBUG: [API libafb_sim15118_evse.so] Responding sdp to addr6:ipv6:[0xfe80:0x0:0x0:0x0:0x90cc:0xb7ff:0xfe5d:0x8088:] [/home/ahzf/.cargo/git/checkouts/iso15118-network-rs-2e9c5304568f4a89/f1ab338/src/ipv6-udp.rs:101,nettls::udp::SdpServer::send_buffer]
+<7> DEBUG: [API libafb_sim15118_evse.so] Respond sdp TCP:NONE:[fe80::648c:41ff:fe2a:37e7]:61341 [afb-evse/src/verbs.rs:62,afb_sim15118_evse::verbs::async_sdp_cb]
+<7> DEBUG: [API libafb_sim15118_evse.so] Responding sdp to addr6:ipv6:[0xfe80:0x0:0x0:0x0:0x90cc:0xb7ff:0xfe5d:0x8088:] [/home/ahzf/.cargo/git/checkouts/iso15118-network-rs-2e9c5304568f4a89/f1ab338/src/ipv6-udp.rs:101,nettls::udp::SdpServer::send_buffer]
+<7> DEBUG: [API libafb_sim15118_evse.so] Respond sdp TCP:NONE:[fe80::648c:41ff:fe2a:37e7]:61341 [afb-evse/src/verbs.rs:62,afb_sim15118_evse::verbs::async_sdp_cb]
+<7> DEBUG: [API libafb_sim15118_evse.so] Responding sdp to addr6:ipv6:[0xfe80:0x0:0x0:0x0:0x90cc:0xb7ff:0xfe5d:0x8088:] [/home/ahzf/.cargo/git/checkouts/iso15118-network-rs-2e9c5304568f4a89/f1ab338/src/ipv6-udp.rs:101,nettls::udp::SdpServer::send_buffer]
+<7> DEBUG: [API libafb_sim15118_evse.so] Respond sdp TCP:NONE:[fe80::648c:41ff:fe2a:37e7]:61341 [afb-evse/src/verbs.rs:62,afb_sim15118_evse::verbs::async_sdp_cb]
+<7> DEBUG: [API libafb_sim15118_evse.so] Responding sdp to addr6:ipv6:[0xfe80:0x0:0x0:0x0:0x90cc:0xb7ff:0xfe5d:0x8088:] [/home/ahzf/.cargo/git/checkouts/iso15118-network-rs-2e9c5304568f4a89/f1ab338/src/ipv6-udp.rs:101,nettls::udp::SdpServer::send_buffer]
+<7> DEBUG: [API libafb_sim15118_evse.so] Respond sdp TCP:TLS:[fe80::648c:41ff:fe2a:37e7]:0 [afb-evse/src/verbs.rs:62,afb_sim15118_evse::verbs::async_sdp_cb]
+<7> DEBUG: [API libafb_sim15118_evse.so] Responding sdp to addr6:ipv6:[0xfe80:0x0:0x0:0x0:0x90cc:0xb7ff:0xfe5d:0x8088:] [/home/ahzf/.cargo/git/checkouts/iso15118-network-rs-2e9c5304568f4a89/f1ab338/src/ipv6-udp.rs:101,nettls::udp::SdpServer::send_buffer]
+<5> NOTICE: [API libafb_sim15118_evse.so] sdp-server:sdp-request-udp:currently not supported file: afb-evse/src/verbs.rs:58:24
+<7> DEBUG: [API libafb_sim15118_evse.so] Respond sdp TCP:TLS:[fe80::648c:41ff:fe2a:37e7]:0 [afb-evse/src/verbs.rs:62,afb_sim15118_evse::verbs::async_sdp_cb]
+<7> DEBUG: [API libafb_sim15118_evse.so] Responding sdp to addr6:ipv6:[0xfe80:0x0:0x0:0x0:0x90cc:0xb7ff:0xfe5d:0x8088:] [/home/ahzf/.cargo/git/checkouts/iso15118-network-rs-2e9c5304568f4a89/f1ab338/src/ipv6-udp.rs:101,nettls::udp::SdpServer::send_buffer]

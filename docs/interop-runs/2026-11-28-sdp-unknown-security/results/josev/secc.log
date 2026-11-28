@@ -1,0 +1,142 @@
+time="2026-11-28T23:24:33+01:00" level=warning msg="/home/ahzf/josev-src/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:02,541 - asyncio (54): Using selector: EpollSelector
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,542 - iso15118.secc.secc_settings (112): SECC settings:
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,542 - iso15118.secc.secc_settings (114): NETWORK_INTERFACE             : eth0
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): LOG_LEVEL                     : DEBUG
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): SECC_ENFORCE_TLS              : False
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): FREE_CHARGING_SERVICE         : False
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): FREE_CERT_INSTALL_SERVICE     : True
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): USE_CPO_BACKEND               : False
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): ALLOW_CERT_INSTALL_SERVICE    : True
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): PROTOCOLS                     : ['DIN_SPEC_70121', 'ISO_15118_2', 'ISO_15118_20_AC', 'ISO_15118_20_DC']
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): AUTH_MODES                    : ['EIM', 'PNC']
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): STANDBY_ALLOWED               : False
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): PKI_PATH                      : /venv/lib/python3.10/site-packages/iso15118/shared/pki/
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): MESSAGE_LOG_JSON              : True
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): MESSAGE_LOG_EXI               : False
+[2Ksecc-1  | INFO    2026-11-28 22:24:02,543 - iso15118.secc.secc_settings (114): ENABLE_TLS_1_3                : False
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:02,543 - iso15118.secc.controller.simulator (266): New Status: starting
+[2Ksecc-1  | INFO    2026-11-28 22:24:03,681 - iso15118.shared.exi_codec (177): EXI Codec version: 1.55
+[2Ksecc-1  | INFO    2026-11-28 22:24:03,681 - iso15118.secc (31): Starting 15118 version: 0.31.2
+[2Ksecc-1  | INFO    2026-11-28 22:24:03,681 - iso15118.secc.comm_session_handler (235): Communication session handler started
+[2Ksecc-1  | INFO    2026-11-28 22:24:03,681 - iso15118.secc.transport.udp_server (137): UDP server socket ready
+[2Ksecc-1  | INFO    2026-11-28 22:24:03,681 - iso15118.secc.transport.udp_server (123): UDP server started at address FF02::1%eth0 and port 15118
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:03,692 - iso15118.secc.controller.simulator (266): New Status: ready
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:07,849 - iso15118.secc.transport.udp_server (158): Message received from ('2001:db8:a::3', 33906, 0, 0): 01fe9000000000020000
+[2Ksecc-1  | INFO    2026-11-28 22:24:07,850 - iso15118.secc.comm_session_handler (437): SDPRequest received: [Security: TLS, Protocol: TCP]
+[2Ksecc-1  | INFO    2026-11-28 22:24:07,859 - iso15118.secc.transport.tcp_server (134): TLS server started at address fe80::42:c0ff:fea8:2%eth0 and port 56326
+[2Ksecc-1  | INFO    2026-11-28 22:24:07,870 - iso15118.secc.comm_session_handler (464): Sending SDPResponse: [ IP address: fe80::42:c0ff:fea8:2, Port: 56326 , Security: TLS , Transport: TCP ]
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:10,375 - iso15118.secc.transport.udp_server (158): Message received from ('fe80::42:c0ff:fea8:3', 53170, 0, 1089): 01fe9000000000022000
+[2Ksecc-1  | ERROR    2026-11-28 22:24:10,375 - iso15118.shared.messages.sdp (40): Invalid byte value for Security enum: 20
+[2Ksecc-1  | ERROR    2026-11-28 22:24:10,375 - iso15118.secc.comm_session_handler (440): InvalidSDPRequestError, received bytes: 2000
+[2Ksecc-1  | Traceback (most recent call last):
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 122, in from_payload
+[2Ksecc-1  |     security = Security.from_byte(payload[:1])
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 41, in from_byte
+[2Ksecc-1  |     raise ValueError
+[2Ksecc-1  | ValueError
+[2Ksecc-1  | 
+[2Ksecc-1  | The above exception was the direct cause of the following exception:
+[2Ksecc-1  | 
+[2Ksecc-1  | Traceback (most recent call last):
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/secc/comm_session_handler.py", line 436, in process_incoming_udp_packet
+[2Ksecc-1  |     sdp_request = SDPRequest.from_payload(v2gtp_msg.payload)
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 127, in from_payload
+[2Ksecc-1  |     raise InvalidSDPRequestError from exc
+[2Ksecc-1  | iso15118.shared.exceptions.InvalidSDPRequestError
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:12,879 - iso15118.secc.transport.udp_server (158): Message received from ('fe80::42:c0ff:fea8:3', 51934, 0, 1089): 01fe9000000000020000
+[2Ksecc-1  | INFO    2026-11-28 22:24:12,880 - iso15118.secc.comm_session_handler (437): SDPRequest received: [Security: TLS, Protocol: TCP]
+[2Ksecc-1  | INFO    2026-11-28 22:24:12,880 - iso15118.secc.comm_session_handler (379): Reset current tcp handler.
+[2Ksecc-1  | WARNING    2026-11-28 22:24:12,880 - iso15118.secc.transport.tcp_server (149): Closing TCP server
+[2Ksecc-1  | INFO    2026-11-28 22:24:12,883 - iso15118.secc.transport.tcp_server (134): TLS server started at address fe80::42:c0ff:fea8:2%eth0 and port 56326
+[2Ksecc-1  | INFO    2026-11-28 22:24:12,893 - iso15118.secc.comm_session_handler (464): Sending SDPResponse: [ IP address: fe80::42:c0ff:fea8:2, Port: 56326 , Security: TLS , Transport: TCP ]
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:15,398 - iso15118.secc.transport.udp_server (158): Message received from ('fe80::42:c0ff:fea8:3', 51894, 0, 1089): 01fe9000000000021000
+[2Ksecc-1  | INFO    2026-11-28 22:24:15,398 - iso15118.secc.comm_session_handler (437): SDPRequest received: [Security: NO_TLS, Protocol: TCP]
+[2Ksecc-1  | INFO    2026-11-28 22:24:15,398 - iso15118.secc.comm_session_handler (379): Reset current tcp handler.
+[2Ksecc-1  | WARNING    2026-11-28 22:24:15,399 - iso15118.secc.transport.tcp_server (149): Closing TCP server
+[2Ksecc-1  | INFO    2026-11-28 22:24:15,399 - iso15118.secc.transport.tcp_server (134): TCP server started at address fe80::42:c0ff:fea8:2%eth0 and port 56326
+[2Ksecc-1  | INFO    2026-11-28 22:24:15,410 - iso15118.secc.comm_session_handler (464): Sending SDPResponse: [ IP address: fe80::42:c0ff:fea8:2, Port: 56326 , Security: NO_TLS , Transport: TCP ]
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:17,915 - iso15118.secc.transport.udp_server (158): Message received from ('fe80::42:c0ff:fea8:3', 52630, 0, 1089): 01fe9000000000022000
+[2Ksecc-1  | ERROR    2026-11-28 22:24:17,915 - iso15118.shared.messages.sdp (40): Invalid byte value for Security enum: 20
+[2Ksecc-1  | ERROR    2026-11-28 22:24:17,915 - iso15118.secc.comm_session_handler (440): InvalidSDPRequestError, received bytes: 2000
+[2Ksecc-1  | Traceback (most recent call last):
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 122, in from_payload
+[2Ksecc-1  |     security = Security.from_byte(payload[:1])
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 41, in from_byte
+[2Ksecc-1  |     raise ValueError
+[2Ksecc-1  | ValueError
+[2Ksecc-1  | 
+[2Ksecc-1  | The above exception was the direct cause of the following exception:
+[2Ksecc-1  | 
+[2Ksecc-1  | Traceback (most recent call last):
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/secc/comm_session_handler.py", line 436, in process_incoming_udp_packet
+[2Ksecc-1  |     sdp_request = SDPRequest.from_payload(v2gtp_msg.payload)
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 127, in from_payload
+[2Ksecc-1  |     raise InvalidSDPRequestError from exc
+[2Ksecc-1  | iso15118.shared.exceptions.InvalidSDPRequestError
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:20,419 - iso15118.secc.transport.udp_server (158): Message received from ('fe80::42:c0ff:fea8:3', 38122, 0, 1089): 01fe900000000002ff00
+[2Ksecc-1  | ERROR    2026-11-28 22:24:20,420 - iso15118.shared.messages.sdp (40): Invalid byte value for Security enum: ff
+[2Ksecc-1  | ERROR    2026-11-28 22:24:20,420 - iso15118.secc.comm_session_handler (440): InvalidSDPRequestError, received bytes: ff00
+[2Ksecc-1  | Traceback (most recent call last):
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 122, in from_payload
+[2Ksecc-1  |     security = Security.from_byte(payload[:1])
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 41, in from_byte
+[2Ksecc-1  |     raise ValueError
+[2Ksecc-1  | ValueError
+[2Ksecc-1  | 
+[2Ksecc-1  | The above exception was the direct cause of the following exception:
+[2Ksecc-1  | 
+[2Ksecc-1  | Traceback (most recent call last):
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/secc/comm_session_handler.py", line 436, in process_incoming_udp_packet
+[2Ksecc-1  |     sdp_request = SDPRequest.from_payload(v2gtp_msg.payload)
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 127, in from_payload
+[2Ksecc-1  |     raise InvalidSDPRequestError from exc
+[2Ksecc-1  | iso15118.shared.exceptions.InvalidSDPRequestError
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:22,924 - iso15118.secc.transport.udp_server (158): Message received from ('fe80::42:c0ff:fea8:3', 41289, 0, 1089): 01fe9000000000020100
+[2Ksecc-1  | ERROR    2026-11-28 22:24:22,924 - iso15118.shared.messages.sdp (40): Invalid byte value for Security enum: 01
+[2Ksecc-1  | ERROR    2026-11-28 22:24:22,924 - iso15118.secc.comm_session_handler (440): InvalidSDPRequestError, received bytes: 0100
+[2Ksecc-1  | Traceback (most recent call last):
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 122, in from_payload
+[2Ksecc-1  |     security = Security.from_byte(payload[:1])
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 41, in from_byte
+[2Ksecc-1  |     raise ValueError
+[2Ksecc-1  | ValueError
+[2Ksecc-1  | 
+[2Ksecc-1  | The above exception was the direct cause of the following exception:
+[2Ksecc-1  | 
+[2Ksecc-1  | Traceback (most recent call last):
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/secc/comm_session_handler.py", line 436, in process_incoming_udp_packet
+[2Ksecc-1  |     sdp_request = SDPRequest.from_payload(v2gtp_msg.payload)
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 127, in from_payload
+[2Ksecc-1  |     raise InvalidSDPRequestError from exc
+[2Ksecc-1  | iso15118.shared.exceptions.InvalidSDPRequestError
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:25,428 - iso15118.secc.transport.udp_server (158): Message received from ('fe80::42:c0ff:fea8:3', 43506, 0, 1089): 01fe9000000000020000
+[2Ksecc-1  | INFO    2026-11-28 22:24:25,428 - iso15118.secc.comm_session_handler (437): SDPRequest received: [Security: TLS, Protocol: TCP]
+[2Ksecc-1  | INFO    2026-11-28 22:24:25,429 - iso15118.secc.comm_session_handler (379): Reset current tcp handler.
+[2Ksecc-1  | WARNING    2026-11-28 22:24:25,429 - iso15118.secc.transport.tcp_server (149): Closing TCP server
+[2Ksecc-1  | INFO    2026-11-28 22:24:25,431 - iso15118.secc.transport.tcp_server (134): TLS server started at address fe80::42:c0ff:fea8:2%eth0 and port 56326
+[2Ksecc-1  | INFO    2026-11-28 22:24:25,441 - iso15118.secc.comm_session_handler (464): Sending SDPResponse: [ IP address: fe80::42:c0ff:fea8:2, Port: 56326 , Security: TLS , Transport: TCP ]
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:27,946 - iso15118.secc.transport.udp_server (158): Message received from ('fe80::42:c0ff:fea8:3', 36405, 0, 1089): 01fe9000000000022010
+[2Ksecc-1  | ERROR    2026-11-28 22:24:27,947 - iso15118.shared.messages.sdp (40): Invalid byte value for Security enum: 20
+[2Ksecc-1  | ERROR    2026-11-28 22:24:27,947 - iso15118.secc.comm_session_handler (440): InvalidSDPRequestError, received bytes: 2010
+[2Ksecc-1  | Traceback (most recent call last):
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 122, in from_payload
+[2Ksecc-1  |     security = Security.from_byte(payload[:1])
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 41, in from_byte
+[2Ksecc-1  |     raise ValueError
+[2Ksecc-1  | ValueError
+[2Ksecc-1  | 
+[2Ksecc-1  | The above exception was the direct cause of the following exception:
+[2Ksecc-1  | 
+[2Ksecc-1  | Traceback (most recent call last):
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/secc/comm_session_handler.py", line 436, in process_incoming_udp_packet
+[2Ksecc-1  |     sdp_request = SDPRequest.from_payload(v2gtp_msg.payload)
+[2Ksecc-1  |   File "/venv/lib/python3.10/site-packages/iso15118/shared/messages/sdp.py", line 127, in from_payload
+[2Ksecc-1  |     raise InvalidSDPRequestError from exc
+[2Ksecc-1  | iso15118.shared.exceptions.InvalidSDPRequestError
+[2Ksecc-1  | DEBUG    2026-11-28 22:24:30,451 - iso15118.secc.transport.udp_server (158): Message received from ('fe80::42:c0ff:fea8:3', 56856, 0, 1089): 01fe9000000000020000
+[2Ksecc-1  | INFO    2026-11-28 22:24:30,451 - iso15118.secc.comm_session_handler (437): SDPRequest received: [Security: TLS, Protocol: TCP]
+[2Ksecc-1  | INFO    2026-11-28 22:24:30,451 - iso15118.secc.comm_session_handler (379): Reset current tcp handler.
+[2Ksecc-1  | WARNING    2026-11-28 22:24:30,452 - iso15118.secc.transport.tcp_server (149): Closing TCP server
+[2Ksecc-1  | INFO    2026-11-28 22:24:30,455 - iso15118.secc.transport.tcp_server (134): TLS server started at address fe80::42:c0ff:fea8:2%eth0 and port 56326
+[2Ksecc-1  | INFO    2026-11-28 22:24:30,465 - iso15118.secc.comm_session_handler (464): Sending SDPResponse: [ IP address: fe80::42:c0ff:fea8:2, Port: 56326 , Security: TLS , Transport: TCP ]
