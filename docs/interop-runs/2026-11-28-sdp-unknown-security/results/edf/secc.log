@@ -1,0 +1,38 @@
+[38;21m[2026-11-28 22:25:05,813] INFO (physical_interface): 61851 state set to A.[0m
+[38;21m[2026-11-28 22:25:05,813] INFO (start_evse): Starting EVSE.[0m
+[38;21m[2026-11-28 22:25:05,814] INFO (physical_interface): Duty cycle set to 100.[0m
+[38;21m[2026-11-28 22:25:05,814] INFO (start_evse): Waiting for EV to plug.[0m
+[38;21m[2026-11-28 22:25:05,814] INFO (physical_interface): 61851 state set to B.[0m
+[38;21m[2026-11-28 22:25:06,816] INFO (udp_server): Starting UDP server.[0m
+[38;21m[2026-11-28 22:25:06,821] INFO (udp_server): Waiting for discovery request...[0m
+[38;21m[2026-11-28 22:25:06,821] INFO (tcp_server): Starting TCP server.[0m
+[38;21m[2026-11-28 22:25:09,019] INFO (udp_server): Received request from ('fd00:e0f:5d9::3', 58982, 0, 0).[0m
+[38;21m[2026-11-28 22:25:09,019] INFO (message_handling): Message is valid.[0m
+[38;21m[2026-11-28 22:25:09,020] INFO (udp_server): Sent response to ('fd00:e0f:5d9::3', 58982, 0, 0).[0m
+[38;21m[2026-11-28 22:25:11,525] INFO (udp_server): Received request from ('fe80::42:c0ff:fea8:1003', 59419, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:11,526] INFO (message_handling): Message is valid.[0m
+[38;21m[2026-11-28 22:25:11,526] INFO (udp_server): Sent response to ('fe80::42:c0ff:fea8:1003', 59419, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:14,032] INFO (udp_server): Received request from ('fe80::42:c0ff:fea8:1003', 42015, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:14,032] INFO (message_handling): Message is valid.[0m
+[38;21m[2026-11-28 22:25:14,033] INFO (udp_server): Sent response to ('fe80::42:c0ff:fea8:1003', 42015, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:16,538] INFO (udp_server): Received request from ('fe80::42:c0ff:fea8:1003', 57758, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:16,538] INFO (message_handling): Message is valid.[0m
+[38;21m[2026-11-28 22:25:16,539] INFO (udp_server): Sent response to ('fe80::42:c0ff:fea8:1003', 57758, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:19,045] INFO (udp_server): Received request from ('fe80::42:c0ff:fea8:1003', 40733, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:19,045] INFO (message_handling): Message is valid.[0m
+[38;21m[2026-11-28 22:25:19,045] INFO (udp_server): Sent response to ('fe80::42:c0ff:fea8:1003', 40733, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:21,551] INFO (udp_server): Received request from ('fe80::42:c0ff:fea8:1003', 43993, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:21,551] INFO (message_handling): Message is valid.[0m
+[38;21m[2026-11-28 22:25:21,552] INFO (udp_server): Sent response to ('fe80::42:c0ff:fea8:1003', 43993, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:24,057] INFO (udp_server): Received request from ('fe80::42:c0ff:fea8:1003', 42242, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:24,058] INFO (message_handling): Message is valid.[0m
+[38;21m[2026-11-28 22:25:24,058] INFO (udp_server): Sent response to ('fe80::42:c0ff:fea8:1003', 42242, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:26,564] INFO (udp_server): Received request from ('fe80::42:c0ff:fea8:1003', 37104, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:26,564] INFO (message_handling): Message is valid.[0m
+[38;21m[2026-11-28 22:25:26,565] INFO (udp_server): Sent response to ('fe80::42:c0ff:fea8:1003', 37104, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:29,070] INFO (udp_server): Received request from ('fe80::42:c0ff:fea8:1003', 53844, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:29,070] INFO (message_handling): Message is valid.[0m
+[38;21m[2026-11-28 22:25:29,070] INFO (udp_server): Sent response to ('fe80::42:c0ff:fea8:1003', 53844, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:31,575] INFO (udp_server): Received request from ('fe80::42:c0ff:fea8:1003', 37995, 0, 1094).[0m
+[38;21m[2026-11-28 22:25:31,576] INFO (message_handling): Message is valid.[0m
+[38;21m[2026-11-28 22:25:31,576] INFO (udp_server): Sent response to ('fe80::42:c0ff:fea8:1003', 37995, 0, 1094).[0m
