@@ -1040,6 +1040,29 @@ open from the 2026-08-08 EVerest run until the requirement text settled it, and 
 
 ## Structural — will not close without someone else building something
 
+- **The vehicle's metering receipt never reaches a backend, by OCPP's design.** Read on 2026-11-30 in
+  the prose part of OCPP 2.1 Edition 1 and 2.0.1 Edition 3, which say the same
+  ([what was decided](normative-basis.md#what-ocpp-does-with-the-receipt-it-keeps-it-at-the-station)).
+  - **What the text says.** `J03.FR.04` tells the station not to pass the reading from a
+    `MeteringReceiptReq` to the CSMS, and to report meter values by `J02` instead. Chapter M has the
+    station verify the receipt itself, and then delete the contract chain when the transaction ends.
+  - **What that costs.** The secondary actor that `[V2G2-904]` NOTE 1 presupposes has no OCPP path,
+    and no message or schema field carries a receipt. `-20`'s `MeteringConfirmationReq` is not
+    mentioned anywhere in 2.1 Part 2. So the vehicle's side of the three-way comparison in
+    `EVSimulatorApp/docs/CONCEPT.md` §4.3 ends at the station. Only a proprietary carrier
+    (`customData`, or `SignedMeterValue` with an `encodingMethod` of our own) gets it further, and then
+    only if the CSMS also gets the original EXI bytes and the contract certificate.
+  - **What it changes for the reports.** A station that does not forward the receipt
+    ([`everest-evsev2g-metering-chain`](reports/everest-evsev2g-metering-chain.md), the empty publish
+    function) follows OCPP. That cannot be a finding, and the report does not make it one.
+  - **The one lever OCPP does give, and we do not model it.** `ISO15118Ctrlr.RequestMeteringReceipt`
+    makes the station get a receipt before it sends a fiscal meter value. `J03.FR.04`'s note reads it
+    as *every* value sent to the CSMS being acknowledged first. That is OCPP's own answer to
+    `iso2-ac-pnc-meter-norecord`, where the station books one signed reading the vehicle never signed
+    a receipt over. `OcppTransactionRecord` in `EVSimulatorApp.Ocpp` has no such switch, and it carries
+    the meter's signatures only, never the vehicle's. That half is ours, and nothing stops it.
+  - **What closes the rest:** a carrier defined by the OCA, or a convention past the CSMS (the Chargy
+    paper's report path).
 - **tux-evse, everything -20.** Their stack speaks ISO 15118-2 and DIN 70121. The whole `-20` column
   is `—` and stays that way.
 - **eVDriveFlow, Plug & Charge.** Established 2026-08-11 rather than assumed: **they implement none.**
