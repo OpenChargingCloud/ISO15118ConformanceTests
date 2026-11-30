@@ -28,6 +28,7 @@ can check you in ten seconds; a reader without one still learns which obligation
 | ISO/DIS 15118-2:2022 | **Draft** of a *revision*, ballot closed 2023-01-02 | **Read the caveat below** |
 | EN ISO 15118-8:2020 | Published | Full, for what it covers — wireless physical and data link layers only |
 | *ISO 15118 Manual*, Mültin, 2019 | Not a standard | Explanatory. Never a citation for a conformance claim |
+| OCPP 2.1 Edition 1, Part 2 (2025-01-23) and OCPP 2.0.1 Edition 3, Part 2 (2024-05-06) | Published by the OCA, kept outside this repository | Full for what the station owes its CSMS. Says nothing about what ISO 15118 obliges; where it describes an ISO message, ISO decides. The paraphrase rule applies to it too |
 
 ### The -2 caveat, which matters more than it looks
 
@@ -551,6 +552,43 @@ changed a claim, and the second time it **rescued** one rather than retiring it.
 Carries the **`-2` document caveat** above: these identifiers are read from the 2022 DIS revision.
 The risk is the usual low one — they sit in ranges that predate it — but `[V2G2-902]`'s wording is
 what the filing rests on, so it is worth re-reading against a 2014 copy before the report goes out.
+
+### What OCPP does with the receipt: it keeps it at the station
+
+Read on 2026-11-30, to answer whether a station can hand the vehicle's `MeteringReceiptReq` to its
+CSMS. The JSON schemas had already said there is no field for it. The prose was the open half, and
+it turned out to be a decision, not an omission. 2.1 Edition 1 and 2.0.1 Edition 3 agree on every
+point below, so the page numbers are given for both.
+
+- **`J03.FR.04`** (2.1 p. 311, 2.0.1 p. 239) — **SHOULD NOT**. The station should not pass the
+  reading from the vehicle's `MeteringReceiptReq` to the CSMS in a `TransactionEventRequest`
+  (`Updated`). It should send its transaction meter values by use case `J02` instead. The note
+  beside it keeps the receipt useful as a gate: a station may make every fiscal meter value it sends
+  to the CSMS wait for the vehicle's acknowledgement. `J03` itself (2.1 p. 310) draws the sequence
+  as receipt in, plain `TransactionEventRequest` out, and points to ISO 15118-1 use case F1 for the
+  rest.
+- **`ISO15118Ctrlr.RequestMeteringReceipt`** (2.1 pp. 766–767, 2.0.1 p. 481) — an optional, writable
+  boolean that turns the gate on: the station requests a receipt before it sends a fiscal meter value.
+- **Chapter M, introduction** (2.1 pp. 426–427, 2.0.1 p. 311) — informative prose, no requirement ID.
+  The station verifies the receipt's signature itself, offline, with the contract chain from
+  `PaymentDetailsReq` and an MO root the CSO installed. It keeps that chain only while the
+  transaction is active, and deletes it afterwards.
+- **`-20` is absent.** `MeteringConfirmationReq` does not appear anywhere in 2.1 Part 2.
+
+**What this decides.** The secondary actor of `[V2G2-904]` NOTE 1 has no path in OCPP. ISO lets the
+station skip verification because someone else can re-verify later. OCPP does not take the receipt
+there, and once the chain is deleted the station cannot re-verify it either. So the vehicle's
+signature ends at the station, by design. A station that does not forward it is conformant, and no
+report of ours may count that against it. `J03.FR.04` is about the *reading* in the receipt (do not
+bill the echoed value). It does not forbid carrying the receipt in `customData`, so a proprietary
+carrier is no violation. Nothing standard reads it, though. Recorded as structural in
+[`open-work.md`](open-work.md).
+
+**And what it settles for a bare receipt request.** With `RequestMeteringReceipt` on, the shape
+recorded as `iso2-ac-pnc-meter-norecord` cannot happen at the OCPP side. There the station asks for a
+receipt without a new `MeterInfo`, and the vehicle signs the previous reading. The withheld reading
+is never acknowledged, so the gate holds it back from the CSMS. Today the station books it anyway.
+This is a station setting, not an ISO duty, so it leaves `[V2G2-790]` and `[V2G2-408]` as they were.
 
 ### Which credential the EV puts in the TLS handshake, and which root certifies it
 
