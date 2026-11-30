@@ -28,7 +28,7 @@ can check you in ten seconds; a reader without one still learns which obligation
 | ISO/DIS 15118-2:2022 | **Draft** of a *revision*, ballot closed 2023-01-02 | **Read the caveat below** |
 | EN ISO 15118-8:2020 | Published | Full, for what it covers — wireless physical and data link layers only |
 | *ISO 15118 Manual*, Mültin, 2019 | Not a standard | Explanatory. Never a citation for a conformance claim |
-| OCPP 2.1 Edition 1, Part 2 (2025-01-23) and OCPP 2.0.1 Edition 3, Part 2 (2024-05-06) | Published by the OCA, kept outside this repository | Full for what the station owes its CSMS. Says nothing about what ISO 15118 obliges; where it describes an ISO message, ISO decides. The paraphrase rule applies to it too |
+| OCPP 2.1 Edition 2, Part 2 and Part 6 (2025-12-03, the current edition), 2.1 Edition 1, Part 2 (2025-01-23), and 2.0.1 Edition 3, Part 2 (2024-05-06) | Published by the OCA, kept outside this repository | Full for what the station owes its CSMS. Says nothing about what ISO 15118 obliges; where it describes an ISO message, ISO decides. The paraphrase rule applies to it too |
 
 ### The -2 caveat, which matters more than it looks
 
@@ -557,23 +557,29 @@ what the filing rests on, so it is worth re-reading against a 2014 copy before t
 
 Read on 2026-11-30, to answer whether a station can hand the vehicle's `MeteringReceiptReq` to its
 CSMS. The JSON schemas had already said there is no field for it. The prose was the open half, and
-it turned out to be a decision, not an omission. 2.1 Edition 1 and 2.0.1 Edition 3 agree on every
-point below, so the page numbers are given for both.
+it turned out to be a decision, not an omission. 2.1 Edition 2, the current one, 2.1 Edition 1 and
+2.0.1 Edition 3 agree on every point below. Edition 2 was read the same day and changes nothing
+here. The page numbers are given for all three as Ed2 / Ed1 / 2.0.1.
 
-- **`J03.FR.04`** (2.1 p. 311, 2.0.1 p. 239) — **SHOULD NOT**. The station should not pass the
+- **`J03.FR.04`** (pp. 313 / 311 / 239) — **SHOULD NOT**. The station should not pass the
   reading from the vehicle's `MeteringReceiptReq` to the CSMS in a `TransactionEventRequest`
   (`Updated`). It should send its transaction meter values by use case `J02` instead. The note
   beside it keeps the receipt useful as a gate: a station may make every fiscal meter value it sends
-  to the CSMS wait for the vehicle's acknowledgement. `J03` itself (2.1 p. 310) draws the sequence
+  to the CSMS wait for the vehicle's acknowledgement. `J03` itself (Ed1 p. 310) draws the sequence
   as receipt in, plain `TransactionEventRequest` out, and points to ISO 15118-1 use case F1 for the
   rest.
-- **`ISO15118Ctrlr.RequestMeteringReceipt`** (2.1 pp. 766–767, 2.0.1 p. 481) — an optional, writable
+- **`ISO15118Ctrlr.RequestMeteringReceipt`** (pp. 780 / 766–767 / 481) — an optional, writable
   boolean that turns the gate on: the station requests a receipt before it sends a fiscal meter value.
-- **Chapter M, introduction** (2.1 pp. 426–427, 2.0.1 p. 311) — informative prose, no requirement ID.
+- **Chapter M, introduction** (pp. 433 / 426–427 / 311) — informative prose, no requirement ID.
   The station verifies the receipt's signature itself, offline, with the contract chain from
   `PaymentDetailsReq` and an MO root the CSO installed. It keeps that chain only while the
   transaction is active, and deletes it afterwards.
-- **`-20` is absent.** `MeteringConfirmationReq` does not appear anywhere in 2.1 Part 2.
+- **`-20` is absent, in both 2.1 editions.** `MeteringConfirmationReq`, `SignedMeteringData` and
+  `MeterSignature` do not appear in Part 2. `J03` uses `-2` messages only. The guidance in Chapter M
+  is built on the `-2` signature table and takes the chain from `PaymentDetailsReq`. `-20` has no such
+  message, because its contract certificate comes with `AuthorizationReq`. So the guidance does not
+  even fit `-20`.
+- **No test case.** Part 6 of Edition 2 covers no metering receipt, for either part.
 
 **What this decides.** The secondary actor of `[V2G2-904]` NOTE 1 has no path in OCPP. ISO lets the
 station skip verification because someone else can re-verify later. OCPP does not take the receipt
@@ -583,6 +589,14 @@ report of ours may count that against it. `J03.FR.04` is about the *reading* in 
 bill the echoed value). It does not forbid carrying the receipt in `customData`, so a proprietary
 carrier is no violation. Nothing standard reads it, though. Recorded as structural in
 [`open-work.md`](open-work.md).
+
+**For `-20` it decides nothing, and that is the sharper gap.** `-20` expects the confirmation to
+travel further than `-2` did. NOTE 1 to `[V2G20-1808]` says any eMSP might use `SignedMeteringData`
+for billing. NOTE 3 to `[V2G20-904]` has the station pass it on, with the contract certificate (or
+its ID and issuing CA), to a secondary actor. OCPP neither forbids nor allows that for `-20`. It does
+not mention the confirmation, so there is no path, no gate and no verification guidance. Whether
+`RequestMeteringReceipt` covers the `-20` confirmation is not said either. Its wording is generic,
+but every passage around it is `-2`.
 
 **And what it settles for a bare receipt request.** With `RequestMeteringReceipt` on, the shape
 recorded as `iso2-ac-pnc-meter-norecord` cannot happen at the OCPP side. There the station asks for a

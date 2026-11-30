@@ -1041,14 +1041,17 @@ open from the 2026-08-08 EVerest run until the requirement text settled it, and 
 ## Structural — will not close without someone else building something
 
 - **The vehicle's metering receipt never reaches a backend, by OCPP's design.** Read on 2026-11-30 in
-  the prose part of OCPP 2.1 Edition 1 and 2.0.1 Edition 3, which say the same
+  the prose part of OCPP 2.1 Edition 2 (the current one), 2.1 Edition 1 and 2.0.1 Edition 3, which
+  say the same
   ([what was decided](normative-basis.md#what-ocpp-does-with-the-receipt-it-keeps-it-at-the-station)).
   - **What the text says.** `J03.FR.04` tells the station not to pass the reading from a
     `MeteringReceiptReq` to the CSMS, and to report meter values by `J02` instead. Chapter M has the
     station verify the receipt itself, and then delete the contract chain when the transaction ends.
   - **What that costs.** The secondary actor that `[V2G2-904]` NOTE 1 presupposes has no OCPP path,
-    and no message or schema field carries a receipt. `-20`'s `MeteringConfirmationReq` is not
-    mentioned anywhere in 2.1 Part 2. So the vehicle's side of the three-way comparison in
+    and no message or schema field carries a receipt. For `-20` OCPP says nothing at all, in either
+    2.1 edition. Yet `-20`'s own notes (`[V2G20-1808]`, `[V2G20-904]`) expect `SignedMeteringData`
+    to reach an eMSP or another secondary actor. No OCPP test case covers a receipt either. So the
+    vehicle's side of the three-way comparison in
     `EVSimulatorApp/docs/CONCEPT.md` §4.3 ends at the station. Only a proprietary carrier
     (`customData`, or `SignedMeterValue` with an `encodingMethod` of our own) gets it further, and then
     only if the CSMS also gets the original EXI bytes and the contract certificate.
