@@ -1336,6 +1336,35 @@ open from the 2026-08-08 EVerest run until the requirement text settled it, and 
   still walls, which is now the evidence rather than the obstacle.
 - **A methodological item, from the EVerest MQTT run:** *"Run every future session twice, in every
   harness. One session is not a test of a station."* Not systematically applied.
+- **An SDP security value nobody defines, asked of every SECC on 2026-11-28.** The question comes from
+  the concept paper [ISO 15118 over SSH](https://github.com/OpenChargingTechnology/Whitepapers/blob/master/ISO15118-over-SSH/README.md),
+  §4.1, which proposes `0x20` for SSH. Each SECC was sent `0x20`, `0xFF` and `0x01` by multicast, with
+  known values between them as controls
+  ([run](interop-runs/2026-11-28-sdp-unknown-security/notes.md)):
+  - **Silent:** EVerest 2026.10.0 (`EvseV2G`, `Evse15118D20` and `IsoMux`) and Josev.
+  - **Answers with its own value:** ours and eVDriveFlow.
+  - **Echoes the value back:** tux-evse, pointing at its **plain-TCP** port.
+
+  Every SECC survived and answered the valid request that followed. EVerest going silent after 18 s
+  is its `[V2G2-723]` setup timer, proven by two control arms, and not the probe.
+  <br>**What is open from it is not in the matrix, and none of it is a cell:**
+  - **Four side findings that no report holds yet.** They are not drafted, and whether they become
+    reports of their own or sections of existing ones is undecided:
+    - tux-evse `mem::transmute`s the untrusted security and transport octets into two-variant enums.
+      That is undefined behaviour, and in this build it produced the echo.
+    - tux-evse, in its no-TLS configuration, answers `0x00` with a TLS endpoint on **port 0**.
+    - eVDriveFlow does not read the request. It sends the response it built at start-up to any datagram
+      with a valid V2GTP header. If it is drafted, it goes with the other eVDriveFlow ones as a patch,
+      because nobody there answers an issue.
+    - Josev writes a ten-line traceback for every invalid datagram. That is log volume any sender can
+      cause, and it is the weakest of the four; it may not be worth filing at all.
+  - **Untested, and it needs a PLC interface:** eVDriveFlow advertised its ULA in the Docker network
+    instead of a link-local address. Whether it does the same on a real interface is not known.
+  - **The EVCC rules the run produced live only in the paper.** They are: send `0x20` and the fallback
+    request right after it; treat an answer of `0x20` as a claim; confirm SSH by the `SSH-2.0-` banner.
+    No EVCC of ours implements them, and no SECC of ours offers SSH. That is concept work, not a gap
+    in what we have shipped, and it gets its own entries here once the paper turns into an
+    implementation.
 - ~~**A candidate seventeenth filing, unwritten:** counterparty `iso-20` certificate scripts that emit
   secp256r1 material.~~ **Written 2026-08-08:**
   [`josev-iso20-pki-curve.md`](reports/josev-iso20-pki-curve.md). It turned out to be one script in two
