@@ -34,9 +34,11 @@ namespace ISO15118ConformanceTests.Simulation.TestData
     /// Every <see cref="V2GTestPki"/> is such a chain, and every one has a name of its own (see
     /// <see cref="V2GTestPki.Create"/>), so every run of the mutual-TLS tests left two more Vehicle Sub-CAs
     /// behind. By 2026-12-06, CurrentUser\CA held 118 of them. The store is shared by every process of the
-    /// user, and every context built and every chain built with custom trust loads all of it. Opening it then
-    /// cost some 0.4 s of CPU, and other suites' TLS tests on the same machine ran past their bounds.
-    /// The same helper in Hermod (HermodTests/Helpers/InstalledAuthorities.cs) came from the same finding.
+    /// user, and every context built and every chain built with custom trust loads all of it. With no end
+    /// to the growth, that load becomes the cost of every TLS test on the machine: Hermod measured about
+    /// 0.14 ms of CPU per certificate when its own tests had left 3,825 behind, and added the same helper
+    /// (HermodTests/Helpers/InstalledAuthorities.cs). At 118 the count did not show yet: opening the store
+    /// cost some 0.4 s of CPU on that day both before and after they were removed.
     /// </para>
     /// </remarks>
     internal static class InstalledAuthorities
