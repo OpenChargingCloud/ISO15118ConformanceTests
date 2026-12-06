@@ -208,6 +208,10 @@ namespace ISO15118ConformanceTests.Simulation.TestData
 
         public void Dispose()
         {
+            // Windows' TLS put the CAs of this hierarchy into an intermediate CA store when a context was built
+            // with them; with a name of their own per hierarchy, they would stay there for good.
+            InstalledAuthorities.Remove([Root, .. _seccIntermediates, .. _vehicleIntermediates]);
+
             SeccServerCert.Dispose();
             VehicleClientCert.Dispose();
             Root.Dispose();
