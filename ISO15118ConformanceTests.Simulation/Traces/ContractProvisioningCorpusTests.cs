@@ -33,6 +33,8 @@ using cloud.charging.open.protocols.ISO15118_2.Generated;
 using Iso20             = cloud.charging.open.protocols.ISO15118_20.CommonMessages.Generated;
 using Iso20Sig          = cloud.charging.open.protocols.ISO15118_20.CommonMessages.V2GSignature;
 using Iso20Check        = cloud.charging.open.protocols.ISO15118.StateMachines.Iso20.Iso20ContractCheck;
+using Iso20Sign         = cloud.charging.open.protocols.ISO15118.StateMachines.Iso20.XmlDsigInteropSign;
+using Iso20Suite        = cloud.charging.open.protocols.ISO15118.StateMachines.Iso20.XmlDsigSuite;
 using Iso20Provisioning = cloud.charging.open.protocols.ISO15118.StateMachines.Iso20.ContractProvisioning;
 
 namespace ISO15118ConformanceTests.Simulation.Traces;
@@ -61,11 +63,11 @@ namespace ISO15118ConformanceTests.Simulation.Traces;
 /// come out. That is what <c>recoveredKeyD</c> is, and it is the single most load-bearing field here.
 /// </para>
 /// <para>
-/// <b>The two protocols share no code and the corpus keeps them apart.</b> -2 is P-256, an ANSI X9.63
-/// KDF (counter <i>after</i> Z), AES-128-<b>CBC</b>, and four signature references. -20 is P-521, a
-/// ConcatKDF (counter <i>before</i> Z), AES-256-<b>GCM</b>, and one reference. Every one of those
-/// differences is a place a port could quietly reuse the wrong half, which is why both halves are
-/// written out rather than parameterised over a curve.
+/// <b>The two protocols share no code and the corpus keeps them apart.</b> -2 is P-256, SHA-256 in the
+/// KDF, AES-128-<b>CBC</b>, and four signature references. -20 is P-521, SHA-512 in the KDF,
+/// AES-256-<b>GCM</b> with additional data, and one reference. Every one of those differences is a place
+/// a port could quietly reuse the wrong half, which is why both halves are written out rather than
+/// parameterised over a curve.
 /// </para>
 /// <para>
 /// <b>CBC authenticates nothing, and the corpus says so out loud.</b> The -2 <c>install-wrong-receiver</c>
@@ -76,11 +78,24 @@ namespace ISO15118ConformanceTests.Simulation.Traces;
 /// is a -2 field only: -20 does not need the check, because its cipher already made it.
 /// </para>
 /// <para>
-/// <b>Honesty note, inherited.</b> The KDFs are the ones <c>ContractProvisioning</c> implements, with
-/// empty SharedInfo/OtherInfo. No external stack implements either exchange to diff against — Josev
-/// raises <c>NotImplementedError</c> on -20 provisioning on both sides — so these payload octets are
-/// self-consistent across our three languages and nothing more. The wire <i>messages</i> around them stay
-/// byte-exact per the usual oracles. This is a cross-port agreement corpus, not a conformance claim.
+/// <b>What the -20 key is bound to.</b> GCM authenticates the PCID of the car and the subject key
+/// identifier of the contract certificate along with the key ([V2G20-2492]). Neither is a field of its
+/// own in the response: the first is the common name of the car's OEM certificate and recorded here as
+/// <c>pcid</c>, the second has to be read from the certificate. The <c>install-*-pcid</c> and
+/// <c>install-*-key-identifier</c> cases are about nothing else.
+/// </para>
+/// <para>
+/// <b>Honesty note.</b> Until 2026-12-28 this file pinned two KDFs that no other implementation has, and
+/// everything here agreed, because all of it was ours. They are the ones of [V2G2-818] and [V2G20-2535]
+/// now, and WWCP_ISO15118 holds them to values calculated with other software. No external stack
+/// answers a -20 provisioning request, so for -20 that is a reading of the standard which nobody else has
+/// confirmed. The wire <i>messages</i> around the payload stay byte-exact per the usual oracles.
+/// </para>
+/// <para>
+/// <b>Which octets are signed.</b> Both standards want the <c>SignedInfo</c> encoded with the schema of
+/// XMLDSig alone ([V2G2-1020], [V2G20-1449]), and that is what our station does since 2026-12-28 and what
+/// the cases here have unless they say otherwise. Before that it used the grammar of the message set. The
+/// <c>install-older-*</c> cases have that form: a car accepts both, and must not accept more than that.
 /// </para>
 /// <para>
 /// Keys and certificate validity are fixed so that the identities in this file are stable across
@@ -150,6 +165,10 @@ public class ContractProvisioningCorpusTests
     private const string InstalledEmaid = "DE-VAN-C00000001-6";
     private const string RenewedEmaid   = "DE-VAN-C00000009-7";
 
+    /// <summary>The common name of the -20 car's OEM certificate, and what the key is bound to.</summary>
+    private const string Pcid      = "VANAHE1M000000001";
+    private const string OtherPcid = "VANAHE1M000000002";
+
     /// <summary>Pinned validity, so a regenerated certificate differs from its predecessor only in the
     /// serial .NET mints for it.</summary>
     private static readonly DateTimeOffset NotBefore = DateTimeOffset.FromUnixTimeSeconds(1_767_225_600);
@@ -176,13 +195,18 @@ public class ContractProvisioningCorpusTests
     /// <summary>A self-signed leaf for <paramref name="key"/>, with the key usages a provisioning
     /// credential needs: DigitalSignature to sign its request, KeyAgreement to receive the wrapped
     /// contract. Without the second, .NET refuses to hand out an ECDH view of the certificate at all —
-    /// which is a real deployment mistake and not only a test detail.</summary>
-    private static byte[] SelfSigned(string subject, ECDsa key, HashAlgorithmName hash)
+    /// which is a real deployment mistake and not only a test detail.
+    /// <paramref name="keyIdentifier"/> adds a subject key identifier made that way; without it there is
+    /// none.</summary>
+    private static byte[] SelfSigned(string subject, ECDsa key, HashAlgorithmName hash,
+                                     X509SubjectKeyIdentifierHashAlgorithm? keyIdentifier = null)
     {
         var request = new CertificateRequest(subject, key, hash);
         request.CertificateExtensions.Add(new X509BasicConstraintsExtension(false, false, 0, true));
         request.CertificateExtensions.Add(new X509KeyUsageExtension(
             X509KeyUsageFlags.DigitalSignature | X509KeyUsageFlags.KeyAgreement, true));
+        if (keyIdentifier is { } algorithm)
+            request.CertificateExtensions.Add(new X509SubjectKeyIdentifierExtension(request.PublicKey, algorithm, false));
         using var certificate = request.CreateSelfSigned(NotBefore, NotAfter);
         return certificate.RawData;
     }
@@ -223,14 +247,15 @@ public class ContractProvisioningCorpusTests
 
     /// <summary>The header signature over the four elements. <paramref name="omitEmaid"/> drops the fourth
     /// reference — the response is otherwise perfectly sound, and a verifier that reads the references it
-    /// finds rather than the four it is owed accepts it.</summary>
+    /// finds rather than the four it is owed accepts it. <paramref name="olderForm"/> signs the SignedInfo as
+    /// encoded with the grammar of the message set.</summary>
     private static SignatureType SignIso2(CertificateChainType chain,
                                           ContractSignatureEncryptedPrivateKeyType key,
                                           DiffieHellmanPublickeyType dhPublicKey,
                                           EMAIDType emaid,
                                           ECDsa signingKey,
-                                          bool standalone = false,
-                                          bool omitEmaid  = false)
+                                          bool olderForm = false,
+                                          bool omitEmaid = false)
     {
 
         var buf = new byte[4096];
@@ -247,13 +272,9 @@ public class ContractProvisioningCorpusTests
 
         var signedInfo = V2GSignature.BuildSignedInfo(references, includeExiTransform: true);
 
-        var value = standalone
-            ? signingKey.SignData(XmlDsigInterop2.StandaloneOctets(signedInfo)
-                                      ?? throw new InvalidOperationException("standalone encode failed."),
-                                  HashAlgorithmName.SHA256, DSASignatureFormat.IeeeP1363FixedFieldConcatenation)
-            : V2GSignature.Sign(signedInfo, signingKey);
-
-        return V2GSignature.BuildSignature(signedInfo, value);
+        return olderForm
+                   ? V2GSignature.BuildSignature(signedInfo, V2GSignature.Sign(signedInfo, signingKey))
+                   : XmlDsigInterop2.Sign(signedInfo, signingKey);
 
     }
 
@@ -277,15 +298,23 @@ public class ContractProvisioningCorpusTests
 
     #region ISO 15118-20
 
-    private static Iso20.SignedInstallationDataType Iso20InstallData(ECDiffieHellman receiver, ECDsa contractKey,
-                                                                     ECDsa subCaKey, string subject)
+    /// <summary>What the station signs. <paramref name="wrappedFor"/> is the certificate the key is bound to,
+    /// where that is not the one the message carries.</summary>
+    private static Iso20.SignedInstallationDataType Iso20InstallData(
+        ECDiffieHellman receiver, ECDsa contractKey, ECDsa subCaKey, string subject,
+        string pcid = Pcid,
+        X509SubjectKeyIdentifierHashAlgorithm? keyIdentifier = X509SubjectKeyIdentifierHashAlgorithm.ShortSha1,
+        byte[]? wrappedFor = null)
     {
 
-        var (dhPublicKey, wrapped) = Iso20Provisioning.EncryptContractKey(receiver.PublicKey, contractKey);
+        var certificate = SelfSigned(subject, contractKey, HashAlgorithmName.SHA512, keyIdentifier);
+
+        using var boundTo = X509CertificateLoader.LoadCertificate(wrappedFor ?? certificate);
+        var (dhPublicKey, wrapped) = Iso20Provisioning.EncryptContractKey(receiver.PublicKey, contractKey, pcid, boundTo);
 
         return new Iso20.SignedInstallationDataType("sid1",
             new Iso20.ContractCertificateChainType(
-                SelfSigned(subject, contractKey, HashAlgorithmName.SHA512),
+                certificate,
                 new Iso20.SubCertificatesType(new[] {
                     SelfSigned("CN=Vanaheimr MO Sub-CA (dev)", subCaKey, HashAlgorithmName.SHA512) })),
             Iso20.EcdhCurve.SECP521, dhPublicKey,
@@ -294,12 +323,15 @@ public class ContractProvisioningCorpusTests
     }
 
     private static Iso20.SignatureType SignIso20(Iso20.SignedInstallationDataType data, ECDsa signingKey,
-                                                 string? referenceId = null)
+                                                 string? referenceId = null, bool olderForm = false)
     {
 
         var buf = new byte[8192];
         if (!Iso20.CommonMessagesCodec.EncodeFragment_SignedInstallationData(data, buf, out int n))
             throw new InvalidOperationException("SignedInstallationData fragment encode failed.");
+
+        if (!olderForm)
+            return Iso20Sign.Sign(referenceId ?? data.Id, buf.AsSpan(0, n), signingKey, Iso20Suite.Iso20);
 
         var signedInfo = Iso20Sig.BuildSignedInfo(referenceId ?? data.Id,
                              Iso20Sig.Digest(buf.AsSpan(0, n)), includeExiTransform: true);
@@ -365,30 +397,31 @@ public class ContractProvisioningCorpusTests
                 expected = new
                 {
                     signaturePresent = true, references = 4, digestOk = true, signatureOk = true,
-                    signatureGrammar = "iso2-msgdef",
+                    signatureGrammar = "xmldsig-standalone",
                     recoveredKeyD = iso2ContractScalar, keyMatchesCertificate = true,
                     emaid = InstalledEmaid,
                 },
             });
         }
 
-        // (2) the same, signed under Josev's standalone xmldsig grammar. Same SignedInfo on the wire,
-        //     different octets underneath — the case that makes trying both grammars necessary.
+        // (2) the same in the older form. Same SignedInfo on the wire, different octets underneath — the
+        //     case that makes trying both grammars necessary.
         {
             var (chain, key, dh, emaid) = Iso2Elements(iso2Receiver, iso2Contract, InstalledEmaid);
             iso2Cases.Add(new
             {
-                name = "install-standalone",
-                what = "The same installation with the SignedInfo signed over its STANDALONE xmldsig "
-                     + "encoding. A verifier that knows only ISO's grammar rejects a peer in the field.",
+                name = "install-older-grammar",
+                what = "The same installation with the SignedInfo signed as encoded with the grammar of the "
+                     + "MESSAGE SET, which is what our own station did until 2026-12-28. The standard asks "
+                     + "for the schema of XMLDSig alone; a car that knows nothing else refuses older stations.",
                 frame        = EncodeIso2(new CertificateInstallationResType(
                                    ResponseCode.OK, provisioningChain, chain, key, dh, emaid),
-                                   SignIso2(chain, key, dh, emaid, provisioningKey, standalone: true)),
+                                   SignIso2(chain, key, dh, emaid, provisioningKey, olderForm: true)),
                 receiverKeyD = Iso2ReceiverKeyD,
                 expected = new
                 {
                     signaturePresent = true, references = 4, digestOk = true, signatureOk = true,
-                    signatureGrammar = "xmldsig-standalone",
+                    signatureGrammar = "iso2-msgdef",
                     recoveredKeyD = iso2ContractScalar, keyMatchesCertificate = true,
                     emaid = InstalledEmaid,
                 },
@@ -436,7 +469,7 @@ public class ContractProvisioningCorpusTests
                 expected = new
                 {
                     signaturePresent = true, references = 4, digestOk = false, signatureOk = true,
-                    signatureGrammar = "iso2-msgdef",
+                    signatureGrammar = "xmldsig-standalone",
                     recoveredKeyD = iso2ContractScalar, keyMatchesCertificate = true,
                     emaid = RenewedEmaid,
                 },
@@ -460,7 +493,7 @@ public class ContractProvisioningCorpusTests
                 expected = new
                 {
                     signaturePresent = true, references = 3, digestOk = false, signatureOk = true,
-                    signatureGrammar = "iso2-msgdef",
+                    signatureGrammar = "xmldsig-standalone",
                     recoveredKeyD = iso2ContractScalar, keyMatchesCertificate = true,
                     emaid = InstalledEmaid,
                 },
@@ -510,7 +543,7 @@ public class ContractProvisioningCorpusTests
                 expected = new
                 {
                     signaturePresent = true, references = 4, digestOk = true, signatureOk = true,
-                    signatureGrammar = "iso2-msgdef",
+                    signatureGrammar = "xmldsig-standalone",
                     recoveredKeyD = ScalarOf(wrong, 32), keyMatchesCertificate = false,
                     emaid = InstalledEmaid,
                 },
@@ -534,7 +567,7 @@ public class ContractProvisioningCorpusTests
                 expected = new
                 {
                     signaturePresent = true, references = 4, digestOk = true, signatureOk = true,
-                    signatureGrammar = "iso2-msgdef",
+                    signatureGrammar = "xmldsig-standalone",
                     recoveredKeyD = iso2ContractScalar, keyMatchesCertificate = true,
                     emaid = RenewedEmaid,
                 },
@@ -564,9 +597,10 @@ public class ContractProvisioningCorpusTests
                 name = "install-signed",
                 what = "A sound CertificateInstallationRes: one reference over the whole "
                      + "SignedInstallationData, signed by the CPS leaf the message carries, and the "
-                     + "contract key wrapped with AES-256-GCM for the car's P-521 OEM key.",
+                     + "contract key wrapped with AES-256-GCM for the car's P-521 OEM key and its PCID.",
                 frame        = EncodeIso20(Iso20Response(data, cpsCertificate, SignIso20(data, cpsKey))),
                 receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = Pcid,
                 expected = new
                 {
                     signaturePresent = true, references = 1, digestOk = true, signatureOk = true,
@@ -584,6 +618,7 @@ public class ContractProvisioningCorpusTests
                 what = "No header Signature. As in -2, everything the car can check without one says yes.",
                 frame        = EncodeIso20(Iso20Response(data, cpsCertificate, signature: null)),
                 receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = Pcid,
                 expected = new
                 {
                     signaturePresent = false, references = 0, digestOk = false, signatureOk = false,
@@ -604,6 +639,7 @@ public class ContractProvisioningCorpusTests
                      + "another. The ECDSA half verifies and the digest does not.",
                 frame        = EncodeIso20(Iso20Response(sent, cpsCertificate, SignIso20(signed, cpsKey))),
                 receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = Pcid,
                 expected = new
                 {
                     signaturePresent = true, references = 1, digestOk = false, signatureOk = true,
@@ -625,6 +661,7 @@ public class ContractProvisioningCorpusTests
                 frame        = EncodeIso20(Iso20Response(data, cpsCertificate,
                                    SignIso20(data, cpsKey, referenceId: "somethingelse"))),
                 receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = Pcid,
                 expected = new
                 {
                     signaturePresent = true, references = 1, digestOk = false, signatureOk = true,
@@ -643,6 +680,7 @@ public class ContractProvisioningCorpusTests
                      + "does not.",
                 frame        = EncodeIso20(Iso20Response(data, cpsCertificate, SignIso20(data, iso20Stranger))),
                 receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = Pcid,
                 expected = new
                 {
                     signaturePresent = true, references = 1, digestOk = true, signatureOk = false,
@@ -663,6 +701,140 @@ public class ContractProvisioningCorpusTests
                      + "scalar to record. A port that ignores the tag turns this into -2's failure mode.",
                 frame        = EncodeIso20(Iso20Response(data, cpsCertificate, SignIso20(data, cpsKey))),
                 receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = Pcid,
+                expected = new
+                {
+                    signaturePresent = true, references = 1, digestOk = true, signatureOk = true,
+                    keyRecovered = false, recoveredKeyD = (string?) null,
+                },
+            });
+        }
+
+
+        // (7) and (8) the older form, once sound and once by a stranger: accepting two encodings must not
+        //     mean accepting two signers.
+        {
+            var data = Iso20InstallData(iso20Receiver, iso20Contract, iso20Stranger, contractSubject);
+            iso20Cases.Add(new
+            {
+                name = "install-older-grammar",
+                what = "The same installation with the SignedInfo signed as encoded with the grammar of the "
+                     + "MESSAGE SET, which is what our own station did until 2026-12-28. [V2G20-1449] asks "
+                     + "for the schema of XMLDSig alone.",
+                frame        = EncodeIso20(Iso20Response(data, cpsCertificate, SignIso20(data, cpsKey, olderForm: true))),
+                receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = Pcid,
+                expected = new
+                {
+                    signaturePresent = true, references = 1, digestOk = true, signatureOk = true,
+                    keyRecovered = true, recoveredKeyD = iso20ContractScalar,
+                },
+            });
+        }
+        {
+            var data = Iso20InstallData(iso20Receiver, iso20Contract, iso20Stranger, contractSubject);
+            iso20Cases.Add(new
+            {
+                name = "install-older-grammar-wrong-key",
+                what = "In the older form and signed by a stranger. Trying a second form must not make this pass.",
+                frame        = EncodeIso20(Iso20Response(data, cpsCertificate, SignIso20(data, iso20Stranger, olderForm: true))),
+                receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = Pcid,
+                expected = new
+                {
+                    signaturePresent = true, references = 1, digestOk = true, signatureOk = false,
+                    keyRecovered = true, recoveredKeyD = iso20ContractScalar,
+                },
+            });
+        }
+
+        // (9) and (10) the PCID. It is in no message of the station, so a port that gets it wrong sees a
+        //     failed tag and nothing that says why.
+        {
+            var data = Iso20InstallData(iso20Receiver, iso20Contract, iso20Stranger, contractSubject, pcid: OtherPcid);
+            iso20Cases.Add(new
+            {
+                name = "install-other-pcid",
+                what = "Wrapped with the key of THIS car, but bound to the PCID of another one. A port that "
+                     + "leaves the additional data out, or does not look at what GCM says, recovers the key.",
+                frame        = EncodeIso20(Iso20Response(data, cpsCertificate, SignIso20(data, cpsKey))),
+                receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = Pcid,
+                expected = new
+                {
+                    signaturePresent = true, references = 1, digestOk = true, signatureOk = true,
+                    keyRecovered = false, recoveredKeyD = (string?) null,
+                },
+            });
+        }
+        {
+            var data = Iso20InstallData(iso20Receiver, iso20Contract, iso20Stranger, contractSubject);
+            iso20Cases.Add(new
+            {
+                name = "install-separated-pcid",
+                what = "The PCID as some certificates have it, in lower case and with separators. Only its "
+                     + "letters and digits count, and the letters as capitals.",
+                frame        = EncodeIso20(Iso20Response(data, cpsCertificate, SignIso20(data, cpsKey))),
+                receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = "van-ahe1m-000000-001",
+                expected = new
+                {
+                    signaturePresent = true, references = 1, digestOk = true, signatureOk = true,
+                    keyRecovered = true, recoveredKeyD = iso20ContractScalar,
+                },
+            });
+        }
+
+        // (11) to (13) the subject key identifier: taken from the certificate whatever its length, calculated
+        //     where the certificate has none, and of the certificate that arrived.
+        {
+            var data = Iso20InstallData(iso20Receiver, iso20Contract, iso20Stranger, contractSubject,
+                                        keyIdentifier: X509SubjectKeyIdentifierHashAlgorithm.Sha1);
+            iso20Cases.Add(new
+            {
+                name = "install-long-key-identifier",
+                what = "The contract certificate has a subject key identifier of twenty octets, as most CAs "
+                     + "make it, where [V2G20-1852] wants eight. The one in the certificate counts: a port "
+                     + "that always calculates its own does not recover this key.",
+                frame        = EncodeIso20(Iso20Response(data, cpsCertificate, SignIso20(data, cpsKey))),
+                receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = Pcid,
+                expected = new
+                {
+                    signaturePresent = true, references = 1, digestOk = true, signatureOk = true,
+                    keyRecovered = true, recoveredKeyD = iso20ContractScalar,
+                },
+            });
+        }
+        {
+            var data = Iso20InstallData(iso20Receiver, iso20Contract, iso20Stranger, contractSubject, keyIdentifier: null);
+            iso20Cases.Add(new
+            {
+                name = "install-no-key-identifier",
+                what = "The contract certificate has no subject key identifier, so both ends calculate the "
+                     + "one of [V2G20-1852]: 0100 and the last 60 bits of the SHA-1 of the public key.",
+                frame        = EncodeIso20(Iso20Response(data, cpsCertificate, SignIso20(data, cpsKey))),
+                receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = Pcid,
+                expected = new
+                {
+                    signaturePresent = true, references = 1, digestOk = true, signatureOk = true,
+                    keyRecovered = true, recoveredKeyD = iso20ContractScalar,
+                },
+            });
+        }
+        {
+            var other = SelfSigned(contractSubject, iso20Stranger, HashAlgorithmName.SHA512,
+                                   X509SubjectKeyIdentifierHashAlgorithm.ShortSha1);
+            var data  = Iso20InstallData(iso20Receiver, iso20Contract, iso20Stranger, contractSubject, wrappedFor: other);
+            iso20Cases.Add(new
+            {
+                name = "install-other-key-identifier",
+                what = "The key is bound to another contract certificate than the one it arrives with. It is "
+                     + "the right key all the same, so nothing but the additional data gives this away.",
+                frame        = EncodeIso20(Iso20Response(data, cpsCertificate, SignIso20(data, cpsKey))),
+                receiverKeyD = Iso20ReceiverKeyD,
+                pcid         = Pcid,
                 expected = new
                 {
                     signaturePresent = true, references = 1, digestOk = true, signatureOk = true,
@@ -678,16 +850,21 @@ public class ContractProvisioningCorpusTests
             generator = "ISO15118ConformanceTests.Simulation.Traces.ContractProvisioningCorpusTests.RegenerateTheCorpus",
             generatorNote =
                 "Contract provisioning, both protocols. Each case is a whole response frame, the private "
-              + "scalar of the key the answer is wrapped for, and what an EVCC must conclude: the signature "
+              + "scalar of the key the answer is wrapped for (-20: and the PCID of the car, the common name of "
+              + "its OEM certificate), and what an EVCC must conclude: the signature "
               + "verdict (Iso2ContractCheck / Iso20ContractCheck) and the outcome of the ECDH key unwrap "
               + "(ContractProvisioning.RecoverContractKey). recoveredKeyD is the load-bearing field — the "
               + "unwrapped scalar is never transmitted, so nothing else in this repository can state that "
-              + "two implementations derive the same key. -2 is P-256 / X9.63-KDF-SHA256 / AES-128-CBC / "
+              + "two implementations derive the same key. -2 is P-256 / ConcatKDF-SHA256 / AES-128-CBC / "
               + "four references, and carries keyMatchesCertificate because CBC authenticates nothing; -20 "
               + "is P-521 / ConcatKDF-SHA512 / AES-256-GCM / one reference, and carries keyRecovered "
-              + "instead because its tag check refuses a wrong key outright. The KDFs use empty "
-              + "SharedInfo and are self-consistent across our three languages only: no external stack "
-              + "implements either exchange to diff against. The wire messages around the payload stay "
+              + "instead because its tag check refuses a wrong key outright. The other info of both KDFs is "
+              + "01 55 56 ([V2G2-818], [V2G20-2535]), and the additional data of -20 is the PCID followed by "
+              + "the contract certificate's subject key identifier in hex ([V2G20-2492]). Until 2026-12-28 "
+              + "this file had other KDFs, no additional data, and the SignedInfo signed as encoded with the "
+              + "grammar of the message set; the last lives on in the install-older-* cases, because cars "
+              + "accept it. No external stack answers a -20 provisioning request to diff against. The wire "
+              + "messages around the payload stay "
               + "byte-exact per the usual oracles. Keys and certificate validity are fixed; the bytes are "
               + "not, since ECDSA, the ephemeral key wrap and .NET's certificate serials are all random per "
               + "run. Test material throughout, never real operator or OEM keys.",
@@ -746,13 +923,17 @@ public class ContractProvisioningCorpusTests
         Assert.Multiple(() =>
         {
 
-            foreach (var required in new[] { "install-signed", "install-standalone", "install-unsigned",
+            foreach (var required in new[] { "install-signed", "install-older-grammar", "install-unsigned",
                                              "install-digest-tampered", "install-three-references",
                                              "install-wrong-key", "install-wrong-receiver", "update-signed" })
                 Assert.That(Names("iso2"), Does.Contain(required), $"the -2 {required} case is gone");
 
             foreach (var required in new[] { "install-signed", "install-unsigned", "install-digest-tampered",
-                                             "install-wrong-uri", "install-wrong-key", "install-wrong-receiver" })
+                                             "install-wrong-uri", "install-wrong-key", "install-wrong-receiver",
+                                             "install-older-grammar", "install-older-grammar-wrong-key",
+                                             "install-other-pcid", "install-separated-pcid",
+                                             "install-long-key-identifier", "install-no-key-identifier",
+                                             "install-other-key-identifier" })
                 Assert.That(Names("iso20"), Does.Contain(required), $"the -20 {required} case is gone");
 
         });
@@ -838,15 +1019,18 @@ public class ContractProvisioningCorpusTests
                 using var receiver = AgreementFrom(ECCurve.NamedCurves.nistP521, c.GetProperty("receiverKeyD").GetString()!);
                 var data = res.SignedInstallationData;
 
+                using var issued = X509CertificateLoader.LoadCertificate(data.ContractCertificateChain.Certificate);
+
                 ECDsa? recovered = null;
                 try
                 {
                     recovered = Iso20Provisioning.RecoverContractKey(
-                                    receiver, data.DHPublicKey, data.SECP521_EncryptedPrivateKey!);
+                                    receiver, data.DHPublicKey, data.SECP521_EncryptedPrivateKey!,
+                                    c.GetProperty("pcid").GetString()!, issued);
                 }
                 catch (CryptographicException)
                 {
-                    // GCM refused the tag — the whole point of the wrong-receiver case.
+                    // GCM refused the tag — the whole point of the cases with another receiver, PCID or certificate.
                 }
 
                 using (recovered)

@@ -135,9 +135,12 @@ only one with results in both directions across the whole message set. The `[Exp
   validation accepted; a Josev AC EVCC consumed the signed -20 `AbsolutePriceSchedule`; and — the surprise —
   Josev's SECC **MO-signs its own SalesTariff** (MO Sub-CA2, the actual spec role), which our EVCC
   **live-verified** (`digests OK, ECDSA OK, grammar=xmldsig-standalone`) — a genuine external oracle for the
-  -2 tariff-verification path. Honest residue: our -2 combined-grammar signing form and the -20 price-schedule
+  -2 tariff-verification path. Honest residue: our own -2 tariff signature and the -20 price-schedule
   signature have no external verifier (Josev's EVCC-side tariff check is a literal `# TODO`; nothing external
-  touches -20 price-schedule signatures) — CI-guarded by `Secc2TariffTests` + the tariff loopback E2Es. One
+  touches -20 price-schedule signatures) — CI-guarded by `Secc2TariffTests` + the tariff loopback E2Es.
+  Until 2026-12-28 our station signed both over the grammar of the message set; it now signs the
+  standalone-xmldsig form, as Josev does and as [V2G2-1020] and [V2G20-1449] ask for. The runs of July
+  were made with the older form, and that nothing complained says only that nothing looked. One
   more Josev quirk: its pydantic `Reference` model requires the schema-optional `Transforms` on *receive* in
   -2 too, so our tariff references include `Transforms`=[EXI C14N].
 - **Live -20 contract provisioning (CertificateInstallation):** our SECC announces the service, **verifies a
@@ -145,7 +148,8 @@ only one with results in both directions across the whole message set. The `[Exp
   the standalone-xmldsig grammar) and issues a **signed, Josev-validated** `CertificateInstallationRes` —
   fresh P-521 dev contract, private scalar wrapped via secp521r1 ECDH → ConcatKDF-SHA512 → AES-256-GCM
   (`ContractProvisioning`; self-consistent-only crypto octets — no independent stack implements -20
-  provisioning to diff against). Josev then stops at its own `NotImplementedError` (it implements
+  provisioning to diff against; corrected 2026-12-28, when the KDF turned out to lack its other info and
+  GCM its additional data, [V2G20-2535] and [V2G20-2492]). Josev then stops at its own `NotImplementedError` (it implements
   cert-install on neither side), so the live exchange reaches the maximum possible; the **full roundtrip**
   (EVCC requests → SECC issues → EVCC unwraps a *working* contract key) runs in-repo
   (`Iso20LoopbackTests.DcCertInstallSession_ProvisionsAWorkingContractKey`). Three interop findings en route:

@@ -35,8 +35,9 @@ namespace ISO15118ConformanceTests.Simulation.StateMachines
     /// The honest validation ledger (live 2026-07-22, docs/interop-runs/2026-07-22-tariff): a Josev EVCC
     /// consumed our signed two-tuple offer, chose the cheaper tuple, and sent a PMax-shaped profile our
     /// validation accepted; and our EVCC live-verified a REAL MO-Sub-CA2-signed Josev SalesTariff. What
-    /// has NO external checker is our combined-grammar signing form itself — Josev's EVCC carries tariff
-    /// verification only as a code TODO, so these tests are its only verifier.
+    /// has NO external checker is a tariff signed by US — Josev's EVCC carries tariff verification only as
+    /// a code TODO. Since 2026-12-28 it has the form Josev's own has, that of [V2G2-1020]; before that it
+    /// was signed over the grammar of the message set, and these tests were the only ones to like it.
     /// </summary>
     [TestFixture]
     public class Secc2TariffTests
@@ -90,8 +91,10 @@ namespace ISO15118ConformanceTests.Simulation.StateMachines
                     Assert.That(V2GSignature.VerifyReference(reference, buf.AsSpan(0, n)), Is.True,
                         $"digest of {tariff.Id} must match");
                 }
-                // … and the SignedInfo signature must verify under the combined -2 grammar.
-                Assert.That(V2GSignature.Verify(sig.SignedInfo, sig.SignatureValue.Value, tariffKey), Is.True);
+                // … and the signature must be over the SignedInfo as the schema of XMLDSig alone encodes it
+                // ([V2G2-1020]), and not over the encoding of the message set.
+                Assert.That(XmlDsigInterop2.VerifyStandaloneXmldsig(sig.SignedInfo, sig.SignatureValue.Value, tariffKey), Is.True);
+                Assert.That(V2GSignature.Verify(sig.SignedInfo, sig.SignatureValue.Value, tariffKey), Is.False);
             });
         }
 

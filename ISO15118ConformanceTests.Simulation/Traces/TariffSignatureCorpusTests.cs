@@ -46,11 +46,11 @@ namespace ISO15118ConformanceTests.Simulation.Traces;
 /// cases where a verifier that always returns true still looks fine.
 /// </para>
 /// <para>
-/// <b>Both grammars, deliberately.</b> ISO's own form encodes the SignedInfo under the combined
-/// <c>V2G_CI_MsgDef</c> fragment grammar; Josev signs the same structure under the standalone xmldsig
-/// grammar. Those are different octets, so a verifier must try both and report which one matched —
-/// exactly what <c>Iso2TariffResult.SignatureGrammar</c> carries. A port that implements one and not
-/// the other passes half the field and fails the other half, quietly.
+/// <b>Both grammars, deliberately.</b> [V2G2-1020] wants the SignedInfo encoded with the schema of
+/// XMLDSig alone; Josev does that, and our own station since 2026-12-28. Before that our station used the
+/// combined <c>V2G_CI_MsgDef</c> fragment grammar. Those are different octets, so a verifier must try both
+/// and report which one matched — exactly what <c>Iso2TariffResult.SignatureGrammar</c> carries. A port that
+/// implements one and not the other passes half the field and fails the other half, quietly.
 /// </para>
 /// <para>
 /// The keys are fixed so the corpus is reproducible. They are test material and never real
@@ -148,13 +148,9 @@ public class TariffSignatureCorpusTests
 
         var signedInfo = V2GSignature.BuildSignedInfo(references, includeExiTransform: true);
 
-        var value = standalone
-            ? key.SignData(XmlDsigInterop2.StandaloneOctets(signedInfo)
-                               ?? throw new InvalidOperationException("standalone encode failed."),
-                           HashAlgorithmName.SHA256, DSASignatureFormat.IeeeP1363FixedFieldConcatenation)
-            : V2GSignature.Sign(signedInfo, key);
-
-        return V2GSignature.BuildSignature(signedInfo, value);
+        return standalone
+                   ? XmlDsigInterop2.Sign(signedInfo, key)
+                   : V2GSignature.BuildSignature(signedInfo, V2GSignature.Sign(signedInfo, key));
     }
 
     private static string EncodeMessage(SAScheduleListType offer, SignatureType? signature)
@@ -205,14 +201,14 @@ public class TariffSignatureCorpusTests
 
         var cases = new List<object>();
 
-        // (1) the ordinary signed offer, ISO's own grammar, verified with the right key.
+        // (1) the signed offer in the older form, verified with the right key.
         {
             var offer = SignedOffer();
             cases.Add(new
             {
                 name = "signed-msgdef",
                 what = "Two signed tariffs, SignedInfo signed under the combined V2G_CI_MsgDef fragment "
-                     + "grammar (ISO's own form, what cbV2G produces). Everything checks out.",
+                     + "grammar, which is what our own station did until 2026-12-28. Everything checks out.",
                 frame = EncodeMessage(offer, SignTariffs(offer, tariffKey, standalone: false)),
                 verifyKey = PublicKeyOf(tariffKey),
                 expected = new
@@ -224,16 +220,16 @@ public class TariffSignatureCorpusTests
             });
         }
 
-        // (2) the same offer signed the way a live Josev peer signs it. Same SignedInfo on the wire,
-        //     different octets underneath — the case that makes the dual-grammar attempt necessary.
+        // (2) the same offer signed the way the standard has it, and a live Josev peer. Same SignedInfo on
+        //     the wire, different octets underneath — the case that makes the dual-grammar attempt necessary.
         {
             var offer = SignedOffer();
             cases.Add(new
             {
                 name = "signed-standalone",
-                what = "Identical offer, but the SignedInfo is signed over its STANDALONE xmldsig encoding "
-                     + "(Josev's form). A verifier that only knows ISO's grammar reports signatureOk=false "
-                     + "here and rejects a peer that is in the field today.",
+                what = "Identical offer, but the SignedInfo is signed over its STANDALONE xmldsig encoding, "
+                     + "as [V2G2-1020] has it. A verifier that only knows the grammar of the message set "
+                     + "reports signatureOk=false here and rejects every station that follows the standard.",
                 frame = EncodeMessage(offer, SignTariffs(offer, tariffKey, standalone: true)),
                 verifyKey = PublicKeyOf(tariffKey),
                 expected = new
@@ -274,12 +270,12 @@ public class TariffSignatureCorpusTests
                 what = "Signed correctly, then one SalesTariff's description was edited. The SignedInfo "
                      + "signature still verifies; the per-tariff digest does not. A verifier that trusts "
                      + "the ECDSA check alone reports this offer as good.",
-                frame = EncodeMessage(tamperedOffer, SignTariffs(signedOffer, tariffKey, standalone: false)),
+                frame = EncodeMessage(tamperedOffer, SignTariffs(signedOffer, tariffKey, standalone: true)),
                 verifyKey = PublicKeyOf(tariffKey),
                 expected = new
                 {
                     tuplesOffered = 2, signaturePresent = true, digestOk = false,
-                    signatureOk = true, signatureGrammar = "iso2-msgdef",
+                    signatureOk = true, signatureGrammar = "xmldsig-standalone",
                     chosenTupleId = 2, profileEntries = 2,
                 },
             });
@@ -294,7 +290,7 @@ public class TariffSignatureCorpusTests
                 what = "A sound signature verified against an unrelated key. Both grammars are tried and "
                      + "both fail, so signatureGrammar stays \"none\" — the field says which grammar "
                      + "MATCHED, and none did.",
-                frame = EncodeMessage(offer, SignTariffs(offer, tariffKey, standalone: false)),
+                frame = EncodeMessage(offer, SignTariffs(offer, tariffKey, standalone: true)),
                 verifyKey = PublicKeyOf(otherKey),
                 expected = new
                 {
@@ -315,7 +311,7 @@ public class TariffSignatureCorpusTests
                 what = "Signed offer, correct digests, but the EV was given no tariff verify key. The "
                      + "digest half is still checkable and reported; the signature half is not attempted, "
                      + "and false here means \"not established\" rather than \"failed\".",
-                frame = EncodeMessage(offer, SignTariffs(offer, tariffKey, standalone: false)),
+                frame = EncodeMessage(offer, SignTariffs(offer, tariffKey, standalone: true)),
                 verifyKey = (object?) null,
                 expected = new
                 {
@@ -335,9 +331,10 @@ public class TariffSignatureCorpusTests
               + "verify key the EV is given, and the Iso2TariffResult an EVCC must arrive at. Unlike the "
               + "meter corpus this IS a conformance statement for the digest half — ISO 15118-2 §7.9.2.5 "
               + "fixes the digest as SHA-256 over the SalesTariff EXI fragment. The signature half is "
-              + "two-grammar by field reality rather than by the standard: ISO's own form signs the "
-              + "SignedInfo under the combined MsgDef fragment grammar, Josev under the standalone "
-              + "xmldsig one, and a verifier meeting both has to try both. Keys are fixed for "
+              + "two-grammar by field reality rather than by the standard: [V2G2-1020] has the SignedInfo "
+              + "encoded with the schema of XMLDSig alone, our own station encoded it with the combined "
+              + "MsgDef fragment grammar until 2026-12-28, and a verifier meeting both has to try both. "
+              + "Keys are fixed for "
               + "reproducibility and are test material, never real Mobility-Operator keys.",
             tariffKeyD = TariffKeyD,
             otherKeyD  = OtherKeyD,

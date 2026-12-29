@@ -1121,6 +1121,10 @@ open from the 2026-08-08 EVerest run until the requirement text settled it, and 
   round-trip-tested by us and by nobody else, and cannot become otherwise here: both Josev forks send the
   request and neither implements the response, and their provisioning leaves are P-256, which cannot join
   the key agreement even if they did. Needs a stack that implements `-20` provisioning; none does.
+  <br>**What that costs was seen on 2026-12-28.** The KDF had no other info ([V2G20-2535]) and GCM no
+  additional data ([V2G20-2492]), and three languages agreed on it for months. The `-2` wrap was wrong as
+  well. A round trip through one's own code finds neither. `WWCP_ISO15118` now has values calculated with
+  other software, from the same reading of the standard: that catches a slip, not a misreading.
   <br>**This is now the only part of the chain-and-certificate work with no external witness.** The
   BouncyCastle station path was listed here beside it until 2026-08-09, when it turned out to be a
   missing `--server-cert` rather than a structural limit

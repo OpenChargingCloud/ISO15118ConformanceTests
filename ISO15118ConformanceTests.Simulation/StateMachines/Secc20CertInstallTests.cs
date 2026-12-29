@@ -16,6 +16,7 @@
  */
 
 using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
 
 using NUnit.Framework;
 
@@ -102,12 +103,13 @@ namespace ISO15118ConformanceTests.Simulation.StateMachines
         {
             using var oemKey = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP521);
             using var contractKey = ECDsa.Create(ECCurve.NamedCurves.nistP521);
+            using var contract    = CertificateFor(contractKey);
 
-            var (dhPub, wrapped) = ContractProvisioning.EncryptContractKey(oemKey.PublicKey, contractKey);
+            var (dhPub, wrapped) = ContractProvisioning.EncryptContractKey(oemKey.PublicKey, contractKey, Pcid, contract);
             Assert.That(dhPub, Has.Length.EqualTo(133));
             Assert.That(wrapped, Has.Length.EqualTo(94));
 
-            using var recovered = ContractProvisioning.RecoverContractKey(oemKey, dhPub, wrapped);
+            using var recovered = ContractProvisioning.RecoverContractKey(oemKey, dhPub, wrapped, Pcid, contract);
 
             // The recovered key must be the same signing identity: a signature made with the original key
             // verifies under the recovered key's public parameters and vice versa.
@@ -123,11 +125,38 @@ namespace ISO15118ConformanceTests.Simulation.StateMachines
         {
             using var oemKey = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP521);
             using var contractKey = ECDsa.Create(ECCurve.NamedCurves.nistP521);
-            var (dhPub, wrapped) = ContractProvisioning.EncryptContractKey(oemKey.PublicKey, contractKey);
+            using var contract    = CertificateFor(contractKey);
+            var (dhPub, wrapped) = ContractProvisioning.EncryptContractKey(oemKey.PublicKey, contractKey, Pcid, contract);
 
             wrapped[20] ^= 0xFF;   // flip a ciphertext bit → GCM tag must reject
             Assert.Throws<AuthenticationTagMismatchException>(
-                () => ContractProvisioning.RecoverContractKey(oemKey, dhPub, wrapped));
+                () => ContractProvisioning.RecoverContractKey(oemKey, dhPub, wrapped, Pcid, contract));
         }
+
+        /// <summary>The key is for one car and belongs to one contract, and GCM says so ([V2G20-2492]).</summary>
+        [Test]
+        public void ContractProvisioning_AnotherCarOrAnotherContract_FailsAuthentication()
+        {
+            using var oemKey        = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP521);
+            using var contractKey   = ECDsa.Create(ECCurve.NamedCurves.nistP521);
+            using var otherKey      = ECDsa.Create(ECCurve.NamedCurves.nistP521);
+            using var contract      = CertificateFor(contractKey);
+            using var otherContract = CertificateFor(otherKey);
+            var (dhPub, wrapped) = ContractProvisioning.EncryptContractKey(oemKey.PublicKey, contractKey, Pcid, contract);
+
+            Assert.Multiple(() =>
+            {
+                Assert.Throws<AuthenticationTagMismatchException>(
+                    () => ContractProvisioning.RecoverContractKey(oemKey, dhPub, wrapped, "VANAHE1M000000002", contract));
+                Assert.Throws<AuthenticationTagMismatchException>(
+                    () => ContractProvisioning.RecoverContractKey(oemKey, dhPub, wrapped, Pcid, otherContract));
+            });
+        }
+
+        private const string Pcid = "VANAHE1M000000001";
+
+        private static X509Certificate2 CertificateFor(ECDsa key)
+            => new CertificateRequest("CN=DEVANC000001", key, HashAlgorithmName.SHA512)
+                   .CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5), DateTimeOffset.UtcNow.AddHours(1));
     }
 }
