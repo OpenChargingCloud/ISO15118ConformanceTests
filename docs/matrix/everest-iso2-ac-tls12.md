@@ -6,6 +6,11 @@ Back to the [interop matrix](../../README.md).
 
 ---
 
+> **On `Evse15118D20`, 2026.10.1 (2026-12-29):** ✅ 2 of 2 over plain TCP and 1 of 1 over TLS 1.2. ⛔ if the
+> car was already in state C and supplied before the session: `FAILED_ContactorError`, 2 of 2, where
+> `EvseV2G` charges
+> ([report](../reports/everest-d20-iso2-contactor-before-session.md), [run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md)).
+
 > **On 2026.10.0 (2026-11-26/27):** ✅ AC EIM, two sessions over plain TCP and one over TLS 1.2 against
 > `EvseV2G`, 13 exchanges each, every response `OK`. It used the release's own test PKI, with our client
 > trusting their `V2G_ROOT_CA` alone. A `-2` DC session over TLS 1.2 through `IsoMux` is ✅ as well

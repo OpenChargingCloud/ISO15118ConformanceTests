@@ -1,0 +1,302 @@
+# Frames as recorded, per direction. Ordering within a direction is real;
+# the two directions are not interleaved, because the recording has no timestamps.
+
+## EV -> station: 1984 byte(s), 74 frame(s)
+[0] SupportedAppProtocolReq payloadType=0x8001 bytes=45
+    01fe8001000000258000f3ab9371d34b9b79d39ba321d34b9b79d189a98989c1d1699181d22218010000040040
+[1] SessionSetupReq payloadType=0x8002 bytes=33
+    01fe800200000019808c0400000000000000000abfccbd90620422ab21a1981880
+[2] AuthorizationSetupReq payloadType=0x8002 bytes=25
+    01fe800200000011800804443375ffe0becc280abfccbd9062
+[3] AuthorizationReq payloadType=0x8002 bytes=26
+    01fe800200000012800004443375ffe0becc280abfccbd906200
+[4] ServiceDiscoveryReq payloadType=0x8002 bytes=26
+    01fe800200000012807c04443375ffe0becc280abfccbd906280
+[5] ServiceDetailReq payloadType=0x8002 bytes=27
+    01fe800200000013807404443375ffe0becc280abfccbd90620100
+[6] ServiceSelectionReq payloadType=0x8002 bytes=29
+    01fe800200000015808404443375ffe0becc280abfccbd906200800880
+[7] DC_ChargeParameterDiscoveryReq payloadType=0x8004 bytes=49
+    01fe800400000029803c04443375ffe0becc280abfccbd9062881088270400000200320041000000800f40304001902800
+[8] ScheduleExchangeReq payloadType=0x8002 bytes=28
+    01fe800200000014806c04443375ffe0becc280abfccbd9062000680
+[9] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280abfccbd9062
+[10] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280abfccbd9062
+[11] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280acfccbd9062
+[12] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280acfccbd9062
+[13] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280acfccbd9062
+[14] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280acfccbd9062
+[15] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280acfccbd9062
+[16] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280acfccbd9062
+[17] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280acfccbd9062
+[18] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280acfccbd9062
+[19] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280acfccbd9062
+[20] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280acfccbd9062
+[21] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280adfccbd9062
+[22] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280adfccbd9062
+[23] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280adfccbd9062
+[24] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280adfccbd9062
+[25] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280adfccbd9062
+[26] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280adfccbd9062
+[27] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280adfccbd9062
+[28] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280adfccbd9062
+[29] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280adfccbd9062
+[30] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280adfccbd9062
+[31] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280aefccbd9062
+[32] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280aefccbd9062
+[33] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280aefccbd9062
+[34] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280aefccbd9062
+[35] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280aefccbd9062
+[36] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280aefccbd9062
+[37] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280aefccbd9062
+[38] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280aefccbd9062
+[39] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280aefccbd9062
+[40] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280aefccbd9062
+[41] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280affccbd9062
+[42] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280affccbd9062
+[43] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280affccbd9062
+[44] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280affccbd9062
+[45] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280affccbd9062
+[46] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280affccbd9062
+[47] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280affccbd9062
+[48] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280affccbd9062
+[49] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280affccbd9062
+[50] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280affccbd9062
+[51] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b0fccbd9062
+[52] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b0fccbd9062
+[53] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b0fccbd9062
+[54] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b0fccbd9062
+[55] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b0fccbd9062
+[56] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b0fccbd9062
+[57] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b0fccbd9062
+[58] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b0fccbd9062
+[59] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b0fccbd9062
+[60] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b0fccbd9062
+[61] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b1fccbd9062
+[62] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b1fccbd9062
+[63] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b1fccbd9062
+[64] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b1fccbd9062
+[65] DC_CableCheckReq payloadType=0x8004 bytes=25
+    01fe800400000011802c04443375ffe0becc280b1fccbd9062
+[66] DC_PreChargeReq payloadType=0x8004 bytes=33
+    01fe800400000019804404443375ffe0becc280b1fccbd90620100000080090030
+[67] PowerDeliveryReq payloadType=0x8002 bytes=45
+    01fe800200000025805404443375ffe0becc280b1fccbd9062000406eeb636d5ef6d03f900420480e040000124
+[68] DC_ChargeLoopReq payloadType=0x8004 bytes=38
+    01fe80040000001e803404443375ffe0becc280b1fccbd9062810012006464003c02002400ca
+[69] DC_ChargeLoopReq payloadType=0x8004 bytes=38
+    01fe80040000001e803404443375ffe0becc280b1fccbd9062810012006464003c02002400ca
+[70] DC_ChargeLoopReq payloadType=0x8004 bytes=38
+    01fe80040000001e803404443375ffe0becc280b1fccbd9062810012006464003c02002400ca
+[71] PowerDeliveryReq payloadType=0x8002 bytes=27
+    01fe800200000013805404443375ffe0becc280b2fccbd90620140
+[72] DC_WeldingDetectionReq payloadType=0x8004 bytes=26
+    01fe800400000012804c04443375ffe0becc280b3fccbd906200
+[73] SessionStopReq payloadType=0x8002 bytes=26
+    01fe800200000012809404443375ffe0becc280b4fccbd906228
+
+## station -> EV: 2486 byte(s), 74 frame(s)
+[0] SupportedAppProtocolRes (OK_SuccessfulNegotiation) payloadType=0x8001 bytes=12
+    01fe80010000000480400040
+[1] SessionSetupRes (OK_NewSessionEstablished) payloadType=0x8002 bytes=46
+    01fe800200000026809004443375ffe0becc280f0edafb6adf798032040451114a9413960a914c4c8ccd0d4a8c40
+[2] AuthorizationSetupRes (OK) payloadType=0x8002 bytes=31
+    01fe800200000017800c04443375ffe0becc280998fb5b6adf798032000400
+[3] AuthorizationRes (OK) payloadType=0x8002 bytes=30
+    01fe800200000016800404443375ffe0becc28094aabab6adf7980320000
+[4] ServiceDiscoveryRes (OK) payloadType=0x8002 bytes=35
+    01fe80020000001b808004443375ffe0becc280ada3c0b6adf79803200000200018050
+[5] ServiceDetailRes (OK) payloadType=0x8002 bytes=149
+    01fe80020000008d807804443375ffe0becc280f8c2c6b6adf7980320000800002d0dbdb9b9958dd1bdc980400d436f6e74726f6c4d6f6465601004d35bd89a5b1a5d1e539959591cd35bd919580200950726963696e67600080080b436f6e6e6563746f7260100350dbdb9d1c9bdb135bd91958020134d6f62696c6974794e656564734d6f6465600802541c9a58da5b99d800280
+[6] ServiceSelectionRes (OK) payloadType=0x8002 bytes=30
+    01fe800200000016808804443375ffe0becc280d7cdccb6adf7980320000
+[7] DC_ChargeParameterDiscoveryRes (OK) payloadType=0x8004 bytes=55
+    01fe80040000002f804004443375ffe0becc280e7e6d2b6adf7980320044106e0581fc3403c0fe1a01e07d0e80703f8542301fc3403c40
+[8] ScheduleExchangeRes (OK) payloadType=0x8002 bytes=65
+    01fe800200000039807004443375ffe0becc280b187d9b6adf79803200040041636b87f35668840518284106e059255b446cdb56fbcc0180120004051828001140
+[9] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc2809f9fdfb6adf7980320010
+[10] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280bb8fe8b6adf7980320010
+[11] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280f1fdedb6adf7980320010
+[12] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280868df4b6adf7980320010
+[13] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280c59efab6adf7980320010
+[14] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280bfad80b7adf7980320010
+[15] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280e6cb86b7adf7980320010
+[16] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280c3d98cb7adf7980320010
+[17] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280afe592b7adf7980320010
+[18] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280d4f798b7adf7980320010
+[19] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280b3829fb7adf7980320010
+[20] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280bc8da5b7adf7980320010
+[21] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280ac9fabb7adf7980320010
+[22] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc28089b4b1b7adf7980320010
+[23] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc28090bbb7b7adf7980320010
+[24] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc2809bc8bdb7adf7980320010
+[25] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc28095d5c3b7adf7980320010
+[26] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc28092dac9b7adf7980320010
+[27] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc28092eccfb7adf7980320010
+[28] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280b283d6b7adf7980320010
+[29] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280e785dcb7adf7980320010
+[30] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280999be2b7adf7980320010
+[31] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280daa9e8b7adf7980320010
+[32] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280c3b8eeb7adf7980320010
+[33] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280a0bbf4b7adf7980320010
+[34] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280cfc5fab7adf7980320010
+[35] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280d3d580b8adf7980320010
+[36] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc2808ae986b8adf7980320010
+[37] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280ffee8cb8adf7980320010
+[38] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280808093b8adf7980320010
+[39] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280fb9399b8adf7980320010
+[40] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280f5969fb8adf7980320010
+[41] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc28097aba5b8adf7980320010
+[42] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280acb0abb8adf7980320010
+[43] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc2809ae8b1b8adf7980320010
+[44] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280fbcdb7b8adf7980320010
+[45] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280dfe1bdb8adf7980320010
+[46] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc28085eec3b8adf7980320010
+[47] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280cc92cab8adf7980320010
+[48] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc28091a1d0b8adf7980320010
+[49] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280b1b5d6b8adf7980320010
+[50] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280d0badcb8adf7980320010
+[51] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280d1c9e2b8adf7980320010
+[52] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280e6d8e8b8adf7980320010
+[53] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280b6eceeb8adf7980320010
+[54] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280bcf2f4b8adf7980320010
+[55] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280d382fbb8adf7980320010
+[56] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280859181b9adf7980320010
+[57] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280e09187b9adf7980320010
+[58] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280e8a68db9adf7980320010
+[59] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280fdb993b9adf7980320010
+[60] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280b4bb99b9adf7980320010
+[61] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280dac69fb9adf7980320010
+[62] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280c0daa5b9adf7980320010
+[63] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280c4eeabb9adf7980320010
+[64] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280aef0b1b9adf7980320010
+[65] DC_CableCheckRes (OK) payloadType=0x8004 bytes=30
+    01fe800400000016803004443375ffe0becc280fc80b8b9adf7980320000
+[66] DC_PreChargeRes (OK) payloadType=0x8004 bytes=33
+    01fe800400000019804804443375ffe0becc280ea92bbb9adf7980320010000000
+[67] PowerDeliveryRes (OK_PowerToleranceConfirmed) payloadType=0x8002 bytes=30
+    01fe800200000016805804443375ffe0becc2808dbec1b9adf7980320840
+[68] DC_ChargeLoopRes (OK) payloadType=0x8004 bytes=55
+    01fe80040000002f803804443375ffe0becc280bf8ac8b9adf79803200640000020000000080810a01100fe1a01e03f8680780fe1508c0
+[69] DC_ChargeLoopRes (OK) payloadType=0x8004 bytes=55
+    01fe80040000002f803804443375ffe0becc2809ed4d0b9adf79803200640000020000000080810a01100fe1a01e03f8680780fe1508c0
+[70] DC_ChargeLoopRes (OK) payloadType=0x8004 bytes=57
+    01fe800400000031803804443375ffe0becc280f5c7d6b9adf7980320063e8740381fc2807c00080810a01100fe1a01e03f8680780fe1508c0
+[71] PowerDeliveryRes (OK) payloadType=0x8002 bytes=30
+    01fe800200000016805804443375ffe0becc280a8f4dcb9adf7980320040
+[72] DC_WeldingDetectionRes (OK) payloadType=0x8004 bytes=33
+    01fe800400000019805004443375ffe0becc280f29ff0baadf7980320010000000
+[73] SessionStopRes (OK) payloadType=0x8002 bytes=30
+    01fe800200000016809804443375ffe0becc280e7baf0baadf7980320000

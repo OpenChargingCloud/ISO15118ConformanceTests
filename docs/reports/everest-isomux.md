@@ -1,5 +1,10 @@
 # Draft report to EVerest — four findings in `IsoMux`
 
+> **`IsoMux` only, as far as measured.** On `Evse15118D20` 2026.10.1 (2026-12-29) §1 is gone: a car with
+> `-2` at priority 1 is served in `-2`. §2 is open: its
+> SAP code asks whether TLS is active and not which version, but that was only read. §4 is not there either: one trust anchor per chain
+> (read). [run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md).
+
 > **§4 is live in 2026.10.0, measured on the wire 2026-11-27.** The car named root **A** in
 > `trusted_ca_keys` and was served `SECCCert-B ← CPOSubCA-B`, a chain that verifies under root B
 > and fails under A. That is the mirror image of August, because the default chain changed and the

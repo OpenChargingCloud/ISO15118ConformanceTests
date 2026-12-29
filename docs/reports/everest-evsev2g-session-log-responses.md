@@ -1,5 +1,8 @@
 # Draft report to EVerest — `session_logging` records every response with the wrong length
 
+> **Not in the successor.** `Evse15118D20` records the real response size (read in 2026.10.1, 2026-12-29,
+> `session/iso.cpp:640-658`).
+
 > **Fixed on `main` by PR #2566 (2026-09-16) — not in the newest release.** Checked in the
 > **2026.02.2** tag on 2026-11-05: `EvseV2G/v2g_server.cpp` still publishes with `conn->payload_len`
 > and `exi_bitstream_get_length` appears nowhere in it, so the 43-of-43 measurement below still

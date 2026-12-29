@@ -1,5 +1,10 @@
 # Draft report to EVerest (`EvseV2G`) — the signed-metering path is open at both ends
 
+> **Half of it moves to the successor.** On `Evse15118D20` 2026.10.1 (2026-12-29) the **incoming** half is
+> gone: a receipt signed over other bytes gets `FAILED_MeteringSignatureNotValid`. The **outgoing** half
+> is still live there: `MeterInfo` carries `MeterID` and `MeterReading` and no `SigMeterReading`. When
+> sending, aim the outgoing half at `Evse15118D20`. [run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md).
+
 > **Both halves are on the wire against the 2026.10.0 release, 2026-11-27.** Going out: `MeterInfo`
 > with `MeterID` and `MeterReading` only, decoded by V2Gdecoder. Coming back: with `ev_receipt_required`
 > on, three receipts **signed over different bytes than they carried** were each answered

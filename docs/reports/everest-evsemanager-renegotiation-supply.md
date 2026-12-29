@@ -1,5 +1,12 @@
 # Draft report to EVerest (`EvseManager` + `EvseV2G`) — a DC renegotiation asks for a CableCheck the station cannot pass, and leaves it `Inoperative`
 
+> **Repaired on `Evse15118D20`, still live with `EvseV2G`.** Measured 2026-12-29 on 2026.10.1. The successor
+> signals the renegotiation, `EvseManager` switches the supply off, and the session returns to the loop,
+> 4 of 4 with a car that takes 500 ms per request. `EvseV2G` fails at either speed. A race is left: a car
+> that sends `CableCheckReq` about 100 ms after `PowerDeliveryRes` finds the charger still in `Charging`,
+> and the cable check gives up at once, 2 of 2. If this is sent, lead with that race.
+> [run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md).
+
 > **Against the 2026.10.0 release (2026-11-27) the failure reproduces and the lasting damage does not.**
 > The renegotiated `CableCheck` still ends `FAILED` with `MREC11CableCheckFault`, `Inoperative` and
 > *Initiating error shutdown*, now worded *"no measurement received from the power supply at all

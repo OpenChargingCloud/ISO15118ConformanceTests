@@ -6,6 +6,10 @@ Back to the [interop matrix](../../README.md).
 
 ---
 
+> **On `Evse15118D20`, 2026.10.1 (2026-12-29):** ✅ the DC renegotiation completes, 4 of 4, with a car that
+> takes 500 ms per request. ⛔ our car at full speed asks for the cable check while the charger is still in
+> `Charging`, and the session fails as before, 2 of 2. `EvseV2G` fails at either speed ([run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md)).
+
 **Rewritten 2026-08-15: the filing behind this cell is withdrawn, and the defect is ours.** It read
 *"half-working rather than absent, which is the finding"* — their station accepts
 `PowerDeliveryReq(Renegotiate)` and the fresh `ChargeParameterDiscovery`, then answers the

@@ -467,6 +467,14 @@ It fires 62 ms after the cue, and `PowerOff` arrives 0,75 s in. Five of five AC 
 ([`…-2026.10.0-forward`](../../docs/interop-runs/2026-11-26-everest-2026.10.0-forward/notes.md#finding-3---20-ac-now-waits-for-the-contactor-to-open-at-powerdeliverystop)).
 Not yet run against 2026.02.1, which never waited for the open.
 
+**`-2` on `Evse15118D20` needs the control pilot to follow the messages.** `EvseV2G` ignores it. This
+module wants state C before it answers `CableCheckReq` and state B before `WeldingDetectionRes`, 1,5 s
+each, and on AC it wants the contactor to close *after* the session exists. A car raised at the plug-in
+fails on all three.
+[`car-follow.py`](../../docs/interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/scripts/car-follow.py)
+reads the station's session log and moves the pilot at the right message, for `EvseV2G` too
+([`…-2026.10.1-d20-iso2`](../../docs/interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md#the-rig-and-what-went-wrong-in-it)).
+
 ### A PKI both sides agree on  ([`tls-pki-setup.sh`](tls-pki-setup.sh), [`tls-pki-restore.sh`](tls-pki-restore.sh))
 
 **Every `-20` TLS run starts here, and it cannot be skipped or cached.** `Evse15118D20` switches to

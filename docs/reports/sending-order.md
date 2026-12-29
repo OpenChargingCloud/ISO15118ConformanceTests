@@ -213,6 +213,11 @@ fix regresses the other stack. A maintainer who reads that first will read the r
 is edge-triggered against a level `EvseManager` already holds, so a contactor that closed a moment early
 can never be learned about and the station answers `FAILED_ContactorError` on a closed contactor.
 
+**10b.** [`everest-d20-iso2-contactor-before-session`](everest-d20-iso2-contactor-before-session.md) — written
+2026-12-29, not in the counts above. Same symptom as 10 on the `-2` path of the same module, with a
+different cause, so send it separately and name 10 in it. It is a regression from the module they are
+retiring, which makes it the easier of the two to argue.
+
 **Immediately after (9), per dependency 5**, and in the same breath: both are *"`EvseManager` does not
 tell the `-20` stack something it knows"*, both are fixed on that side, and the pair is a stronger
 argument than either alone — one is a verdict never forwarded, the other a state never re-reported.
