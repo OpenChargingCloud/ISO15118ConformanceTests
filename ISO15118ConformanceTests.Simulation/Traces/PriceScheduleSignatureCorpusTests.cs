@@ -54,7 +54,13 @@ namespace ISO15118ConformanceTests.Simulation.Traces;
 /// different answers, and a screen that cannot tell them apart accuses every ordinary station.
 /// </para>
 /// <para>
-/// P-521/SHA-512 throughout, which is -20's signature suite. The key is fixed for reproducibility and
+/// <b>Which octets are signed.</b> [V2G20-1449] wants the <c>SignedInfo</c> encoded with the schema of
+/// XMLDSig alone. Our station does that since 2026-12-28, and so do the cases here. Before that it used the
+/// grammar of the message set; the <c>older-grammar-*</c> cases have that form. A car accepts both, and
+/// <c>sha256</c> says that it does not accept other algorithms for that.
+/// </para>
+/// <para>
+/// P-521/SHA-512 in every other case, which is -20's signature suite. The key is fixed for reproducibility and
 /// is test material, never a real eMSP key.
 /// </para>
 /// </remarks>
@@ -131,11 +137,17 @@ public class PriceScheduleSignatureCorpusTests
                 new PriceLevelScheduleEntryType(Duration: 3600, PriceLevel: 0),
             }));
 
-    private static SignatureType Sign(AbsolutePriceScheduleType priceSchedule, ECDsa key)
+    /// <summary>The header signature. <paramref name="olderForm"/> signs the SignedInfo as encoded with the
+    /// grammar of the message set.</summary>
+    private static SignatureType Sign(AbsolutePriceScheduleType priceSchedule, ECDsa key,
+                                      bool olderForm = false, XmlDsigSuite suite = XmlDsigSuite.Iso20)
     {
         var buf = new byte[4096];
         if (!CommonMessagesCodec.EncodeFragment_AbsolutePriceSchedule(priceSchedule, buf, out int n))
             throw new InvalidOperationException("AbsolutePriceSchedule fragment encode failed.");
+
+        if (!olderForm)
+            return XmlDsigInteropSign.Sign(priceSchedule.Id!, buf.AsSpan(0, n), key, suite);
 
         var signedInfo = V2GSignature.BuildSignedInfo(priceSchedule.Id!,
                              V2GSignature.Digest(buf.AsSpan(0, n)), includeExiTransform: true);
@@ -199,6 +211,7 @@ public class PriceScheduleSignatureCorpusTests
 
         var schedule = PriceSchedule();
         var signature = Sign(schedule, tariffKey);
+        var older     = Sign(schedule, tariffKey, olderForm: true);
 
         var cases = new List<object>
         {
@@ -274,6 +287,50 @@ public class PriceScheduleSignatureCorpusTests
                 verifyKey = (object?) null,
                 expected = (object?) null,
             },
+            new
+            {
+                name = "older-grammar-scheduled",
+                what = "The first case with the SignedInfo signed as encoded with the grammar of the MESSAGE "
+                     + "SET, which is what our own station did until 2026-12-28. The message looks the same; "
+                     + "only trying both encodings tells.",
+                frame = Encode(Scheduled(schedule, older)),
+                verifyKey = PublicKeyOf(tariffKey),
+                expected = Expected(true, true, true),
+            },
+            new
+            {
+                name = "older-grammar-dynamic",
+                what = "The same in Dynamic mode.",
+                frame = Encode(Dynamic(schedule, older)),
+                verifyKey = PublicKeyOf(tariffKey),
+                expected = Expected(true, true, true),
+            },
+            new
+            {
+                name = "older-grammar-digest-tampered",
+                what = "The older form, and the schedule was edited after signing.",
+                frame = Encode(Scheduled(PriceSchedule("off-peak first (altered)"), older)),
+                verifyKey = PublicKeyOf(tariffKey),
+                expected = Expected(true, false, true),
+            },
+            new
+            {
+                name = "older-grammar-wrong-key",
+                what = "The older form, verified against an unrelated key. Trying a second form must not make "
+                     + "this pass.",
+                frame = Encode(Scheduled(schedule, older)),
+                verifyKey = PublicKeyOf(otherKey),
+                expected = Expected(true, true, false),
+            },
+            new
+            {
+                name = "sha256",
+                what = "Sound, but ecdsa-sha256 over SHA-256, which is not a suite of ISO 15118-20. Accepting "
+                     + "another encoding does not mean accepting other algorithms.",
+                frame = Encode(Scheduled(schedule, Sign(schedule, tariffKey, suite: XmlDsigSuite.JosevSha256))),
+                verifyKey = PublicKeyOf(tariffKey),
+                expected = Expected(true, false, false),
+            },
         };
 
         var json = JsonSerializer.Serialize(new
@@ -285,8 +342,10 @@ public class PriceScheduleSignatureCorpusTests
               + "key the EV is given, and the Iso20TariffResult an EVCC must arrive at — or null where "
               + "there is nothing to verify. The digest half is a conformance statement: ISO 15118-20 "
               + "fixes it as SHA-512 over the AbsolutePriceSchedule EXI fragment. The signature half is "
-              + "single-grammar here, unlike the -2 tariff check, because the counterparty that signs "
-              + "under Josev's standalone grammar emits no price schedule at all. Keys are fixed for "
+              + "over the SignedInfo as encoded with the schema of XMLDSig alone ([V2G20-1449]); the "
+              + "older-grammar-* cases have it encoded with the grammar of the message set, as our station "
+              + "did until 2026-12-28, and a car accepts both. The verdict has no field for which one it "
+              + "was. Keys are fixed for "
               + "reproducibility and are test material, never real eMSP keys.",
             tariffKeyD = TariffKeyD,
             otherKeyD  = OtherKeyD,
@@ -329,7 +388,9 @@ public class PriceScheduleSignatureCorpusTests
         {
             foreach (var required in new[] { "signed-scheduled", "signed-dynamic", "unsigned",
                                              "digest-tampered", "wrong-key", "no-verify-key",
-                                             "no-price-schedule" })
+                                             "no-price-schedule", "older-grammar-scheduled",
+                                             "older-grammar-dynamic", "older-grammar-digest-tampered",
+                                             "older-grammar-wrong-key", "sha256" })
                 Assert.That(names, Does.Contain(required), $"the {required} case is gone");
         });
     }

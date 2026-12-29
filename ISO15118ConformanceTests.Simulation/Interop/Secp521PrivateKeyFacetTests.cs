@@ -16,6 +16,7 @@
  */
 
 using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
 
 using NUnit.Framework;
 
@@ -95,7 +96,9 @@ namespace ISO15118ConformanceTests.Simulation.Interop
             using var oemKey      = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP521);
             using var contractKey = ECDsa.Create(ECCurve.NamedCurves.nistP521);
 
-            var (_, wrapped) = ContractProvisioning.EncryptContractKey(oemKey.PublicKey, contractKey);
+            using var contract    = CertificateFor(contractKey);
+
+            var (_, wrapped) = ContractProvisioning.EncryptContractKey(oemKey.PublicKey, contractKey, Pcid, contract);
             Assert.That(wrapped, Has.Length.EqualTo(SchemaLength),
                 "we must never be the peer that emits an overlong key");
         }
@@ -141,14 +144,16 @@ namespace ISO15118ConformanceTests.Simulation.Interop
             using var oemKey      = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP521);
             using var contractKey = ECDsa.Create(ECCurve.NamedCurves.nistP521);
 
-            var (dhPublicKey, wrapped) = ContractProvisioning.EncryptContractKey(oemKey.PublicKey, contractKey);
+            using var contract    = CertificateFor(contractKey);
+
+            var (dhPublicKey, wrapped) = ContractProvisioning.EncryptContractKey(oemKey.PublicKey, contractKey, Pcid, contract);
 
             // A genuine 94-byte wrapping, padded out to the length ChargePoint's peer produced.
             var overlong = new byte[OverlongLength];
             wrapped.CopyTo(overlong, 0);
 
             var ex = Assert.Throws<CryptographicException>(
-                () => ContractProvisioning.RecoverContractKey(oemKey, dhPublicKey, overlong));
+                () => ContractProvisioning.RecoverContractKey(oemKey, dhPublicKey, overlong, Pcid, contract));
 
             Assert.Multiple(() =>
             {
@@ -158,11 +163,17 @@ namespace ISO15118ConformanceTests.Simulation.Interop
             });
 
             // And the unpadded original is still accepted, so the rejection is about the length alone.
-            Assert.DoesNotThrow(() => ContractProvisioning.RecoverContractKey(oemKey, dhPublicKey, wrapped).Dispose());
+            Assert.DoesNotThrow(() => ContractProvisioning.RecoverContractKey(oemKey, dhPublicKey, wrapped, Pcid, contract).Dispose());
         }
 
 
-        #region (private) Fill(length), RoundTrip(key)
+        #region (private) CertificateFor(key), Fill(length), RoundTrip(key)
+
+        private const string Pcid = "VANAHE1M000000001";
+
+        private static X509Certificate2 CertificateFor(ECDsa key)
+            => new CertificateRequest("CN=DEVANC000001", key, HashAlgorithmName.SHA512)
+                   .CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5), DateTimeOffset.UtcNow.AddHours(1));
 
         private static byte[] Fill(int length)
         {

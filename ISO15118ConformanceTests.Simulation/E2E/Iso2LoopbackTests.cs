@@ -53,12 +53,12 @@ namespace ISO15118ConformanceTests.Simulation.E2E
         /// <summary>
         /// Full -2 smart-charging loopback (AC, EIM): the SECC offers TWO SAScheduleTuples whose
         /// SalesTariffs are digitally signed into the response header (§7.9.2.5); the EVCC verifies the
-        /// tariff signature (digest per tariff + ECDSA under the combined -2 grammar), picks the cheaper
+        /// tariff signature (digest per tariff + ECDSA over the SignedInfo as [V2G2-1020] has it), picks the cheaper
         /// tuple (2: avg price level 1.5 vs 2.5), shapes its ChargingProfile to that tuple's 7.4/22-kW
         /// PMax steps, and the SECC validates the profile against the offer. External validation status
         /// (live 2026-07-22): a Josev EVCC consumed our signed offer + chose the cheap tuple, and our
-        /// EVCC verified a real MO-Sub-CA2-signed Josev tariff — only our combined-grammar signing form
-        /// has no external verifier (Josev's EVCC-side check is a code TODO).
+        /// EVCC verified a real MO-Sub-CA2-signed Josev tariff. Since 2026-12-28 we sign in the same form
+        /// as Josev; that Josev would accept ours is not shown by this (its EVCC-side check is a code TODO).
         /// </summary>
         [Test]
         public async Task AcTariffSession_SignedTariffVerified_CheapestTupleProfiled()
@@ -100,7 +100,7 @@ namespace ISO15118ConformanceTests.Simulation.E2E
                 Assert.That(evcc.Tariff.SignaturePresent, Is.True);
                 Assert.That(evcc.Tariff.DigestOk, Is.True, "every SalesTariff digest must match its fragment");
                 Assert.That(evcc.Tariff.SignatureOk, Is.True, "the tariff ECDSA signature must verify");
-                Assert.That(evcc.Tariff.SignatureGrammar, Is.EqualTo("iso2-msgdef"), "we sign in the spec/cbV2G form");
+                Assert.That(evcc.Tariff.SignatureGrammar, Is.EqualTo("xmldsig-standalone"), "we sign in the form of the standard");
                 Assert.That(evcc.Tariff.ChosenTupleId, Is.EqualTo(2), "the EV picks the cheaper tuple");
                 Assert.That(evcc.Tariff.ProfileEntries, Is.EqualTo(2), "profile follows the two PMax steps");
                 Assert.That(secc.ChargingProfileCheck, Is.Not.Null);
