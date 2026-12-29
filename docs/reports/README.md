@@ -30,6 +30,9 @@
 > Still live there: the outgoing half of `metering-chain`. `renegotiation-supply` is repaired except for a
 > race. **One new finding**, the fifty-first: `d20-iso2-contactor-before-session`. The table above counts
 > 2026.10.0 and does not include it. [run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md).
+>
+> **Seen the same day, not drafted:** two defects of `EvseV2G` with paused sessions. `main` removed the module on
+> 2026-12-02, so they concern the release lines only. [run](../interop-runs/2026-12-29-everest-2026.10.1-iso2-pause-resume/notes.md#two-defects-in-evsev2g).
 
 > **Josev has moved, 2026-12-29.** `SwitchEV/iso15118` is now `ecog-io/iso15118`, and EVerest's fork
 > `ext-switchev-iso15118` is archived, so a report that was to go to both has one address left. **One new

@@ -21,6 +21,7 @@ using System.Net.Security;
 using NUnit.Framework;
 
 using cloud.charging.open.protocols.ISO15118.Sap;
+using cloud.charging.open.protocols.ISO15118.Session;
 using cloud.charging.open.protocols.ISO15118.StateMachines;
 using cloud.charging.open.protocols.ISO15118.StateMachines.Iso20;
 using cloud.charging.open.protocols.ISO15118.Transport;
@@ -165,7 +166,14 @@ public class EverestInteropTests
                                                             supportedServiceIds: InteropEnvironment.SupportedServiceIds(),
                                                             certificateProvisioning: InteropEnvironment.CertificateProvisioningOrNull(),
                                                             renegotiate: InteropEnvironment.Renegotiate(),
-                                                            ongoingTimeout: ongoing);
+                                                            ongoingTimeout: ongoing,
+                                                            pause: InteropEnvironment.Pause(),
+                                                            resume: InteropEnvironment.Resume());
+
+            // The id is what the next run resumes with, and the code is what that run is about.
+            if (outcome.SessionSetupCode is { } setup)
+                TestContext.Out.WriteLine($"SessionSetup: {setup}, session {outcome.SessionId}" +
+                                          (InteropEnvironment.Pause() ? ", ended with SessionStop(Pause)." : "."));
 
             TestContext.Out.WriteLine($"Authorization: {outcome.AuthorizationMode}" +
                                       (outcome.MeteringReceiptsSent > 0
@@ -251,6 +259,8 @@ public class EverestInteropTests
         finally
         {
             InteropEnvironment.WarnIfIgnored();
+            if (protocol == ProtocolVariant.Iso15118_2)
+                ReportFacts(recording, weAreTheEvcc: true);
             Report(recording?.Save(protocolName, modeName,
                                    "live interop: our EVCC against EVerest's EvseV2G / Evse15118D20",
                                    weAreTheEvcc: true));
@@ -325,6 +335,8 @@ public class EverestInteropTests
         TestContext.Out.WriteLine($"Waiting for their EV on [::]:{listenPort} " +
                                   $"({(serverTls is null ? "plain TCP" : "TLS")}) ...");
 
+        ResumableSession? paused = null;
+
         using var socket = await listener.AcceptAsync(cts.Token);
 
         // Read back rather than assumed. Their EV pins `set_ecdh_curve("prime256v1")` and, under TLS 1.3,
@@ -363,6 +375,8 @@ public class EverestInteropTests
                     " — what their EV did with it is in the frame log, not in this line.");
 
             Assert.That(outcome.IsDone, Is.True, "our SECC drove their EV to the terminal session state");
+
+            paused = outcome.PausedSession;
 
             // The forward run has asserted its negotiated service since the first MCS session; this is the
             // same guard from the other end, and the direction that needs it more. Their EV is configured
@@ -409,11 +423,70 @@ public class EverestInteropTests
         finally
         {
             InteropEnvironment.WarnIfIgnored();
+            if (protocol == ProtocolVariant.Iso15118_2)
+                ReportFacts(recording, weAreTheEvcc: false);
             Report(recording?.Save(protocolName, modeName,
                                    "live interop: EVerest's EV (PyEvJosev or Ev15118) against our SECC",
                                    weAreTheEvcc: false));
         }
 
+        if (InteropEnvironment.Pause())
+        {
+            Assert.That(paused, Is.Not.Null, "this run is about a pause, and their EV ended with Terminate");
+            await TheirEvComesBackAsync(listener, protocol, mode, paused!, offerPnc,
+                                        $"everest-{protocolName}-{modeName}-reverse-resumed", cts.Token);
+        }
+
+    }
+
+
+    /// <summary>The second connection of a paused -2 session. The same car, still plugged in, finds the same
+    /// station by SDP again; what it says and what it is told is read off the frames.</summary>
+    private static async Task TheirEvComesBackAsync(TcpV2GListener listener, ProtocolVariant protocol, PowerMode mode,
+                                                    ResumableSession paused, Boolean offerPnc, String name, CancellationToken ct)
+    {
+
+        var forget    = InteropEnvironment.ForgetPaused();
+        var recording = InteropRecording.FromEnvironment(name);
+
+        TestContext.Out.WriteLine($"Paused session {Convert.ToHexString(paused.SessionId)}; waiting for their EV to come back " +
+                                  (forget ? "to a station that has forgotten it ..." : "..."));
+
+        using var socket = await listener.AcceptAsync(ct);
+        var transport    = InteropEnvironment.ReportTransport(socket, protocol);
+        var stream       = recording?.Tap(socket) ?? socket;
+
+        try
+        {
+            await SapHandshake.RunSeccSideAsync(stream, protocol, ct, mode, transport);
+
+            var outcome = await InteropSession.RunSeccAsync(stream, protocol, mode, ct, offerPlugAndCharge: offerPnc,
+                                                            resume: forget ? null : paused);
+
+            ReportWhatOurStationSaw(outcome);
+
+            Assert.That(outcome.IsDone, Is.True, "our SECC drove their returning EV to the terminal session state");
+
+            // A car that opened a new session completes just as well, so the id is asserted.
+            Assert.That(outcome.SessionId, forget ? Is.Not.EqualTo(paused.SessionId) : Is.EqualTo(paused.SessionId),
+                        forget ? "a station that forgot the session gives it a new id"
+                               : "their EV came back, but not to the session it paused");
+        }
+        finally
+        {
+            ReportFacts(recording, weAreTheEvcc: false);
+            Report(recording?.Save("iso15118-2", mode == PowerMode.Ac ? "ac" : "dc",
+                                   "live interop: EVerest's Ev15118 returning from a pause to our SECC",
+                                   weAreTheEvcc: false));
+        }
+
+    }
+
+
+    private static void ReportFacts(InteropRecording? recording, Boolean weAreTheEvcc)
+    {
+        foreach (var fact in recording?.Iso2Facts(weAreTheEvcc) ?? [])
+            TestContext.Out.WriteLine($"[-2] {fact}");
     }
 
 

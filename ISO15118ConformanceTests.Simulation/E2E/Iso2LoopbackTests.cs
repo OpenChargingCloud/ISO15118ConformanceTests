@@ -284,7 +284,8 @@ namespace ISO15118ConformanceTests.Simulation.E2E
             {
                 using var s = await listener.AcceptAsync(cts.Token);
                 await SapHandshake.RunSeccSideAsync(s, ProtocolVariant.Iso15118_2, cts.Token);
-                var secc = new Secc2(PowerMode.Ac, TimeSpan.FromSeconds(60), TimeProvider.System) { ResumeSessionId = sessionId };
+                var secc = new Secc2(PowerMode.Ac, TimeSpan.FromSeconds(60), TimeProvider.System);
+                secc.OfferResume(secc1.PausedSession);
                 await secc.RunAsync(s, cts.Token);
                 return secc;
             }, cts.Token);

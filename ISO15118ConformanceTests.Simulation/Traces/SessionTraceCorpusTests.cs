@@ -1138,9 +1138,10 @@ public class SessionTraceCorpusTests
             "The connection after that pause: the SessionSetupReq header carries the paused " +
             "session's id instead of the all-zero one, and the station answers OK_OldSessionJoined " +
             "([V2G2-740]). Everything else runs again — a -2 resume repeats discovery, payment " +
-            "selection and authorization — so the second visible difference is the only other one: " +
-            "EAmount asks for 22 kWh less the " + PausedSessionChargedWh + " Wh the paused session " +
-            "already took ([V2G2-743]).",
+            "selection and authorization — with three differences: EAmount asks for 22 kWh less the " +
+            PausedSessionChargedWh + " Wh the paused session already took ([V2G2-743]), and the station " +
+            "offers only the payment option selected before and a schedule shorter by the ten minutes " +
+            "the pause lasted ([V2G2-741]).",
             async (stream, clock, ct) =>
             {
                 await SapHandshake.RunEvccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
@@ -1154,11 +1155,13 @@ public class SessionTraceCorpusTests
             async (stream, clock, backend, ct) =>
             {
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
-                await new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
-                          { FixedSessionId    = RecordedSessionId,
-                            FixedGenChallenge = RecordedGenChallenge,
-                            ResumeSessionId   = RecordedSessionId,
-                            Backend           = backend }.RunAsync(stream, ct);
+                var secc = new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
+                           { FixedSessionId    = RecordedSessionId,
+                             FixedGenChallenge = RecordedGenChallenge,
+                             Backend           = backend };
+                secc.OfferResume(new ResumableSession(RecordedSessionId, Binding: null, EnergyServiceId: 0,
+                                                      Iso2Terms: PausedSessionTerms));
+                await secc.RunAsync(stream, ct);
             }),
 
         new("iso20-dc-eim-pause", "iso15118-20", "dc",
@@ -1261,6 +1264,27 @@ public class SessionTraceCorpusTests
     /// transaction record and fails here if the two ever disagree.
     /// </remarks>
     private const double PausedSessionChargedWh = 552;
+
+
+    /// <summary>
+    /// What <c>iso2-ac-eim-pause</c> had settled on, ten minutes before its successor was recorded. Held to
+    /// that recording by <see cref="TheResumedSessionIsOfferedWhatIsLeftOfThePausedOne"/>, for the same reason.
+    /// </summary>
+    private static Iso2ResumeTerms PausedSessionTerms
+
+        => new (PaymentOption.ExternalPayment,
+                new SAScheduleListType([
+                    new SAScheduleTupleType(1,
+                        new PMaxScheduleType([
+                            new PMaxScheduleEntryType(new RelativeTimeIntervalType(Start: 0, Duration: 3600),
+                                                      cloud.charging.open.protocols.ISO15118_2.PhysicalValue.Of(11_040, UnitSymbol.W)),
+                        ]),
+                        SalesTariff: null),
+                ]),
+                SelectedTupleId: 1,
+                OfferedAt:       RecordedAt - PauseLength);
+
+    private static readonly TimeSpan PauseLength = TimeSpan.FromMinutes(10);
 
 
     private static IEnumerable<string> ScenarioNames => Scenarios.Select(s => s.Name);
@@ -1687,8 +1711,14 @@ public class SessionTraceCorpusTests
         };
 
     private static object? DecodedRequest(SessionTrace trace, int index)
+        => Decoded(trace, index, trace.Exchanges[index].Request.Bytes);
+
+    private static object? DecodedResponse(SessionTrace trace, int index)
+        => Decoded(trace, index, trace.Exchanges[index].Response.Bytes);
+
+    private static object? Decoded(SessionTrace trace, int index, byte[] frame)
     {
-        if (!V2GTPDispatcher.TryDecode(trace.Exchanges[index].Request.Bytes, out _, out var message, out var error))
+        if (!V2GTPDispatcher.TryDecode(frame, out _, out var message, out var error))
             throw new InvalidDataException($"{trace.Name} exchange {index}: {error}");
         return message;
     }
@@ -1729,6 +1759,47 @@ public class SessionTraceCorpusTests
         Assert.That(eAmount.Value * Math.Pow(10, eAmount.Multiplier),
                     Is.EqualTo(22_000 - charged).Within(1.0),
                     "[V2G2-743]: a resumed session's EAmount must be the remainder, not the literal");
+
+    }
+
+    /// <summary>
+    /// The station's side of the same pair, [V2G2-741]: the payment option selected before the pause and no
+    /// other, and the same tuple with its period shorter by the pause.
+    /// </summary>
+    [Test]
+    public void TheResumedSessionIsOfferedWhatIsLeftOfThePausedOne()
+    {
+
+        var paused  = SessionTrace.ReadFrom(TracePath("iso2-ac-eim-pause"));
+        var resumed = SessionTrace.ReadFrom(TracePath("iso2-ac-eim-resume"));
+
+        var selected = Only<PaymentServiceSelectionReqType>(paused, DecodedRequest).SelectedPaymentOption;
+        var before   = Only<ChargeParameterDiscoveryResType>(paused,  DecodedResponse).SASchedules as SAScheduleListType;
+        var after    = Only<ChargeParameterDiscoveryResType>(resumed, DecodedResponse).SASchedules as SAScheduleListType;
+
+        var was   = before!.SAScheduleTuple.Single();
+        var is_   = after! .SAScheduleTuple.Single();
+        var limit = was.PMaxSchedule.PMaxScheduleEntry.Single();
+        var left  = is_.PMaxSchedule.PMaxScheduleEntry.Single();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(Only<ServiceDiscoveryResType>(resumed, DecodedResponse).PaymentOptionList.PaymentOption,
+                        Is.EqualTo(new[] { selected }));
+            Assert.That(is_.SAScheduleTupleID, Is.EqualTo(was.SAScheduleTupleID));
+            Assert.That(left.PMax,             Is.EqualTo(limit.PMax));
+            Assert.That(((RelativeTimeIntervalType) left.TimeInterval).Duration,
+                        Is.EqualTo(((RelativeTimeIntervalType) limit.TimeInterval).Duration - PauseLength.TotalSeconds));
+        });
+
+        // From 1, as above: exchange 0 is not a V2G_Message.
+        static T Only<T>(SessionTrace trace, Func<SessionTrace, int, object?> decoded)
+            => Enumerable.Range(1, trace.Exchanges.Count - 1)
+                         .Select(i => decoded(trace, i))
+                         .OfType<V2G_Message>()
+                         .Select(m => m.Body.BodyElement)
+                         .OfType<T>()
+                         .Single();
 
     }
 

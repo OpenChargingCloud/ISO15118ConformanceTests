@@ -1,0 +1,30 @@
+# Frames as recorded, per direction. Ordering within a direction is real;
+# the two directions are not interleaved, because the recording has no timestamps.
+
+## EV -> station: 1812 byte(s), 83 frame(s)
+[0] SupportedAppProtocolReq payloadType=0x8001 bytes=44
+    01fe8001000000248000ebab9371d34b9b79d189a98989c1d191d191818999d26b9b3a232b30020000040040
+[1] SessionSetupReq payloadType=0x8001 bytes=29
+    01fe8001000000158098020a399416707dd170d1d018005574ff432000
+[2] ServiceDiscoveryReq payloadType=0x8001 bytes=21
+    01fe80010000000d8098020a399416707dd170d1b8
+[3] PaymentServiceSelectionReq payloadType=0x8001 bytes=24
+    01fe8001000000108098020a399416707dd170d132001280
+[4] AuthorizationReq payloadType=0x8001 bytes=21
+    01fe80010000000d8098020a399416707dd170d008
+[5] ChargeParameterDiscoveryReq payloadType=0x8001 bytes=43
+    01fe8001000000238098020a399416707dd170d090180811e381060d00f02102807c04308019010c3a01c0
+[6] PowerDeliveryReq payloadType=0x8001 bytes=30
+    01fe8001000000168098020a399416707dd170d150000000018a140ac2c0
+[7] ChargingStatusReq payloadType=0x8001 bytes=21
+    01fe80010000000d8098020a399416707dd170d0b0
+[8] ChargingStatusReq payloadType=0x8001 bytes=21
+    01fe80010000000d8098020a399416707dd170d0b0
+[9] ChargingStatusReq payloadType=0x8001 bytes=21
+    01fe80010000000d8098020a399416707dd170d0b0
+[10] ChargingStatusReq payloadType=0x8001 bytes=21
+    01fe80010000000d8098020a399416707dd170d0b0
+[11] ChargingStatusReq payloadType=0x8001 bytes=21
+    01fe80010000000d8098020a399416707dd170d0b0
+[12] ChargingStatusReq payloadType=0x8001 bytes=21
+    01fe80010000000d8098020a399416707dd170d0b0

@@ -1,0 +1,89 @@
+Test run for /home/ahzf/wsl-artifacts-pause/bin/ISO15118ConformanceTests.Simulation/release/ISO15118ConformanceTests.Simulation.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+/home/ahzf/wsl-artifacts-pause/bin/ISO15118ConformanceTests.Simulation/release/ISO15118ConformanceTests.Simulation.dll
+NUnit Adapter 6.3.1.0: Test execution started
+Running selected tests in /home/ahzf/wsl-artifacts-pause/bin/ISO15118ConformanceTests.Simulation/release/ISO15118ConformanceTests.Simulation.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Explicit run
+SDP: request from [fe80::215:5dff:fe3f:d0c8%2]:50826 — ISO_15118_2, TLS, TCP
+SDP: answered [fe80::215:5dff:fe3f:d0c8%2]:50826 with [fe80::215:5dff:fe3f:d0c8%2]:55000 (NoTLS, TCP), 28 byte(s).
+SDP: request from [fe80::215:5dff:fe3f:d0c8%2]:55061 — ISO_15118_2, TLS, TCP
+SDP: answered [fe80::215:5dff:fe3f:d0c8%2]:55061 with [fe80::215:5dff:fe3f:d0c8%2]:55000 (NoTLS, TCP), 28 byte(s).
+SDP: advertising [fe80::215:5dff:fe3f:d0c8%2]:55000 (NoTLS) on eth0 — their EV should discover this station rather than be pointed at it.
+Waiting for their EV on [::]:55000 (plain TCP) ...
+WARNING: set for this run and read by nothing — V2G_INTEROP_PAUSE. Whatever they were meant to change did not change, so do not write the run up as though they had. Either the fixture does not pass them on, or the name is misspelled.
+[-2] SessionSetupReq: id 0000000000000000
+[-2] PaymentServiceSelectionReq: ExternalPayment
+[-2] ChargeParameterDiscoveryReq: DC_extended, DepartureTime 3599, EVEnergyRequest 20000 Wh, SOC 30 %
+[-2] PowerDeliveryReq: Start, SAScheduleTupleID 1
+[-2] PowerDeliveryReq: Stop, SAScheduleTupleID 1
+[-2] SessionStopReq: Pause
+[-2] SessionSetupRes: OK_NewSessionEstablished, id EB66D9D00635F1EC
+[-2] ServiceDiscoveryRes: OK, payment [Contract, ExternalPayment], energy [DC_extended]
+[-2] ChargeParameterDiscoveryRes: OK, tuple 1: 11040 W from 0 s for 3600 s
+[-2] SessionStopRes: OK
+Recorded:
+  /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse.ev-to-station.bin
+  /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse.station-to-ev.bin
+  /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse.frames.log
+  /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse.flow.md
+  /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse.trace.json
+Paused session EB66D9D00635F1EC; waiting for their EV to come back to a station that has forgotten it ...
+[-2] SessionSetupReq: id EB66D9D00635F1EC
+[-2] PaymentServiceSelectionReq: ExternalPayment
+[-2] ChargeParameterDiscoveryReq: DC_extended, DepartureTime 3599, EVEnergyRequest 20000 Wh, SOC 30 %
+[-2] PowerDeliveryReq: Start, SAScheduleTupleID 1
+[-2] PowerDeliveryReq: Stop, SAScheduleTupleID 1
+[-2] SessionStopReq: Terminate
+[-2] SessionSetupRes: OK_NewSessionEstablished, id F88DD70345FCE1A7
+[-2] ServiceDiscoveryRes: OK, payment [Contract, ExternalPayment], energy [DC_extended]
+[-2] ChargeParameterDiscoveryRes: OK, tuple 1: 11040 W from 0 s for 3600 s
+[-2] SessionStopRes: OK
+Recorded:
+  /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse-resumed.ev-to-station.bin
+  /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse-resumed.station-to-ev.bin
+  /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse-resumed.frames.log
+  /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse-resumed.flow.md
+  /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse-resumed.trace.json
+  Passed TheirPyEvJosev_AgainstOurSecc_RunsToCompletion [50 s]
+  Standard Output Messages:
+ SDP: advertising [fe80::215:5dff:fe3f:d0c8%2]:55000 (NoTLS) on eth0 — their EV should discover this station rather than be pointed at it.
+ Waiting for their EV on [::]:55000 (plain TCP) ...
+ WARNING: set for this run and read by nothing — V2G_INTEROP_PAUSE. Whatever they were meant to change did not change, so do not write the run up as though they had. Either the fixture does not pass them on, or the name is misspelled.
+ [-2] SessionSetupReq: id 0000000000000000
+ [-2] PaymentServiceSelectionReq: ExternalPayment
+ [-2] ChargeParameterDiscoveryReq: DC_extended, DepartureTime 3599, EVEnergyRequest 20000 Wh, SOC 30 %
+ [-2] PowerDeliveryReq: Start, SAScheduleTupleID 1
+ [-2] PowerDeliveryReq: Stop, SAScheduleTupleID 1
+ [-2] SessionStopReq: Pause
+ [-2] SessionSetupRes: OK_NewSessionEstablished, id EB66D9D00635F1EC
+ [-2] ServiceDiscoveryRes: OK, payment [Contract, ExternalPayment], energy [DC_extended]
+ [-2] ChargeParameterDiscoveryRes: OK, tuple 1: 11040 W from 0 s for 3600 s
+ [-2] SessionStopRes: OK
+ Recorded:
+   /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse.ev-to-station.bin
+   /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse.station-to-ev.bin
+   /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse.frames.log
+   /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse.flow.md
+   /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse.trace.json
+ Paused session EB66D9D00635F1EC; waiting for their EV to come back to a station that has forgotten it ...
+ [-2] SessionSetupReq: id EB66D9D00635F1EC
+ [-2] PaymentServiceSelectionReq: ExternalPayment
+ [-2] ChargeParameterDiscoveryReq: DC_extended, DepartureTime 3599, EVEnergyRequest 20000 Wh, SOC 30 %
+ [-2] PowerDeliveryReq: Start, SAScheduleTupleID 1
+ [-2] PowerDeliveryReq: Stop, SAScheduleTupleID 1
+ [-2] SessionStopReq: Terminate
+ [-2] SessionSetupRes: OK_NewSessionEstablished, id F88DD70345FCE1A7
+ [-2] ServiceDiscoveryRes: OK, payment [Contract, ExternalPayment], energy [DC_extended]
+ [-2] ChargeParameterDiscoveryRes: OK, tuple 1: 11040 W from 0 s for 3600 s
+ [-2] SessionStopRes: OK
+ Recorded:
+   /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse-resumed.ev-to-station.bin
+   /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse-resumed.station-to-ev.bin
+   /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse-resumed.frames.log
+   /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse-resumed.flow.md
+   /home/ahzf/everest/run/26101-pause/rev-forget/rec/everest-iso15118-2-dc-reverse-resumed.trace.json
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 53.0936 Seconds
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

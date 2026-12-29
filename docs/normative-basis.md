@@ -97,7 +97,7 @@ Worth stating explicitly, because assuming otherwise is how our `-20` implementa
   values again in the resumed session, and `[V2G2-741]` requires the SECC to offer the previously selected
   payment option, the same `ChargeService`, and the previously selected `SAScheduleTuple` again — with its
   validity period reduced by the elapsed time. This is the opposite of `-20`'s jump to
-  ChargeParameterDiscovery.
+  ChargeParameterDiscovery. Our station does so since 2026-12-29 (`Iso2ResumeTerms`).
 - **Two values must be adjusted on resume:** `DepartureTime` reduced by the elapsed time (`[V2G2-742]`)
   and `EAmount` reduced by the energy already delivered (`[V2G2-743]`).
 

@@ -1,0 +1,30 @@
+# Frames as recorded, per direction. Ordering within a direction is real;
+# the two directions are not interleaved, because the recording has no timestamps.
+
+## EV -> station: 1172 byte(s), 46 frame(s)
+[0] SupportedAppProtocolReq payloadType=0x8001 bytes=44
+    01fe8001000000248000ebab9371d34b9b79d189a98989c1d191d191818999d26b9b3a232b30020000040040
+[1] SessionSetupReq payloadType=0x8001 bytes=29
+    01fe8001000000158098022035c063a39e1791d1d01aaf37bc04080c00
+[2] ServiceDiscoveryReq payloadType=0x8001 bytes=21
+    01fe80010000000d8098022035c063a39e1791d1b8
+[3] PaymentServiceSelectionReq payloadType=0x8001 bytes=24
+    01fe8001000000108098022035c063a39e1791d132001280
+[4] AuthorizationReq payloadType=0x8001 bytes=21
+    01fe80010000000d8098022035c063a39e1791d008
+[5] AuthorizationReq payloadType=0x8001 bytes=21
+    01fe80010000000d8098022035c063a39e1791d008
+[6] ChargeParameterDiscoveryReq payloadType=0x8001 bytes=37
+    01fe80010000001d8098022035c063a39e1791d094ca400640618640088c40f40313205000
+[7] CableCheckReq payloadType=0x8001 bytes=24
+    01fe8001000000108098022035c063a39e1791d031001900
+[8] CableCheckReq payloadType=0x8001 bytes=24
+    01fe8001000000108098022035c063a39e1791d031001900
+[9] CableCheckReq payloadType=0x8001 bytes=24
+    01fe8001000000108098022035c063a39e1791d031001900
+[10] CableCheckReq payloadType=0x8001 bytes=24
+    01fe8001000000108098022035c063a39e1791d031001900
+[11] CableCheckReq payloadType=0x8001 bytes=24
+    01fe8001000000108098022035c063a39e1791d031001900
+[12] CableCheckReq payloadType=0x8001 bytes=24
+    01fe8001000000108098022035c063a39e1791d031001900

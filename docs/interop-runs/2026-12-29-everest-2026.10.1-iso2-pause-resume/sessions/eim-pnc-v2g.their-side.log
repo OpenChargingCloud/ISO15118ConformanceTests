@@ -1,0 +1,387 @@
+2026-12-29 19:36:39.559253 [INFO] manager          :: Manager state transition: Idle -> Initializing
+2026-12-29 19:36:39.570579 [INFO] manager          ::   ________      __                _   
+2026-12-29 19:36:39.570664 [INFO] manager          ::  |  ____\ \    / /               | |
+2026-12-29 19:36:39.570672 [INFO] manager          ::  | |__   \ \  / /__ _ __ ___  ___| |_
+2026-12-29 19:36:39.570678 [INFO] manager          ::  |  __|   \ \/ / _ \ '__/ _ \/ __| __|
+2026-12-29 19:36:39.570685 [INFO] manager          ::  | |____   \  /  __/ | |  __/\__ \ |_
+2026-12-29 19:36:39.570691 [INFO] manager          ::  |______|   \/ \___|_|  \___||___/\__|
+2026-12-29 19:36:39.570697 [INFO] manager          :: 
+2026-12-29 19:36:39.570703 [INFO] manager          :: everest-framework 0.26.0-dev 6ec45dd0b
+2026-12-29 19:36:39.570710 [INFO] manager          :: everest-core 2026.10.1-dev 6ec45dd0b
+2026-12-29 19:36:39.570717 [INFO] manager          :: 
+2026-12-29 19:36:39.570728 [INFO] manager          :: Using MQTT broker localhost:1883
+2026-12-29 19:36:39.571721 [INFO] manager          :: Migration files to apply:
+2026-12-29 19:36:39.571767 [INFO] manager          :: Migration file [up] version 1, path: /home/ahzf/everest/dist-26101/share/everest/migrations/1_up-initial.sql
+2026-12-29 19:36:39.571787 [INFO] manager          :: Migration file [up] version 2, path: /home/ahzf/everest/dist-26101/share/everest/migrations/2_up-forward-exceptions.sql
+2026-12-29 19:36:39.571794 [INFO] manager          :: Migration file [up] version 3, path: /home/ahzf/everest/dist-26101/share/everest/migrations/3_up-access_config.sql
+2026-12-29 19:36:39.571801 [INFO] manager          :: Migration file [up] version 4, path: /home/ahzf/everest/dist-26101/share/everest/migrations/4_up-multi_config.sql
+2026-12-29 19:36:39.580402 [INFO] manager          :: Database not initialized, seeding from YAML config file: "/home/ahzf/everest/configs-26101-pause/dc2-both-v2g.yaml"
+2026-12-29 19:36:39.601948 [INFO] manager          :: Loading config file at: /home/ahzf/everest/configs-26101-pause/dc2-both-v2g.yaml
+2026-12-29 19:36:39.960443 [INFO] manager          :: Module configs written to database successfully
+2026-12-29 19:36:39.997137 [INFO] manager          :: Loading module configs from pre-loaded database configuration
+2026-12-29 19:36:40.317038 [INFO] manager          :: Loading module configs from pre-loaded database configuration
+2026-12-29 19:36:40.627878 [INFO] manager          :: Loading module configs from pre-loaded database configuration
+2026-12-29 19:36:40.890519 [INFO] manager          :: Config loading completed in 286ms
+2026-12-29 19:36:40.891542 [INFO] manager          :: Manager state transition: Initializing -> StartingModules
+2026-12-29 19:36:40.891830 [INFO] manager          :: Starting 19 modules
+2026-12-29 19:36:43.425440 [INFO] grid_connection  :: Module grid_connection_point initialized [2420ms]
+2026-12-29 19:36:43.458178 [INFO] energy_manager:  :: Module energy_manager initialized [2459ms]
+2026-12-29 19:36:43.462270 [WARN] api:API         void module::API::init() :: DEPRECATED MODULE
+  component       : API
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : use the EVerest API modules (evse_manager_consumer_API and others)
+2026-12-29 19:36:43.471267 [INFO] error_history:E  :: Using database at "/tmp/error_history.db"
+2026-12-29 19:36:43.471420 [INFO] error_history:E  :: Checking database
+2026-12-29 19:36:43.473343 [INFO] api:API          :: Module api initialized [2480ms]
+2026-12-29 19:36:43.473958 [INFO] error_history:E  :: Module error_history initialized [2473ms]
+2026-12-29 19:36:43.493143 [INFO] iso15118_car:Ev  :: Module iso15118_car initialized [2464ms]
+2026-12-29 19:36:43.513591 [WARN] iso15118_charge void module::EvseV2G::init() :: DEPRECATED MODULE
+  component       : EvseV2G
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : Migrate from EvseV2G and IsoMux to Evse15118D20
+2026-12-29 19:36:43.514406 [INFO] iso15118_charge  :: Module iso15118_charger initialized [2490ms]
+2026-12-29 19:36:43.533500 [WARN] ev_api:EvAPI    void module::EvAPI::init() :: DEPRECATED MODULE
+  component       : EvAPI
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : none, the module is removed without a replacement
+2026-12-29 19:36:43.534325 [INFO] ev_api:EvAPI     :: Module ev_api initialized [2532ms]
+2026-12-29 19:36:43.550648 [INFO] evse_manager:Ev  :: Module evse_manager initialized [2529ms]
+2026-12-29 19:36:43.554503 [INFO] auth:Auth        :: Module auth initialized [2558ms]
+2026-12-29 19:36:43.559012 [INFO] api_sink:Energy  :: Module api_sink initialized [2569ms]
+2026-12-29 19:36:43.559257 [INFO] slac:SlacSimula  :: Module slac initialized [2457ms]
+2026-12-29 19:36:43.560670 [INFO] evse_security:E  :: Module evse_security initialized [2524ms]
+2026-12-29 19:36:43.562323 [INFO] ev_manager:EvMa  :: Module ev_manager initialized [2539ms]
+2026-12-29 19:36:43.603260 [INFO] powersupply_dc:  :: Module powersupply_dc initialized [2531ms]
+2026-12-29 19:36:43.609443 [INFO] imd:IMDSimulato  :: Module imd initialized [2584ms]
+2026-12-29 19:36:43.628555 [INFO] token_provider:  :: Module token_provider initialized [2547ms]
+2026-12-29 19:36:43.632396 [INFO] yeti_driver:Yet  :: Module yeti_driver initialized [2505ms]
+2026-12-29 19:36:43.649041 [INFO] token_validator  :: Module token_validator initialized [2535ms]
+2026-12-29 19:36:43.672840 [INFO] ovm:OVMSimulato  :: Can control the over voltage measurement values over the topic: everest_api/ovm/cmd/set_over_voltage_measurement_V via MQTT
+2026-12-29 19:36:43.673719 [INFO] ovm:OVMSimulato  :: Module ovm initialized [2584ms]
+2026-12-29 19:36:43.719311 [INFO] manager          :: Clearing retained topics published by manager during startup
+2026-12-29 19:36:43.720011 [INFO] manager          :: 🚙🚙🚙 All modules are initialized. EVerest up and running [2828ms] 🚙🚙🚙
+2026-12-29 19:36:43.720146 [INFO] manager          :: Manager state transition: StartingModules -> Running
+2026-12-29 19:36:43.722680 [INFO] iso15118_car:Ev  :: Ev15118: using the EVCC MAC of interface lo
+
+2026-12-29 19:36:43.722964 [INFO] iso15118_charge  :: TCP server on eth0 is listening on port [fe80::215:5dff:fe3f:d0c8%2]:61341
+
+2026-12-29 19:36:43.723058 [INFO] iso15118_charge  :: TLS server on eth0 is listening on port [fe80::215:5dff:fe3f:d0c8%2]:64109
+2026-12-29 19:36:43.771374 [INFO] ev_manager:EvMa  :: SLAC state: UNMATCHED
+2026-12-29 19:36:43.771478 [INFO] iso15118_car:Ev  :: Ev15118: set_dc_params
+2026-12-29 19:36:43.771566 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G
+2026-12-29 19:36:43.776670 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-12-29 19:36:43.777037 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/SECC_LEAF.pem"]
+2026-12-29 19:36:43.859602 [WARN] auth:Auth       void module::ReservationHandler::load_reservations() :: Can not load reservations because no storage was configured.
+
+2026-12-29 19:36:43.886311 [INFO] iso15118_charge  :: SDP socket setup succeeded
+
+2026-12-29 19:36:44.036910 [INFO] iso15118_charge  :: Ignoring bidirectional SupportedEnergyTransferMode
+2026-12-29 19:36:44.259227 [INFO] evse_manager:Ev  :: Ignoring BSP Event, BSP is not enabled yet.
+2026-12-29 19:36:44.307355 [INFO] ovm:OVMSimulato  :: Over voltage monitoring: stopped.
+2026-12-29 19:36:45.203073 [INFO] evse_manager:Ev  :: Cleaning up any other transaction on start up
+2026-12-29 19:36:45.379719 [INFO] evse_manager:Ev  :: 🌀🌀🌀 Ready to start charging 🌀🌀🌀
+2026-12-29 19:36:46.814370 [INFO] ev_manager:EvMa  :: <<< UNPLUGGED: resetting the vehicle - CP state A (resistor released), power off, SLAC unmatched, charging stopped
+2026-12-29 19:36:47.134810 [INFO] ev_manager:EvMa  :: Vehicle reset complete - ready for the next plug-in
+2026-12-29 19:36:47.134932 [INFO] ev_manager:EvMa  :: Finished simulation. The vehicle keeps its state until a stop or unplug.
+2026-12-29 19:36:47.135016 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: Disconnected -> A
+2026-12-29 19:36:50.897264 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 19:36:50.897387 [INFO] ev_manager:EvMa  :: <<< UNPLUGGED: resetting the vehicle - CP state A (resistor released), power off, SLAC unmatched, charging stopped
+2026-12-29 19:36:51.075223 [INFO] ev_manager:EvMa  :: Vehicle reset complete - ready for the next plug-in
+2026-12-29 19:36:53.080404 [INFO] ev_manager:EvMa  :: Simulation waiting on: iso_wait_slac_matched
+2026-12-29 19:36:53.271205 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: A -> B
+2026-12-29 19:36:53.663061 [INFO] ev_manager:EvMa  :: SLAC state: MATCHING
+2026-12-29 19:36:53.775942 [INFO] evse_manager:Ev  :: SYS  Session logging started.
+2026-12-29 19:36:53.776396 [INFO] evse_manager:Ev  :: EVSE IEC Session Started: EVConnected
+2026-12-29 19:36:53.778277 [INFO] auth:Auth        :: Plug In event for evse#1, starting auth
+2026-12-29 19:36:53.778502 [INFO] token_provider:  :: Publishing new dummy token: {
+    "authorization_type": "RFID",
+    "connectors": [
+        2
+    ],
+    "id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    },
+    "parent_id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    }
+}
+2026-12-29 19:36:53.780159 [INFO] auth:Auth        :: Received new token: {
+    "authorization_type": "RFID",
+    "connectors": [
+        2
+    ],
+    "id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    },
+    "parent_id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    }
+}
+2026-12-29 19:36:53.780389 [WARN] auth:Auth       module::AuthHandler::get_referenced_evses(const types::authorization::ProvidedIdToken&)::<lambda(int)> :: Provided token included references to evse_id that does not exist
+2026-12-29 19:36:53.780671 [WARN] auth:Auth       module::AuthHandler::get_referenced_evses(const types::authorization::ProvidedIdToken&)::<lambda(int)> :: Provided token included references to evse_id that does not exist
+2026-12-29 19:36:53.780864 [INFO] auth:Auth        :: Result for token: [redacted] hash: CE55F71752B68164: NO_CONNECTOR_AVAILABLE
+2026-12-29 19:36:54.277407 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM On (5.0%) took 0 ms
+2026-12-29 19:36:55.986684 [INFO] ev_manager:EvMa  :: SLAC state: MATCHED
+2026-12-29 19:36:55.986952 [INFO] evse_manager:Ev  :: EVSE ISO SLAC MATCHED
+2026-12-29 19:36:55.987317 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_READY (true)
+
+2026-12-29 19:36:55.988966 [INFO] iso15118_charge  :: SDP dlink_ready set to true
+2026-12-29 19:36:56.207924 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+
+2026-12-29 19:36:56.296369 [INFO] iso15118_charge  :: Received packet from [fe80::215:5dff:fe3f:d0c8]:15119 with security 0x00 and protocol 0x00
+
+2026-12-29 19:36:56.296437 [INFO] iso15118_charge  :: SDP requested TLS, announcing TLS
+
+2026-12-29 19:36:56.296561 [INFO] iso15118_charge  :: sendto([fe80::215:5dff:fe3f:d0c8]:15119) succeeded
+
+2026-12-29 19:37:01.769528 [INFO] iso15118_charge  :: Incoming TLS connection
+
+2026-12-29 19:37:01.793099 [INFO] iso15118_charge  :: V2G TCP/TLS connection established, SDP communication setup timeout cancelled
+2026-12-29 19:37:01.793401 [ERRO] iso15118_charge void {anonymous}::log_handler(openssl::log_level_t, const std::string&) :: OcspCache::lookup: not in cache: c88bbd7d29d418d4a935d1b6f5ffce310fafdeca
+
+2026-12-29 19:37:01.970510 [INFO] iso15118_charge  :: Handling SupportedAppProtocolReq
+
+2026-12-29 19:37:01.971094 [INFO] iso15118_charge  :: Protocol negotiation was successful. Selected protocol is ISO15118
+
+2026-12-29 19:37:02.011520 [INFO] iso15118_charge  :: SessionSetupReq.EVCCID: AB:CD:EF:01:02:03
+
+2026-12-29 19:37:02.011633 [INFO] iso15118_charge  :: No session_id found or not equal to the id from the preceding v2g session. Generating random session id.
+
+2026-12-29 19:37:02.011646 [INFO] iso15118_charge  :: Created new session with id 0xbbfaf57d432fc627
+
+2026-12-29 19:37:02.226190 [INFO] iso15118_charge  :: SelectedPaymentOption: ExternalPayment
+2026-12-29 19:37:02.337273 [INFO] auth:Auth        :: Received new token: {
+    "authorization_type": "RFID",
+    "connectors": [
+        1
+    ],
+    "id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    },
+    "prevalidated": false
+}
+2026-12-29 19:37:02.383425 [INFO] token_validator  :: Got validation request for token: [redacted] hash: CE55F71752B68164
+2026-12-29 19:37:02.633764 [INFO] token_validator  :: Returning validation status: Accepted
+2026-12-29 19:37:02.636333 [INFO] auth:Auth        :: Providing authorization to evse#1
+2026-12-29 19:37:02.731928 [INFO] evse_manager:Ev  :: EVSE IEC EIM Authorization received
+2026-12-29 19:37:02.749489 [INFO] evse_manager:Ev  :: EVSE IEC Transaction Started (0 kWh)
+2026-12-29 19:37:02.749994 [INFO] evse_manager:Ev  :: EVSE IEC DC mode. We are in 5percent mode so we can continue without further action.
+2026-12-29 19:37:02.750128 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: Wait for Auth->PrepareCharging
+2026-12-29 19:37:02.750355 [INFO] auth:Auth        :: Result for token: [redacted] hash: CE55F71752B68164: USED_TO_START_TRANSACTION
+
+2026-12-29 19:37:02.891163 [INFO] iso15118_charge  :: Parameter-phase started
+
+2026-12-29 19:37:02.891986 [INFO] iso15118_charge  :: Selected energy transfer mode: DC_extended
+2026-12-29 19:37:02.931258 [INFO] evse_manager:Ev  :: Received EV maximum limits: {
+    "dc_ev_maximum_current_limit": 200.0,
+    "dc_ev_maximum_voltage_limit": 500.0
+}
+2026-12-29 19:37:03.027737 [INFO] evse_manager:Ev  :: EVSE ISO Start cable check...
+2026-12-29 19:37:03.027934 [INFO] evse_manager:Ev  ::                                     CAR ISO DC HLC Close contactor (in CableCheck)
+2026-12-29 19:37:03.323366 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 19:37:03.414912 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: B -> C
+2026-12-29 19:37:03.738934 [INFO] evse_manager:Ev  ::                                     CAR IEC Event CarRequestedPower
+2026-12-29 19:37:03.739184 [INFO] evse_manager:Ev  :: IEC allow_power_on requested: true (reason DCCableCheck)
+2026-12-29 19:37:03.739210 [INFO] evse_manager:Ev  :: IEC allow_power_on forwarded to BSP: true
+2026-12-29 19:37:03.883451 [INFO] evse_manager:Ev  :: EVSE IEC Event PowerOn
+2026-12-29 19:37:03.929502 [INFO] evse_manager:Ev  :: EV reports 500 V as maximum voltage
+2026-12-29 19:37:03.929839 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply set: 500.00V/2.00A, requested was 500.00V/2.00A.
+2026-12-29 19:37:04.018894 [INFO] evse_manager:Ev  :: CableCheck: Using 500 V
+2026-12-29 19:37:04.019273 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply: switch ON called, ChargingPhase: CableCheck
+2026-12-29 19:37:04.063551 [INFO] powersupply_dc:  :: Set mode: Export ChargingPhase: CableCheck
+2026-12-29 19:37:04.203318 [INFO] evse_manager:Ev  :: CableCheck: IMD self test started.
+2026-12-29 19:37:04.399607 [INFO] evse_manager:Ev  :: EVSE ISO Change HLC Limits: 22080W/200A, target_voltage 0, actual_voltage 500, bpt_active false
+2026-12-29 19:37:07.271094 [INFO] evse_manager:Ev  :: EVSE IEC Isolation monitor self test result: true
+2026-12-29 19:37:07.319247 [INFO] imd:IMDSimulato  :: Started simulated isolation monitoring with 1000 ms interval
+2026-12-29 19:37:07.365116 [INFO] evse_manager:Ev  :: CableCheck: Waiting for 1 isolation measurement sample(s)
+2026-12-29 19:37:08.359268 [INFO] evse_manager:Ev  :: EVSE IEC Isolation measurement Ok R_F 900000.
+2026-12-29 19:37:08.459092 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply OFF
+2026-12-29 19:37:08.460632 [INFO] powersupply_dc:  :: Set mode: Off ChargingPhase: CableCheck
+2026-12-29 19:37:08.659108 [INFO] evse_manager:Ev  :: CableCheck done, output is below 60V
+
+2026-12-29 19:37:08.811480 [INFO] iso15118_charge  :: Precharge-phase started
+2026-12-29 19:37:08.812962 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply set: 400.00V/2.00A, requested was 400.00V/2.00A.
+2026-12-29 19:37:08.955150 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply: switch ON called, ChargingPhase: PreCharge
+2026-12-29 19:37:08.956704 [INFO] powersupply_dc:  :: Set mode: Export ChargingPhase: PreCharge
+2026-12-29 19:37:09.015359 [INFO] evse_manager:Ev  :: EVSE ISO Change HLC Limits: 22080W/55.2A, target_voltage 400, actual_voltage 0, bpt_active false
+2026-12-29 19:37:09.015582 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply: switch ON in export mode
+2026-12-29 19:37:09.017066 [INFO] powersupply_dc:  :: Set mode: Export ChargingPhase: Charging
+2026-12-29 19:37:09.063163 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply set: 400.00V/2.00A, requested was 400.00V/2.00A.
+2026-12-29 19:37:09.107019 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply set: 400.00V/120.00A, requested was 400.00V/120.00A.
+2026-12-29 19:37:09.108592 [INFO] ovm:OVMSimulato  :: Over voltage monitoring: starting with 550 (emergency) and 500(error)
+2026-12-29 19:37:09.141088 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: PrepareCharging->Charging
+2026-12-29 19:37:09.141926 [INFO] evse_manager:Ev  :: Timing statistics (Plugin to CurrentDemand)
+2026-12-29 19:37:09.141953 [INFO] evse_manager:Ev  :: -------------------------------------------
+2026-12-29 19:37:09.141962 [INFO] evse_manager:Ev  :: ConnSetup | HLC_PWM_5%_ON: 734 ms | D-LINK_READY: 1583 ms | Auth EIM Done: 6715 ms | Total: 9312 ms
+2026-12-29 19:37:09.141969 [INFO] evse_manager:Ev  :: CableCheck | <60V: 0 ms | Relay On: 901 ms | EVInfo: 0 ms | VRampUp: 223 ms | Self test: 3118 ms | Measure: 1087 ms | VRampDown: 300 ms | Total: 5719 ms
+2026-12-29 19:37:09.141976 [INFO] evse_manager:Ev  :: PrepareCharging | Charging started: 394 ms | Total: 394 ms
+2026-12-29 19:37:09.141983 [INFO] evse_manager:Ev  :: Total duration all phases: 15426 ms
+2026-12-29 19:37:09.143368 [INFO] evse_manager:Ev  :: VoltagePlausibilityMonitor, start monitoring
+2026-12-29 19:37:09.191095 [INFO] evse_manager:Ev  :: VoltagePlausibilityMonitor, spread: 400 V > threshold: 50 V -> arming timer
+2026-12-29 19:37:09.191631 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply set: 400.00V/55.00A, requested was 400.00V/55.00A.
+2026-12-29 19:37:09.235502 [INFO] evse_manager:Ev  :: VoltagePlausibilityMonitor, spread: 0 V <= threshold: 50 V -> cancelling timer
+2026-12-29 19:37:09.369921 [INFO] evse_manager:Ev  :: EVSE IEC Isolation measurement Ok R_F 900000.
+2026-12-29 19:37:09.507344 [INFO] evse_manager:Ev  :: EVSE ISO Welding detection Started
+2026-12-29 19:37:09.508539 [INFO] imd:IMDSimulato  :: Stopped simulated isolation monitoring
+2026-12-29 19:37:09.526250 [INFO] ovm:OVMSimulato  :: Over voltage monitoring: stopped.
+2026-12-29 19:37:09.555120 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply OFF
+2026-12-29 19:37:09.555249 [INFO] evse_manager:Ev  :: VoltagePlausibilityMonitor, stop monitoring
+2026-12-29 19:37:09.607142 [INFO] powersupply_dc:  :: Set mode: Off ChargingPhase: Charging
+2026-12-29 19:37:09.651619 [INFO] evse_manager:Ev  ::                                     CAR ISO DC HLC Open contactor
+2026-12-29 19:37:09.651948 [INFO] evse_manager:Ev  :: IEC allow_power_on requested: false (reason PowerOff)
+2026-12-29 19:37:09.651969 [INFO] evse_manager:Ev  :: IEC allow_power_on forwarded to BSP: false
+
+2026-12-29 19:37:12.472458 [WARN] iso15118_charge void dlog_func(dloglevel_t, const char*, int, const char*, const char*, ...) :: Contactor not reported open within 3000 ms, sending the PowerDeliveryRes anyway
+
+2026-12-29 19:37:12.472922 [INFO] iso15118_charge  :: Response message (type 14) sent after 3001 ms, 3000 ms of it waiting for another module
+
+2026-12-29 19:37:12.474533 [INFO] iso15118_charge  :: Welding-phase started
+2026-12-29 19:37:12.730355 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 19:37:12.826953 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: C -> B
+
+2026-12-29 19:37:13.227444 [INFO] iso15118_charge  :: Response message (type 16) sent after 753 ms, 752 ms of it waiting for another module
+2026-12-29 19:37:13.274293 [INFO] evse_manager:Ev  :: EVSE ISO Welding detection Finished
+
+2026-12-29 19:37:13.328514 [INFO] iso15118_charge  :: v2g_dispatch_connection exited with 0
+2026-12-29 19:37:13.368947 [INFO] evse_manager:Ev  :: EVSE ISO SessionStopRes sent, arming CP oscillator retain timer [V2G-DC-968]
+2026-12-29 19:37:13.369171 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_PAUSE.req
+2026-12-29 19:37:13.420699 [INFO] evse_manager:Ev  ::                                     CAR IEC Event CarRequestedStopPower
+2026-12-29 19:37:13.420987 [INFO] evse_manager:Ev  :: EVSE IEC Stop in Charging: [IEC stop]
+2026-12-29 19:37:13.421062 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: Charging->StoppingCharging
+2026-12-29 19:37:13.422519 [INFO] ovm:OVMSimulato  :: Over voltage monitoring: stopped.
+2026-12-29 19:37:13.468981 [INFO] evse_manager:Ev  :: EVSE IEC Event PowerOff
+2026-12-29 19:37:13.469149 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: StoppingCharging->Car Paused
+2026-12-29 19:37:14.973191 [INFO] evse_manager:Ev  :: EVSE IEC CP oscillator retain time expired -> X1 [V2G-DC-968]
+2026-12-29 19:37:14.973750 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM Off
+2026-12-29 19:37:21.833805 [INFO] ev_manager:EvMa  :: Simulation waiting on: iso_start_bcb_toggle
+2026-12-29 19:37:21.879072 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: B -> C
+2026-12-29 19:37:22.175197 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: C -> B
+2026-12-29 19:37:22.371209 [INFO] evse_manager:Ev  ::                                     CAR IEC Event CarRequestedPower
+2026-12-29 19:37:22.471087 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: B -> C
+2026-12-29 19:37:22.627252 [INFO] evse_manager:Ev  ::                                     CAR IEC Event CarRequestedStopPower
+2026-12-29 19:37:22.627582 [INFO] evse_manager:Ev  ::                                     CAR IEC BCB toggle (255 ms), #1 in sequence
+2026-12-29 19:37:22.766955 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: C -> B
+2026-12-29 19:37:22.867180 [INFO] evse_manager:Ev  ::                                     CAR IEC Event CarRequestedPower
+2026-12-29 19:37:23.067196 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: B -> C
+2026-12-29 19:37:23.087156 [INFO] evse_manager:Ev  ::                                     CAR IEC Event CarRequestedStopPower
+2026-12-29 19:37:23.087424 [INFO] evse_manager:Ev  ::                                     CAR IEC BCB toggle (219 ms), #2 in sequence
+2026-12-29 19:37:23.367432 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: C -> B
+2026-12-29 19:37:23.571046 [INFO] evse_manager:Ev  ::                                     CAR IEC Event CarRequestedPower
+2026-12-29 19:37:23.617955 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 19:37:23.871234 [INFO] evse_manager:Ev  ::                                     CAR IEC Event CarRequestedStopPower
+2026-12-29 19:37:23.871538 [INFO] evse_manager:Ev  ::                                     CAR IEC BCB toggle (300 ms), #3 in sequence
+2026-12-29 19:37:23.918344 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: Car Paused->PrepareCharging
+2026-12-29 19:37:23.918885 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM On (5.0%) took 0 ms
+
+2026-12-29 19:37:24.465152 [INFO] iso15118_charge  :: Received packet from [fe80::215:5dff:fe3f:d0c8]:15119 with security 0x00 and protocol 0x00
+
+2026-12-29 19:37:24.465206 [INFO] iso15118_charge  :: SDP requested TLS, announcing TLS
+
+2026-12-29 19:37:24.465458 [INFO] iso15118_charge  :: sendto([fe80::215:5dff:fe3f:d0c8]:15119) succeeded
+
+2026-12-29 19:37:29.308314 [INFO] iso15118_charge  :: Incoming TLS connection
+2026-12-29 19:37:29.332176 [ERRO] iso15118_charge void {anonymous}::log_handler(openssl::log_level_t, const std::string&) :: OcspCache::lookup: not in cache: c88bbd7d29d418d4a935d1b6f5ffce310fafdeca
+
+2026-12-29 19:37:29.479101 [INFO] iso15118_charge  :: Handling SupportedAppProtocolReq
+
+2026-12-29 19:37:29.479596 [INFO] iso15118_charge  :: Protocol negotiation was successful. Selected protocol is ISO15118
+
+2026-12-29 19:37:29.540481 [INFO] iso15118_charge  :: SessionSetupReq.EVCCID: AB:CD:EF:01:02:03
+
+2026-12-29 19:37:29.540542 [INFO] iso15118_charge  :: Found Session_id from the old session: 0xbbfaf57d432fc627
+
+2026-12-29 19:37:29.765750 [INFO] iso15118_charge  :: SelectedPaymentOption: ExternalPayment
+
+2026-12-29 19:37:30.118408 [INFO] iso15118_charge  :: Parameter-phase started
+
+2026-12-29 19:37:30.119151 [INFO] iso15118_charge  :: Selected energy transfer mode: DC_extended
+2026-12-29 19:37:30.247397 [INFO] evse_manager:Ev  :: EVSE ISO Start cable check...
+2026-12-29 19:37:30.247779 [INFO] evse_manager:Ev  ::                                     CAR ISO DC HLC Close contactor (in CableCheck)
+2026-12-29 19:37:30.566978 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 19:37:30.659025 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: B -> C
+2026-12-29 19:37:31.147733 [INFO] evse_manager:Ev  ::                                     CAR IEC Event CarRequestedPower
+2026-12-29 19:37:31.147998 [INFO] evse_manager:Ev  :: IEC allow_power_on requested: true (reason DCCableCheck)
+2026-12-29 19:37:31.148027 [INFO] evse_manager:Ev  :: IEC allow_power_on forwarded to BSP: true
+2026-12-29 19:37:31.328521 [INFO] evse_manager:Ev  :: EVSE IEC Event PowerOn
+2026-12-29 19:37:31.335514 [INFO] evse_manager:Ev  :: EV reports 500 V as maximum voltage
+2026-12-29 19:37:31.335770 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply set: 500.00V/2.00A, requested was 500.00V/2.00A.
+2026-12-29 19:37:31.383111 [INFO] evse_manager:Ev  :: CableCheck: Using 500 V
+2026-12-29 19:37:31.383269 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply: switch ON called, ChargingPhase: CableCheck
+2026-12-29 19:37:31.386855 [INFO] powersupply_dc:  :: Set mode: Export ChargingPhase: CableCheck
+2026-12-29 19:37:31.823107 [INFO] evse_manager:Ev  :: CableCheck: IMD self test started.
+2026-12-29 19:37:32.611469 [INFO] evse_manager:Ev  :: EVSE ISO Change HLC Limits: 22080W/44.16A, target_voltage 400, actual_voltage 500, bpt_active false
+2026-12-29 19:37:34.826948 [INFO] evse_manager:Ev  :: EVSE IEC Isolation monitor self test result: true
+2026-12-29 19:37:34.834767 [INFO] imd:IMDSimulato  :: Started simulated isolation monitoring with 1000 ms interval
+2026-12-29 19:37:34.870860 [INFO] evse_manager:Ev  :: CableCheck: Waiting for 1 isolation measurement sample(s)
+2026-12-29 19:37:34.871406 [INFO] evse_manager:Ev  :: EVSE IEC Isolation measurement Ok R_F 900000.
+2026-12-29 19:37:34.916524 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply OFF
+2026-12-29 19:37:34.918297 [INFO] powersupply_dc:  :: Set mode: Off ChargingPhase: CableCheck
+2026-12-29 19:37:35.259041 [INFO] evse_manager:Ev  :: CableCheck done, output is below 60V
+
+2026-12-29 19:37:35.362814 [INFO] iso15118_charge  :: Precharge-phase started
+2026-12-29 19:37:35.395208 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply set: 400.00V/2.00A, requested was 400.00V/2.00A.
+2026-12-29 19:37:35.439084 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply: switch ON called, ChargingPhase: PreCharge
+2026-12-29 19:37:35.440784 [INFO] powersupply_dc:  :: Set mode: Export ChargingPhase: PreCharge
+2026-12-29 19:37:35.571084 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply: switch ON in export mode
+2026-12-29 19:37:35.582365 [INFO] powersupply_dc:  :: Set mode: Export ChargingPhase: Charging
+2026-12-29 19:37:35.623460 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply set: 400.00V/2.00A, requested was 400.00V/2.00A.
+2026-12-29 19:37:35.711443 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply set: 400.00V/44.16A, requested was 400.00V/44.16A.
+2026-12-29 19:37:35.712761 [INFO] ovm:OVMSimulato  :: Over voltage monitoring: starting with 550 (emergency) and 500(error)
+2026-12-29 19:37:35.738307 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: PrepareCharging->Charging
+2026-12-29 19:37:35.740414 [WARN] evse_manager:Ev void module::EvseManager::process_dc_ev_target_voltage_current(const types::iso15118::DcEvseMaximumLimits&) :: EV ignores new EVSE max limits. Setting target current to new EVSE max limits
+2026-12-29 19:37:35.740527 [INFO] evse_manager:Ev  :: VoltagePlausibilityMonitor, start monitoring
+2026-12-29 19:37:35.740930 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply set: 400.00V/44.00A, requested was 400.00V/44.00A.
+2026-12-29 19:37:35.741266 [INFO] evse_manager:Ev  :: VoltagePlausibilityMonitor, spread: 400 V > threshold: 50 V -> arming timer
+2026-12-29 19:37:35.834791 [INFO] evse_manager:Ev  :: VoltagePlausibilityMonitor, spread: 0 V <= threshold: 50 V -> cancelling timer
+2026-12-29 19:37:35.883295 [INFO] evse_manager:Ev  :: EVSE IEC Isolation measurement Ok R_F 900000.
+2026-12-29 19:37:36.022755 [INFO] evse_manager:Ev  :: EVSE ISO Change HLC Limits: 22080W/55.2A, target_voltage 400, actual_voltage 400, bpt_active false
+2026-12-29 19:37:36.067335 [INFO] evse_manager:Ev  :: EVSE ISO Welding detection Started
+2026-12-29 19:37:36.068686 [INFO] imd:IMDSimulato  :: Stopped simulated isolation monitoring
+2026-12-29 19:37:36.068746 [INFO] ovm:OVMSimulato  :: Over voltage monitoring: stopped.
+2026-12-29 19:37:36.112940 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply OFF
+2026-12-29 19:37:36.113093 [INFO] evse_manager:Ev  :: VoltagePlausibilityMonitor, stop monitoring
+2026-12-29 19:37:36.114719 [INFO] powersupply_dc:  :: Set mode: Off ChargingPhase: Charging
+2026-12-29 19:37:36.159124 [INFO] evse_manager:Ev  ::                                     CAR ISO DC HLC Open contactor
+2026-12-29 19:37:36.159369 [INFO] evse_manager:Ev  :: IEC allow_power_on requested: false (reason PowerOff)
+2026-12-29 19:37:36.159391 [INFO] evse_manager:Ev  :: IEC allow_power_on forwarded to BSP: false
+2026-12-29 19:37:36.159426 [INFO] evse_manager:Ev  :: EVSE IEC DC power supply set: 400.00V/44.00A, requested was 400.00V/44.00A.
+2026-12-29 19:37:37.307732 [INFO] evse_manager:Ev  :: EVSE ISO Change HLC Limits: 22080W/55.2A, target_voltage 400, actual_voltage 0, bpt_active false
+
+2026-12-29 19:37:39.027851 [WARN] iso15118_charge void dlog_func(dloglevel_t, const char*, int, const char*, const char*, ...) :: Contactor not reported open within 3000 ms, sending the PowerDeliveryRes anyway
+
+2026-12-29 19:37:39.028298 [INFO] iso15118_charge  :: Response message (type 14) sent after 3001 ms, 3001 ms of it waiting for another module
+
+2026-12-29 19:37:39.030131 [INFO] iso15118_charge  :: Welding-phase started
+2026-12-29 19:37:39.179014 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 19:37:39.275332 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: C -> B
+2026-12-29 19:37:39.735180 [INFO] evse_manager:Ev  ::                                     CAR IEC Event CarRequestedStopPower
+2026-12-29 19:37:39.735448 [INFO] evse_manager:Ev  :: EVSE IEC Stop in Charging: [IEC stop]
+2026-12-29 19:37:39.735535 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: Charging->StoppingCharging
+2026-12-29 19:37:39.736974 [INFO] ovm:OVMSimulato  :: Over voltage monitoring: stopped.
+
+2026-12-29 19:37:39.738837 [INFO] iso15118_charge  :: Response message (type 16) sent after 709 ms, 709 ms of it waiting for another module
+2026-12-29 19:37:39.779270 [INFO] evse_manager:Ev  :: EVSE IEC Event PowerOff
+2026-12-29 19:37:39.779507 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: StoppingCharging->Car Paused
+2026-12-29 19:37:39.779951 [INFO] evse_manager:Ev  :: EVSE ISO Welding detection Finished
+
+2026-12-29 19:37:39.838602 [INFO] iso15118_charge  :: v2g_dispatch_connection exited with 0
+2026-12-29 19:37:39.840617 [INFO] evse_manager:Ev  :: EVSE ISO SessionStopRes sent, arming CP oscillator retain timer [V2G-DC-968]
+2026-12-29 19:37:39.840823 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_TERMINATE.req
+2026-12-29 19:37:39.887015 [INFO] evse_manager:Ev  :: EVSE ISO SLAC UNMATCHED
+2026-12-29 19:37:39.887574 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_READY (false)
+
+2026-12-29 19:37:39.889259 [INFO] iso15118_charge  :: SDP dlink_ready set to false
+2026-12-29 19:37:41.483416 [INFO] evse_manager:Ev  :: EVSE IEC CP oscillator retain time expired -> X1 [V2G-DC-968]
+2026-12-29 19:37:41.483851 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM Off
+2026-12-29 19:37:43.350400 [INFO] manager          :: Manager state transition: Running -> ShutdownRequested
+2026-12-29 19:37:43.351800 [INFO] manager          :: Shutting down modules...
+2026-12-29 19:37:43.351864 [INFO] manager          :: Manager state transition: ShutdownRequested -> ForceTerminating
+2026-12-29 19:37:43.351880 [INFO] manager          :: Terminating modules (graceful shutdown not enabled)...
+2026-12-29 19:37:43.425458 [INFO] manager          :: Manager state transition: ForceTerminating -> ShutdownFinalizing
+2026-12-29 19:37:43.425938 [INFO] manager          :: 👋👋👋 EVerest manager is exiting [75ms] 👋👋👋
+2026-12-29 19:37:43.425954 [INFO] manager          :: Manager state transition: ShutdownFinalizing -> Exiting
