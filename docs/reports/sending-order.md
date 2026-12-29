@@ -309,6 +309,10 @@ fix the curves that one is about. Unusually easy to accept — the fork already 
 so lead with that rather than with the two requirement numbers.
 **28.** [`josev-iso20-pause-resume`](josev-iso20-pause-resume.md)
 
+Added 2026-12-29, not numbered: [`josev-exicodec-signedinfo`](josev-exicodec-signedinfo.md). It depends on none
+of the above and can go first. The script in it runs without a car or a station, and it explains an issue that
+is already open there (#240). All of these go to `ecog-io/iso15118` now; the fork is archived.
+
 ### Then — tux-evse and V2Gdecoder
 
 Both semi-dormant but not dead. Issues, not PRs, and expect a slow answer.
