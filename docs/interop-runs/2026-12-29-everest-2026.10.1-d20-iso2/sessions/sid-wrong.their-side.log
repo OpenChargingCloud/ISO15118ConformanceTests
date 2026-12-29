@@ -1,0 +1,228 @@
+2026-12-29 00:57:38.866615 [INFO] manager          :: Manager state transition: Idle -> Initializing
+2026-12-29 00:57:38.884611 [INFO] manager          ::   ________      __                _   
+2026-12-29 00:57:38.884695 [INFO] manager          ::  |  ____\ \    / /               | |
+2026-12-29 00:57:38.884705 [INFO] manager          ::  | |__   \ \  / /__ _ __ ___  ___| |_
+2026-12-29 00:57:38.884713 [INFO] manager          ::  |  __|   \ \/ / _ \ '__/ _ \/ __| __|
+2026-12-29 00:57:38.884721 [INFO] manager          ::  | |____   \  /  __/ | |  __/\__ \ |_
+2026-12-29 00:57:38.884728 [INFO] manager          ::  |______|   \/ \___|_|  \___||___/\__|
+2026-12-29 00:57:38.884735 [INFO] manager          :: 
+2026-12-29 00:57:38.884741 [INFO] manager          :: everest-framework 0.26.0-dev 6ec45dd0b
+2026-12-29 00:57:38.884748 [INFO] manager          :: everest-core 2026.10.1-dev 6ec45dd0b
+2026-12-29 00:57:38.884755 [INFO] manager          :: 
+2026-12-29 00:57:38.884765 [INFO] manager          :: Using MQTT broker localhost:1883
+2026-12-29 00:57:38.885725 [INFO] manager          :: Migration files to apply:
+2026-12-29 00:57:38.885761 [INFO] manager          :: Migration file [up] version 1, path: /home/ahzf/everest/dist-26101/share/everest/migrations/1_up-initial.sql
+2026-12-29 00:57:38.885775 [INFO] manager          :: Migration file [up] version 2, path: /home/ahzf/everest/dist-26101/share/everest/migrations/2_up-forward-exceptions.sql
+2026-12-29 00:57:38.885782 [INFO] manager          :: Migration file [up] version 3, path: /home/ahzf/everest/dist-26101/share/everest/migrations/3_up-access_config.sql
+2026-12-29 00:57:38.885789 [INFO] manager          :: Migration file [up] version 4, path: /home/ahzf/everest/dist-26101/share/everest/migrations/4_up-multi_config.sql
+2026-12-29 00:57:38.902723 [INFO] manager          :: Database not initialized, seeding from YAML config file: "/home/ahzf/everest/configs-26101/dc2-d20.yaml"
+2026-12-29 00:57:38.949026 [INFO] manager          :: Loading config file at: /home/ahzf/everest/configs-26101/dc2-d20.yaml
+2026-12-29 00:57:39.338420 [INFO] manager          :: Module configs written to database successfully
+2026-12-29 00:57:39.381105 [INFO] manager          :: Loading module configs from pre-loaded database configuration
+2026-12-29 00:57:39.942970 [INFO] manager          :: Loading module configs from pre-loaded database configuration
+2026-12-29 00:57:40.466216 [INFO] manager          :: Loading module configs from pre-loaded database configuration
+2026-12-29 00:57:40.849955 [INFO] manager          :: Config loading completed in 409ms
+2026-12-29 00:57:40.851157 [INFO] manager          :: Manager state transition: Initializing -> StartingModules
+2026-12-29 00:57:40.851458 [INFO] manager          :: Starting 19 modules
+2026-12-29 00:57:43.434213 [WARN] ev_api:EvAPI    void module::EvAPI::init() :: DEPRECATED MODULE
+  component       : EvAPI
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : none, the module is removed without a replacement
+2026-12-29 00:57:43.443605 [INFO] ev_api:EvAPI     :: Module ev_api initialized [2492ms]
+2026-12-29 00:57:43.445509 [WARN] api:API         void module::API::init() :: DEPRECATED MODULE
+  component       : API
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : use the EVerest API modules (evse_manager_consumer_API and others)
+2026-12-29 00:57:43.446946 [INFO] api:API          :: Module api initialized [2516ms]
+2026-12-29 00:57:43.448245 [INFO] error_history:E  :: Using database at "/tmp/error_history.db"
+2026-12-29 00:57:43.448408 [INFO] error_history:E  :: Checking database
+2026-12-29 00:57:43.460995 [INFO] error_history:E  :: Module error_history initialized [2511ms]
+2026-12-29 00:57:43.481083 [INFO] evse_manager:Ev  :: Module evse_manager initialized [2506ms]
+2026-12-29 00:57:43.500284 [INFO] energy_manager:  :: Module energy_manager initialized [2567ms]2026-12-29 00:57:43.500317 [INFO] evse_security:E  :: Module evse_security initialized [2539ms]
+
+2026-12-29 00:57:43.503874 [INFO] ev_manager:EvMa  :: Module ev_manager initialized [2551ms]
+2026-12-29 00:57:43.514469 [INFO] grid_connection  :: Module grid_connection_point initialized [2545ms]
+2026-12-29 00:57:43.515182 [INFO] api_sink:Energy  :: Module api_sink initialized [2571ms]
+2026-12-29 00:57:43.548089 [INFO] iso15118_car:Ev  :: Module iso15118_car initialized [2468ms]
+2026-12-29 00:57:43.548532 [INFO] imd:IMDSimulato  :: Module imd initialized [2472ms]
+2026-12-29 00:57:43.549065 [INFO] ovm:OVMSimulato  :: Can control the over voltage measurement values over the topic: everest_api/ovm/cmd/set_over_voltage_measurement_V via MQTT
+2026-12-29 00:57:43.549422 [INFO] ovm:OVMSimulato  :: Module ovm initialized [2454ms]
+2026-12-29 00:57:43.550394 [INFO] iso15118_charge  :: Module iso15118_charger initialized [2458ms]
+2026-12-29 00:57:43.552212 [INFO] auth:Auth        :: Module auth initialized [2597ms]
+2026-12-29 00:57:43.590258 [INFO] powersupply_dc:  :: Module powersupply_dc initialized [2476ms]
+2026-12-29 00:57:43.595096 [INFO] slac:SlacSimula  :: Module slac initialized [2505ms]
+2026-12-29 00:57:43.589673 [INFO] token_validator  :: Module token_validator initialized [2478ms]
+2026-12-29 00:57:43.637770 [INFO] yeti_driver:Yet  :: Module yeti_driver initialized [2524ms]
+2026-12-29 00:57:43.735604 [INFO] token_provider:  :: Module token_provider initialized [2637ms]
+2026-12-29 00:57:43.736819 [INFO] manager          :: Clearing retained topics published by manager during startup
+2026-12-29 00:57:43.737432 [INFO] manager          :: 🚙🚙🚙 All modules are initialized. EVerest up and running [2886ms] 🚙🚙🚙
+2026-12-29 00:57:43.737504 [INFO] manager          :: Manager state transition: StartingModules -> Running
+2026-12-29 00:57:43.740717 [INFO] iso15118_car:Ev  :: Ev15118: using the EVCC MAC of interface lo
+2026-12-29 00:57:43.743064 [INFO] iso15118_car:Ev  :: Ev15118: set_dc_params
+2026-12-29 00:57:43.786899 [INFO] ev_manager:EvMa  :: SLAC state: UNMATCHED
+2026-12-29 00:57:43.790022 [INFO] evse_security:E  :: Requesting certificate file: [V2G] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/v2g/V2G_ROOT_CA.pem"
+2026-12-29 00:57:43.835285 [INFO] evse_security:E  :: Requesting certificate file: [MO] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/mo/MO_ROOT_CA.pem"
+2026-12-29 00:57:43.923499 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G
+2026-12-29 00:57:43.926386 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-12-29 00:57:43.926815 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/SECC_LEAF.pem"]
+2026-12-29 00:57:43.967723 [WARN] auth:Auth       void module::ReservationHandler::load_reservations() :: Can not load reservations because no storage was configured.
+2026-12-29 00:57:44.023301 [INFO] iso15118_charge  :: SECC leaf certificate /home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem (prime256v1) is presented on TLS 1.2 (ISO 15118-2)
+2026-12-29 00:57:44.055066 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G20
+2026-12-29 00:57:44.056215 [WARN] evse_security:E evse_security::GetCertificateFullInfoResult evse_security::EvseSecurity::get_full_leaf_certificate_info_internal(const evse_security::CertificateQueryParams&) :: Could not find valid certificate
+2026-12-29 00:57:44.067101 [WARN] iso15118_charge std::vector<iso15118::config::ChainConfig> module::charger::map_valid_chains(const types::evse_security::GetCertificateFullInfoResult&) :: get_all_valid_certificates_info returned non-Accepted status: NotFoundValid
+2026-12-29 00:57:44.326740 [INFO] evse_manager:Ev  :: Ignoring BSP Event, BSP is not enabled yet.
+2026-12-29 00:57:44.473617 [INFO] ovm:OVMSimulato  :: Over voltage monitoring: stopped.
+2026-12-29 00:57:44.604454 [INFO] iso15118_charge  :: debug_mode enabled: publishing v2g_messages (message id plus the raw V2GTP frame as hex and base64) and ev_app_protocol
+2026-12-29 00:57:44.670670 [INFO] evse_security:E  :: Requesting certificate file: [V2G] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/v2g/V2G_ROOT_CA.pem"
+2026-12-29 00:57:44.715231 [INFO] evse_security:E  :: Requesting certificate file: [MO] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/mo/MO_ROOT_CA.pem"
+2026-12-29 00:57:44.799725 [INFO] evse_security:E  :: Requesting certificate file: [V2G] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/v2g/V2G_ROOT_CA.pem"
+2026-12-29 00:57:44.845786 [INFO] evse_security:E  :: Requesting certificate file: [MO] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/mo/MO_ROOT_CA.pem"
+2026-12-29 00:57:44.895107 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G
+2026-12-29 00:57:44.896763 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-12-29 00:57:44.897024 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/SECC_LEAF.pem"]
+2026-12-29 00:57:44.979186 [INFO] iso15118_charge  :: SECC leaf certificate /home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem (prime256v1) is presented on TLS 1.2 (ISO 15118-2)
+2026-12-29 00:57:45.023128 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G20
+2026-12-29 00:57:45.024210 [WARN] evse_security:E evse_security::GetCertificateFullInfoResult evse_security::EvseSecurity::get_full_leaf_certificate_info_internal(const evse_security::CertificateQueryParams&) :: Could not find valid certificate
+2026-12-29 00:57:45.026437 [WARN] iso15118_charge std::vector<iso15118::config::ChainConfig> module::charger::map_valid_chains(const types::evse_security::GetCertificateFullInfoResult&) :: get_all_valid_certificates_info returned non-Accepted status: NotFoundValid
+2026-12-29 00:57:45.026536 [INFO] iso15118_charge  :: SSL config refresh: applying SSL config with 1 chain(s)
+2026-12-29 00:57:45.027526 [INFO] iso15118_charge  :: Network device eth0 appeared
+2026-12-29 00:57:45.076412 [INFO] iso15118_charge  :: Starting SDP server with address: ::
+2026-12-29 00:57:45.076591 [INFO] iso15118_charge  :: Using ethernet interface: eth0
+2026-12-29 00:57:45.243238 [INFO] evse_manager:Ev  :: Cleaning up any other transaction on start up
+2026-12-29 00:57:45.419730 [INFO] evse_manager:Ev  :: 🌀🌀🌀 Ready to start charging 🌀🌀🌀
+2026-12-29 00:57:49.274283 [INFO] ev_manager:EvMa  :: <<< UNPLUGGED: resetting the vehicle - CP state A (resistor released), power off, SLAC unmatched, charging stopped
+2026-12-29 00:57:49.538841 [INFO] ev_manager:EvMa  :: Vehicle reset complete - ready for the next plug-in
+2026-12-29 00:57:49.538986 [INFO] ev_manager:EvMa  :: Finished simulation. The vehicle keeps its state until a stop or unplug.
+2026-12-29 00:57:49.539074 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: Disconnected -> A
+2026-12-29 00:57:53.291398 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 00:57:53.291501 [INFO] ev_manager:EvMa  :: <<< UNPLUGGED: resetting the vehicle - CP state A (resistor released), power off, SLAC unmatched, charging stopped
+2026-12-29 00:57:53.467126 [INFO] ev_manager:EvMa  :: Vehicle reset complete - ready for the next plug-in
+2026-12-29 00:57:55.468735 [INFO] ev_manager:EvMa  :: Simulation waiting on: iso_wait_slac_matched
+2026-12-29 00:57:55.655343 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: A -> B
+2026-12-29 00:57:56.043167 [INFO] ev_manager:EvMa  :: SLAC state: MATCHING
+2026-12-29 00:57:56.197164 [INFO] evse_manager:Ev  :: SYS  Session logging started.
+2026-12-29 00:57:56.197749 [INFO] evse_manager:Ev  :: EVSE IEC Session Started: EVConnected
+2026-12-29 00:57:56.200407 [INFO] auth:Auth        :: Plug In event for evse#1, starting auth
+2026-12-29 00:57:56.200412 [INFO] token_provider:  :: Publishing new dummy token: {
+    "authorization_type": "RFID",
+    "id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    },
+    "parent_id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    }
+}
+2026-12-29 00:57:56.202423 [INFO] auth:Auth        :: Received new token: {
+    "authorization_type": "RFID",
+    "id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    },
+    "parent_id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    }
+}
+2026-12-29 00:57:56.250183 [INFO] evse_manager:Ev  :: EVSE ISO SLAC MATCHING
+2026-12-29 00:57:56.393179 [INFO] token_validator  :: Got validation request for token: [redacted] hash: CE55F71752B68164
+2026-12-29 00:57:56.643575 [INFO] token_validator  :: Returning validation status: Accepted
+2026-12-29 00:57:56.646229 [INFO] auth:Auth        :: Providing authorization to evse#1
+2026-12-29 00:57:56.698720 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM On (5.0%) took 0 ms
+2026-12-29 00:57:56.749406 [INFO] auth:Auth        :: Result for token: [redacted] hash: CE55F71752B68164: USED_TO_START_TRANSACTION
+2026-12-29 00:57:56.802487 [INFO] evse_manager:Ev  :: EVSE IEC EIM Authorization received
+2026-12-29 00:57:56.847194 [INFO] evse_manager:Ev  :: EVSE IEC Transaction Started (0 kWh)
+2026-12-29 00:57:56.847795 [INFO] evse_manager:Ev  :: EVSE IEC DC mode. We are in 5percent mode so we can continue without further action.
+2026-12-29 00:57:56.847928 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: Wait for Auth->PrepareCharging
+2026-12-29 00:57:58.502142 [INFO] ev_manager:EvMa  :: SLAC state: MATCHED2026-12-29 00:57:58.502170 [INFO] evse_manager:Ev  :: EVSE ISO SLAC MATCHED
+
+2026-12-29 00:57:58.502465 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_READY (true)
+2026-12-29 00:57:58.545189 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 00:57:58.602318 [INFO] iso15118_charge  :: V2G communication setup timeout started (18000 ms)
+2026-12-29 00:57:59.242767 [INFO] iso15118_charge  :: Got SDP request from fe80::215:5dff:fe3f:d0c8%eth0
+2026-12-29 00:58:06.480571 [INFO] iso15118_charge  :: Incoming connection from [fe80::215:5dff:fe3f:d0c8%eth0]:54282
+2026-12-29 00:58:06.480703 [INFO] iso15118_charge  :: Accepted connection on port 50000
+2026-12-29 00:58:06.480761 [INFO] iso15118_charge  :: V2G communication setup timeout anchored at TCP/TLS establishment
+2026-12-29 00:58:06.506798 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SupportedAppProtocolReq
+2026-12-29 00:58:06.606649 [INFO] evse_manager:Ev  :: EVSE ISO V2G SupportedAppProtocolRes
+2026-12-29 00:58:06.640047 [INFO] iso15118_charge  :: V2G communication setup timeout anchored at D-LINK ready
+2026-12-29 00:58:06.640726 [INFO] iso15118_charge  :: ISO2 SessionSetup received evccid: AB:CD:EF:01:02:03
+2026-12-29 00:58:06.643070 [INFO] iso15118_charge  :: ISO2 SessionSetup: new session established
+2026-12-29 00:58:06.643220 [INFO] iso15118_charge  :: V2G session established (SessionSetupReq received); communication setup timeout cancelled
+2026-12-29 00:58:06.655123 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SessionSetupReq
+2026-12-29 00:58:06.743640 [INFO] evse_manager:Ev  :: EVSE ISO V2G SessionSetupRes
+2026-12-29 00:58:06.809605 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G ServiceDiscoveryReq
+2026-12-29 00:58:06.890836 [INFO] iso15118_charge  :: Closing TCP connection
+2026-12-29 00:58:06.891014 [INFO] iso15118_charge  :: TCP connection closed gracefully
+2026-12-29 00:58:06.891036 [INFO] iso15118_charge  :: Connection is closed
+2026-12-29 00:58:06.892025 [INFO] evse_manager:Ev  :: EVSE ISO V2G ServiceDiscoveryRes
+2026-12-29 00:58:06.892205 [INFO] evse_manager:Ev  :: EVSE ISO SessionStopRes sent, arming CP oscillator retain timer [V2G-DC-968]
+2026-12-29 00:58:06.892340 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM Off
+2026-12-29 00:58:06.978204 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: PrepareCharging->Car Paused
+2026-12-29 00:58:07.263172 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_ERROR.req
+2026-12-29 00:58:07.263439 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM Off
+2026-12-29 00:58:07.355119 [INFO] evse_manager:Ev  :: Reinit requested (method: CPStateF, duration: 3000 ms)
+2026-12-29 00:58:07.403094 [INFO] evse_manager:Ev  :: EVSE ISO SLAC UNMATCHED
+2026-12-29 00:58:07.403408 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_READY (false)
+2026-12-29 00:58:07.503959 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: Car Paused->Reinit
+2026-12-29 00:58:07.504412 [INFO] evse_manager:Ev  :: EVSE IEC Reinit sequence started (method: CPStateF, duration: 3000 ms)
+2026-12-29 00:58:07.504507 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM F
+2026-12-29 00:58:07.873831 [INFO] evse_manager:Ev  ::                                     CAR IEC Event BCDtoEF
+2026-12-29 00:58:10.679827 [INFO] evse_manager:Ev  :: EVSE IEC Exit reinit
+2026-12-29 00:58:10.680063 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM Off
+2026-12-29 00:58:10.767267 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: Reinit->Wait for Auth
+2026-12-29 00:58:11.318862 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM On (5.0%) took 0 ms
+2026-12-29 00:58:11.363549 [INFO] evse_manager:Ev  :: EVSE IEC EIM Authorization received
+2026-12-29 00:58:11.363883 [INFO] evse_manager:Ev  :: EVSE IEC DC mode. We are in 5percent mode so we can continue without further action.
+2026-12-29 00:58:11.363981 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: Wait for Auth->PrepareCharging
+2026-12-29 00:58:11.364270 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: PrepareCharging->Car Paused
+2026-12-29 00:58:11.364680 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM Off
+2026-12-29 00:58:11.451072 [INFO] evse_manager:Ev  ::                                     CAR IEC Event EFtoBCD
+2026-12-29 00:58:13.654415 [INFO] manager          :: SIGINT/SIGTERM received
+2026-12-29 00:58:13.654552 [INFO] manager          :: Manager state transition: Running -> ShutdownRequested
+2026-12-29 00:58:13.655086 [INFO] manager          :: Shutting down modules...
+2026-12-29 00:58:13.655113 [INFO] manager          :: Manager state transition: ShutdownRequested -> ForceTerminating
+2026-12-29 00:58:13.655123 [INFO] manager          :: Terminating modules (graceful shutdown not enabled)...
+2026-12-29 00:58:13.656023 [INFO] manager          :: SIGTERM of child: api (pid: 1438112) succeeded.
+2026-12-29 00:58:13.656233 [INFO] manager          :: SIGTERM of child: api_sink (pid: 1438113) succeeded.
+2026-12-29 00:58:13.656453 [INFO] manager          :: SIGTERM of child: auth (pid: 1438114) succeeded.
+2026-12-29 00:58:13.656635 [INFO] manager          :: SIGTERM of child: energy_manager (pid: 1438115) succeeded.
+2026-12-29 00:58:13.656799 [INFO] manager          :: SIGTERM of child: error_history (pid: 1438119) succeeded.
+2026-12-29 00:58:13.657005 [INFO] manager          :: SIGTERM of child: ev_api (pid: 1438120) succeeded.
+2026-12-29 00:58:13.657202 [INFO] manager          :: SIGTERM of child: ev_manager (pid: 1438121) succeeded.
+2026-12-29 00:58:13.657422 [INFO] manager          :: SIGTERM of child: evse_manager (pid: 1438123) succeeded.
+2026-12-29 00:58:13.657569 [INFO] manager          :: SIGTERM of child: evse_security (pid: 1438129) succeeded.
+2026-12-29 00:58:13.657742 [INFO] manager          :: SIGTERM of child: grid_connection_point (pid: 1438138) succeeded.
+2026-12-29 00:58:13.657885 [INFO] manager          :: SIGTERM of child: imd (pid: 1438140) succeeded.
+2026-12-29 00:58:13.658076 [INFO] manager          :: SIGTERM of child: iso15118_car (pid: 1438222) succeeded.
+2026-12-29 00:58:13.658255 [INFO] manager          :: SIGTERM of child: iso15118_charger (pid: 1438225) succeeded.
+2026-12-29 00:58:13.658390 [INFO] manager          :: SIGTERM of child: ovm (pid: 1438227) succeeded.
+2026-12-29 00:58:13.660743 [INFO] manager          :: SIGTERM of child: powersupply_dc (pid: 1438231) succeeded.
+2026-12-29 00:58:13.661017 [INFO] manager          :: SIGTERM of child: slac (pid: 1438235) succeeded.
+2026-12-29 00:58:13.661153 [INFO] manager          :: SIGTERM of child: token_provider (pid: 1438236) succeeded.
+2026-12-29 00:58:13.661299 [INFO] manager          :: SIGTERM of child: token_validator (pid: 1438237) succeeded.
+2026-12-29 00:58:13.661464 [INFO] manager          :: SIGTERM of child: yeti_driver (pid: 1438238) succeeded.
+2026-12-29 00:58:13.661586 [INFO] manager          :: Module energy_manager (pid 1438115) shutdown [7ms] with status: signal=15
+2026-12-29 00:58:13.661676 [INFO] manager          :: Module ev_api (pid 1438120) shutdown [7ms] with status: signal=15
+2026-12-29 00:58:13.661750 [INFO] manager          :: Module evse_security (pid 1438129) shutdown [7ms] with status: signal=15
+2026-12-29 00:58:13.661807 [INFO] manager          :: Module iso15118_car (pid 1438222) shutdown [7ms] with status: signal=15
+2026-12-29 00:58:13.707535 [INFO] manager          :: Module ev_manager (pid 1438121) shutdown [52ms] with status: signal=15
+2026-12-29 00:58:13.707687 [INFO] manager          :: Module imd (pid 1438140) shutdown [53ms] with status: signal=15
+2026-12-29 00:58:13.707735 [INFO] manager          :: Module ovm (pid 1438227) shutdown [53ms] with status: signal=15
+2026-12-29 00:58:13.707779 [INFO] manager          :: Module slac (pid 1438235) shutdown [53ms] with status: signal=15
+2026-12-29 00:58:13.708969 [INFO] manager          :: Module evse_manager (pid 1438123) shutdown [54ms] with status: signal=15
+2026-12-29 00:58:13.711688 [INFO] manager          :: Module yeti_driver (pid 1438238) shutdown [57ms] with status: signal=15
+2026-12-29 00:58:13.712117 [INFO] manager          :: Module token_validator (pid 1438237) shutdown [57ms] with status: signal=15
+2026-12-29 00:58:13.712866 [INFO] manager          :: Module token_provider (pid 1438236) shutdown [58ms] with status: signal=15
+2026-12-29 00:58:13.723784 [INFO] manager          :: Module grid_connection_point (pid 1438138) shutdown [69ms] with status: signal=15
+2026-12-29 00:58:13.741058 [INFO] manager          :: Module iso15118_charger (pid 1438225) shutdown [86ms] with status: signal=15
+2026-12-29 00:58:13.745400 [INFO] manager          :: Module api_sink (pid 1438113) shutdown [90ms] with status: signal=15
+2026-12-29 00:58:13.745575 [INFO] manager          :: Module auth (pid 1438114) shutdown [91ms] with status: signal=15
+2026-12-29 00:58:13.745770 [INFO] manager          :: Module api (pid 1438112) shutdown [91ms] with status: signal=15
+2026-12-29 00:58:13.752658 [INFO] manager          :: Module error_history (pid 1438119) shutdown [98ms] with status: signal=15
+2026-12-29 00:58:13.755981 [INFO] manager          :: Module powersupply_dc (pid 1438231) shutdown [101ms] with status: signal=15
+2026-12-29 00:58:13.756094 [INFO] manager          :: Manager state transition: ForceTerminating -> ShutdownFinalizing
+2026-12-29 00:58:13.756592 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: energy_manager (signal=15) ev_api (signal=15) evse_security (signal=15) iso15118_car (signal=15) ev_manager (signal=15) imd (signal=15) ovm (signal=15) slac (signal=15) evse_manager (signal=15) yeti_driver (signal=15) token_validator (signal=15) token_provider (signal=15) grid_connection_point (signal=15) iso15118_charger (signal=15) api_sink (signal=15) auth (signal=15) api (signal=15) error_history (signal=15) powersupply_dc (signal=15)
+2026-12-29 00:58:13.756641 [INFO] manager          :: 👋👋👋 EVerest manager is exiting [102ms] 👋👋👋
+2026-12-29 00:58:13.756657 [INFO] manager          :: Manager state transition: ShutdownFinalizing -> Exiting

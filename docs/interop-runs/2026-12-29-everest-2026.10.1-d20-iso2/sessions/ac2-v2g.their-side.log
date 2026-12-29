@@ -1,0 +1,318 @@
+2026-12-29 01:17:31.424787 [INFO] manager          :: Manager state transition: Idle -> Initializing
+2026-12-29 01:17:31.442746 [INFO] manager          ::   ________      __                _   
+2026-12-29 01:17:31.442825 [INFO] manager          ::  |  ____\ \    / /               | |
+2026-12-29 01:17:31.442834 [INFO] manager          ::  | |__   \ \  / /__ _ __ ___  ___| |_
+2026-12-29 01:17:31.451587 [INFO] manager          ::  |  __|   \ \/ / _ \ '__/ _ \/ __| __|
+2026-12-29 01:17:31.451635 [INFO] manager          ::  | |____   \  /  __/ | |  __/\__ \ |_
+2026-12-29 01:17:31.451643 [INFO] manager          ::  |______|   \/ \___|_|  \___||___/\__|
+2026-12-29 01:17:31.451650 [INFO] manager          :: 
+2026-12-29 01:17:31.451658 [INFO] manager          :: everest-framework 0.26.0-dev 6ec45dd0b
+2026-12-29 01:17:31.451666 [INFO] manager          :: everest-core 2026.10.1-dev 6ec45dd0b
+2026-12-29 01:17:31.451674 [INFO] manager          :: 
+2026-12-29 01:17:31.451692 [INFO] manager          :: Using MQTT broker localhost:1883
+2026-12-29 01:17:31.451720 [INFO] manager          :: Telemetry enabled
+2026-12-29 01:17:31.451729 [WARN] manager         int Manager::run() :: The 'settings' block in the config is deprecated; move it into a settings file and pass it with --settings
+2026-12-29 01:17:31.460657 [INFO] manager          :: Migration files to apply:
+2026-12-29 01:17:31.460702 [INFO] manager          :: Migration file [up] version 1, path: /home/ahzf/everest/dist-26101/share/everest/migrations/1_up-initial.sql
+2026-12-29 01:17:31.460729 [INFO] manager          :: Migration file [up] version 2, path: /home/ahzf/everest/dist-26101/share/everest/migrations/2_up-forward-exceptions.sql
+2026-12-29 01:17:31.460740 [INFO] manager          :: Migration file [up] version 3, path: /home/ahzf/everest/dist-26101/share/everest/migrations/3_up-access_config.sql
+2026-12-29 01:17:31.460753 [INFO] manager          :: Migration file [up] version 4, path: /home/ahzf/everest/dist-26101/share/everest/migrations/4_up-multi_config.sql
+2026-12-29 01:17:31.468976 [INFO] manager          :: Database not initialized, seeding from YAML config file: "/home/ahzf/everest/configs-26101/ac2-v2g.yaml"
+2026-12-29 01:17:31.508127 [INFO] manager          :: Loading config file at: /home/ahzf/everest/configs-26101/ac2-v2g.yaml
+2026-12-29 01:17:31.883865 [INFO] manager          :: Module configs written to database successfully
+2026-12-29 01:17:31.921003 [INFO] manager          :: Loading module configs from pre-loaded database configuration
+2026-12-29 01:17:32.172317 [INFO] manager          :: Loading module configs from pre-loaded database configuration
+2026-12-29 01:17:32.454978 [INFO] manager          :: Loading module configs from pre-loaded database configuration
+2026-12-29 01:17:32.833353 [INFO] manager          :: Config loading completed in 414ms
+2026-12-29 01:17:32.834467 [INFO] manager          :: Manager state transition: Initializing -> StartingModules
+2026-12-29 01:17:32.834726 [INFO] manager          :: Starting 17 modules
+2026-12-29 01:17:35.105807 [INFO] auth:Auth        :: Module auth initialized [2184ms]
+2026-12-29 01:17:35.144520 [INFO] token_provider:  :: Module token_provider initialized [2176ms]
+2026-12-29 01:17:35.147530 [INFO] iso15118_car:Ev  :: Module iso15118_car initialized [2193ms]
+2026-12-29 01:17:35.147636 [INFO] token_validator  :: Module token_validator initialized [2166ms]
+2026-12-29 01:17:35.148201 [INFO] grid_connection  :: Module grid_connection_point initialized [2196ms]
+2026-12-29 01:17:35.150725 [WARN] iso15118_charge void module::EvseV2G::init() :: DEPRECATED MODULE
+  component       : EvseV2G
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : Migrate from EvseV2G and IsoMux to Evse15118D202026-12-29 01:17:35.150651 [INFO] connector_1_pow  :: Module connector_1_powerpath initialized [2216ms]
+
+2026-12-29 01:17:35.161801 [INFO] error_history:E  :: Using database at "/tmp/error_history.db"
+2026-12-29 01:17:35.164263 [INFO] error_history:E  :: Checking database
+2026-12-29 01:17:35.164539 [INFO] ev_manager:EvMa  :: Module ev_manager initialized [2227ms]
+2026-12-29 01:17:35.164855 [INFO] iso15118_charge  :: Module iso15118_charger initialized [2206ms]
+2026-12-29 01:17:35.166219 [INFO] slac:SlacSimula  :: Module slac initialized [2180ms]
+2026-12-29 01:17:35.166909 [INFO] error_history:E  :: Module error_history initialized [2223ms]
+2026-12-29 01:17:35.167574 [WARN] api:API         void module::API::init() :: DEPRECATED MODULE
+  component       : API
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : use the EVerest API modules (evse_manager_consumer_API and others)
+2026-12-29 01:17:35.168840 [INFO] api:API          :: Module api initialized [2260ms]
+2026-12-29 01:17:35.172228 [WARN] ev_api:EvAPI    void module::EvAPI::init() :: DEPRECATED MODULE
+  component       : EvAPI
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : none, the module is removed without a replacement
+2026-12-29 01:17:35.172956 [INFO] ev_api:EvAPI     :: Module ev_api initialized [2236ms]
+2026-12-29 01:17:35.180942 [INFO] energy_manager:  :: Module energy_manager initialized [2242ms]
+2026-12-29 01:17:35.249329 [INFO] setup:Setup      :: Module setup initialized [2244ms]
+2026-12-29 01:17:35.262117 [INFO] persistent_stor  :: Module persistent_store initialized [2220ms]
+2026-12-29 01:17:35.291828 [INFO] connector_1:Evs  :: Module connector_1 initialized [2325ms]
+2026-12-29 01:17:35.310662 [INFO] evse_security:E  :: Module evse_security initialized [2370ms]
+2026-12-29 01:17:35.355312 [INFO] manager          :: Clearing retained topics published by manager during startup
+2026-12-29 01:17:35.356120 [INFO] manager          :: 🚙🚙🚙 All modules are initialized. EVerest up and running [2521ms] 🚙🚙🚙
+2026-12-29 01:17:35.356196 [INFO] manager          :: Manager state transition: StartingModules -> Running
+2026-12-29 01:17:35.358628 [INFO] iso15118_car:Ev  :: Ev15118: using the EVCC MAC of interface lo
+
+2026-12-29 01:17:35.359044 [INFO] iso15118_charge  :: TCP server on eth0 is listening on port [fe80::215:5dff:fe3f:d0c8%2]:61341
+2026-12-29 01:17:35.361221 [INFO] ev_manager:EvMa  :: SLAC state: UNMATCHED
+2026-12-29 01:17:35.361610 [INFO] iso15118_car:Ev  :: Ev15118: set_dc_params
+
+2026-12-29 01:17:35.374654 [INFO] iso15118_charge  :: TLS server on eth0 is listening on port [fe80::215:5dff:fe3f:d0c8%2]:64109
+2026-12-29 01:17:35.400032 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G
+2026-12-29 01:17:35.405135 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-12-29 01:17:35.405602 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/SECC_LEAF.pem"]
+2026-12-29 01:17:35.516797 [WARN] auth:Auth       void module::ReservationHandler::load_reservations() :: Can not load reservations because no storage was configured.
+
+2026-12-29 01:17:35.543286 [INFO] iso15118_charge  :: SDP socket setup succeeded
+2026-12-29 01:17:35.545125 [WARN] iso15118_charge virtual void module::charger::ISO15118_chargerImpl::handle_update_ac_minimum_limits(types::iso15118::AcEvseMinimumPower&) :: Ignoring handle_update_ac_minimum_limits call
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+2026-12-29 01:17:35.647587 [WARN] iso15118_charge virtual void module::charger::ISO15118_chargerImpl::handle_update_ac_parameters(types::iso15118::AcParameters&) :: Ignoring handle_update_ac_parameters call
+2026-12-29 01:17:35.781308 [INFO] connector_1:Evs  :: AC HLC mode enabled.
+2026-12-29 01:17:35.871385 [INFO] connector_1:Evs  :: Ignoring BSP Event, BSP is not enabled yet.
+2026-12-29 01:17:35.915261 [INFO] connector_1:Evs  :: Cleaning up any other transaction on start up
+2026-12-29 01:17:36.142396 [INFO] connector_1:Evs  :: 🌀🌀🌀 Ready to start charging 🌀🌀🌀
+2026-12-29 01:17:36.211180 [WARN] api:API         void module::API::ready() :: No evse energy sink configured for evse_id: 1. API module does therefore not allow control of amps or power limits for this EVSE
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+2026-12-29 01:17:40.668027 [INFO] ev_manager:EvMa  :: <<< UNPLUGGED: resetting the vehicle - CP state A (resistor released), power off, SLAC unmatched, charging stopped
+2026-12-29 01:17:40.974799 [INFO] ev_manager:EvMa  :: Vehicle reset complete - ready for the next plug-in
+2026-12-29 01:17:40.974939 [INFO] ev_manager:EvMa  :: Finished simulation. The vehicle keeps its state until a stop or unplug.
+2026-12-29 01:17:40.974991 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: Disconnected -> A
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+2026-12-29 01:17:44.727553 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 01:17:44.727657 [INFO] ev_manager:EvMa  :: <<< UNPLUGGED: resetting the vehicle - CP state A (resistor released), power off, SLAC unmatched, charging stopped
+2026-12-29 01:17:44.902583 [INFO] ev_manager:EvMa  :: Vehicle reset complete - ready for the next plug-in
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+2026-12-29 01:17:46.904955 [INFO] ev_manager:EvMa  :: Simulation waiting on: iso_wait_slac_matched
+2026-12-29 01:17:47.083507 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: A -> B
+2026-12-29 01:17:47.211318 [INFO] connector_1_pow  :: Lock connector
+2026-12-29 01:17:47.467201 [INFO] ev_manager:EvMa  :: SLAC state: MATCHING
+2026-12-29 01:17:47.657242 [INFO] connector_1:Evs  :: SYS  Session logging started.
+2026-12-29 01:17:47.657710 [INFO] connector_1:Evs  :: EVSE IEC Session Started: EVConnected
+2026-12-29 01:17:47.660025 [INFO] auth:Auth        :: Plug In event for evse#1, starting auth
+2026-12-29 01:17:47.659932 [INFO] token_provider:  :: Publishing new dummy token: {
+    "authorization_type": "RFID",
+    "id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: 29F2679CA504908"
+    },
+    "parent_id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: 29F2679CA504908"
+    }
+}
+2026-12-29 01:17:47.661728 [INFO] auth:Auth        :: Received new token: {
+    "authorization_type": "RFID",
+    "id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: 29F2679CA504908"
+    },
+    "parent_id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: 29F2679CA504908"
+    }
+}
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+2026-12-29 01:17:47.707727 [INFO] token_validator  :: Got validation request for token: [redacted] hash: 29F2679CA504908
+2026-12-29 01:17:47.958097 [INFO] token_validator  :: Returning validation status: Accepted
+2026-12-29 01:17:47.960770 [INFO] auth:Auth        :: Providing authorization to evse#1
+2026-12-29 01:17:48.058258 [INFO] auth:Auth        :: Result for token: [redacted] hash: 29F2679CA504908: USED_TO_START_TRANSACTION
+2026-12-29 01:17:48.059367 [INFO] connector_1:Evs  :: EVSE IEC EIM Authorization received
+2026-12-29 01:17:48.147630 [INFO] connector_1:Evs  :: EVSE IEC Transaction Started (0 kWh)
+2026-12-29 01:17:48.148431 [INFO] connector_1:Evs  :: EVSE IEC AC mode, HLC enabled(X1), matching already started. We are in X1 so we can go directly to nominal PWM.
+2026-12-29 01:17:48.148593 [INFO] connector_1:Evs  :: EVSE IEC Charger state: Wait for Auth->PrepareCharging
+2026-12-29 01:17:48.149102 [INFO] connector_1:Evs  :: EVSE IEC Set PWM On (53.3%) took 0 ms
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+2026-12-29 01:17:49.871912 [INFO] ev_manager:EvMa  :: SLAC state: MATCHED
+2026-12-29 01:17:49.872037 [INFO] connector_1:Evs  :: EVSE ISO SLAC MATCHED
+2026-12-29 01:17:49.872409 [INFO] connector_1:Evs  :: EVSE ISO D-LINK_READY (true)
+
+2026-12-29 01:17:49.874305 [INFO] iso15118_charge  :: SDP dlink_ready set to true
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+2026-12-29 01:17:49.969172 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+
+2026-12-29 01:17:50.678299 [INFO] iso15118_charge  :: Received packet from [fe80::215:5dff:fe3f:d0c8]:15119 with security 0x10 and protocol 0x00
+
+2026-12-29 01:17:50.678365 [INFO] iso15118_charge  :: SDP requested NO-TLS, announcing NO-TLS
+
+2026-12-29 01:17:50.678469 [INFO] iso15118_charge  :: sendto([fe80::215:5dff:fe3f:d0c8]:15119) succeeded
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+
+2026-12-29 01:17:55.754852 [INFO] iso15118_charge  :: Incoming connection on eth0 from [a00:9998:0:0:fe80::]:39320
+
+2026-12-29 01:17:55.755358 [INFO] iso15118_charge  :: Started new TCP connection thread
+
+2026-12-29 01:17:55.768481 [INFO] iso15118_charge  :: V2G TCP/TLS connection established, SDP communication setup timeout cancelled
+
+2026-12-29 01:17:55.775785 [INFO] iso15118_charge  :: Handling SupportedAppProtocolReq
+
+2026-12-29 01:17:55.776353 [INFO] iso15118_charge  :: Protocol negotiation was successful. Selected protocol is ISO15118
+2026-12-29 01:17:55.778100 [INFO] connector_1:Evs  ::                                     CAR ISO V2G SupportedAppProtocolReq
+2026-12-29 01:17:55.778502 [INFO] connector_1:Evs  :: EVSE ISO V2G SupportedAppProtocolRes
+
+2026-12-29 01:17:55.822736 [INFO] iso15118_charge  :: SessionSetupReq.EVCCID: AB:CD:EF:01:02:03
+
+2026-12-29 01:17:55.822848 [INFO] iso15118_charge  :: No session_id found or not equal to the id from the preceding v2g session. Generating random session id.
+
+2026-12-29 01:17:55.822860 [INFO] iso15118_charge  :: Created new session with id 0x0d0dbc144a629a27
+2026-12-29 01:17:55.851269 [INFO] connector_1:Evs  ::                                     CAR ISO V2G SessionSetupReq
+2026-12-29 01:17:55.922477 [INFO] connector_1:Evs  :: EVSE ISO V2G SessionSetupRes
+2026-12-29 01:17:55.967079 [INFO] connector_1:Evs  ::                                     CAR ISO V2G ServiceDiscoveryReq
+
+2026-12-29 01:17:56.040420 [INFO] iso15118_charge  :: SelectedPaymentOption: ExternalPayment
+2026-12-29 01:17:56.055075 [INFO] connector_1:Evs  :: EVSE ISO V2G ServiceDiscoveryRes
+2026-12-29 01:17:56.055482 [INFO] connector_1:Evs  ::                                     CAR ISO V2G PaymentServiceSelectionReq
+2026-12-29 01:17:56.139990 [INFO] connector_1:Evs  :: EVSE ISO V2G PaymentServiceSelectionRes
+2026-12-29 01:17:56.141519 [INFO] connector_1:Evs  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:17:56.240702 [INFO] connector_1:Evs  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:17:56.293704 [INFO] connector_1:Evs  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:17:56.391432 [INFO] connector_1:Evs  :: EVSE ISO V2G AuthorizationRes
+
+2026-12-29 01:17:56.394865 [INFO] iso15118_charge  :: Parameter-phase started
+
+2026-12-29 01:17:56.396324 [INFO] iso15118_charge  :: Selected energy transfer mode: AC_three_phase_core
+
+2026-12-29 01:17:56.396397 [INFO] iso15118_charge  :: before adjusting for departure time, max_current 96.000000, nom_voltage 230, pmax 66240, departure_duration 0
+2026-12-29 01:17:56.438367 [INFO] connector_1:Evs  ::                                     CAR ISO V2G ChargeParameterDiscoveryReq
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+
+2026-12-29 01:17:56.506113 [INFO] iso15118_charge  :: Waiting for contactor is closed
+2026-12-29 01:17:56.531200 [INFO] connector_1:Evs  :: EVSE ISO V2G ChargeParameterDiscoveryRes
+2026-12-29 01:17:56.531568 [INFO] connector_1:Evs  ::                                     CAR ISO AC HLC Close contactor
+2026-12-29 01:17:56.815359 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 01:17:56.907205 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: B -> C
+2026-12-29 01:17:57.299304 [INFO] connector_1:Evs  ::                                     CAR IEC Event CarRequestedPower
+2026-12-29 01:17:57.299568 [INFO] connector_1:Evs  :: EVSE IEC Charger state: PrepareCharging->Charging
+2026-12-29 01:17:57.300266 [INFO] connector_1:Evs  :: IEC allow_power_on requested: true (reason FullPowerCharging)
+2026-12-29 01:17:57.300298 [INFO] connector_1:Evs  :: IEC allow_power_on forwarded to BSP: true
+2026-12-29 01:17:57.459185 [INFO] connector_1:Evs  :: EVSE IEC Event PowerOn
+
+2026-12-29 01:17:57.460780 [WARN] iso15118_charge void dlog_func(dloglevel_t, const char*, int, const char*, const char*, ...) :: Response message (type 14) not configured within 98 ms (took 955 ms)
+2026-12-29 01:17:57.546927 [INFO] connector_1:Evs  ::                                     CAR ISO V2G PowerDeliveryReq
+2026-12-29 01:17:57.547235 [INFO] connector_1:Evs  :: EVSE ISO V2G PowerDeliveryRes
+2026-12-29 01:17:57.547425 [INFO] connector_1:Evs  ::                                     CAR ISO V2G ChargingStatusReq
+2026-12-29 01:17:57.591508 [INFO] connector_1:Evs  :: EVSE ISO V2G ChargingStatusRes
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+2026-12-29 01:17:57.642984 [INFO] connector_1:Evs  ::                                     CAR ISO V2G ChargingStatusReq
+2026-12-29 01:17:57.739604 [INFO] connector_1:Evs  :: EVSE ISO V2G ChargingStatusRes
+2026-12-29 01:17:57.787559 [INFO] connector_1:Evs  ::                                     CAR ISO V2G ChargingStatusReq
+2026-12-29 01:17:57.871190 [INFO] connector_1:Evs  :: EVSE ISO V2G ChargingStatusRes
+2026-12-29 01:17:57.924837 [INFO] connector_1:Evs  ::                                     CAR ISO AC HLC Open contactor
+2026-12-29 01:17:57.925187 [INFO] connector_1:Evs  ::                                     CAR ISO V2G PowerDeliveryReq
+2026-12-29 01:17:58.063303 [INFO] connector_1:Evs  :: EVSE ISO V2G PowerDeliveryRes
+2026-12-29 01:17:58.063667 [INFO] connector_1:Evs  ::                                     CAR ISO V2G SessionStopReq
+
+2026-12-29 01:17:58.121453 [INFO] iso15118_charge  :: Closing TCP connection
+2026-12-29 01:17:58.123015 [INFO] connector_1:Evs  :: EVSE ISO V2G SessionStopRes
+2026-12-29 01:17:58.123326 [INFO] connector_1:Evs  :: EVSE ISO SessionStopRes sent, arming CP oscillator retain timer [V2G-DC-968]
+2026-12-29 01:17:58.205356 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 01:17:58.295405 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: C -> B
+2026-12-29 01:17:58.463359 [INFO] connector_1:Evs  :: IEC allow_power_on forwarded to BSP: false
+2026-12-29 01:17:58.607266 [INFO] connector_1:Evs  ::                                     CAR IEC Event CarRequestedStopPower
+2026-12-29 01:17:58.607531 [INFO] connector_1:Evs  :: EVSE IEC Stop in Charging: [IEC stop]
+2026-12-29 01:17:58.607610 [INFO] connector_1:Evs  :: EVSE IEC Charger state: Charging->StoppingCharging
+2026-12-29 01:17:58.659464 [INFO] connector_1:Evs  :: EVSE IEC Event PowerOff
+2026-12-29 01:17:58.659706 [INFO] connector_1:Evs  :: EVSE IEC Charger state: StoppingCharging->Car Paused
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+2026-12-29 01:17:59.762555 [INFO] connector_1:Evs  :: EVSE IEC CP oscillator retain time expired -> X1 [V2G-DC-968]
+2026-12-29 01:17:59.762904 [INFO] connector_1:Evs  :: EVSE IEC Set PWM Off
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+
+2026-12-29 01:18:00.121926 [INFO] iso15118_charge  :: TCP connection closed gracefully
+2026-12-29 01:18:00.124077 [INFO] connector_1:Evs  :: EVSE ISO D-LINK_TERMINATE.req
+2026-12-29 01:18:00.124396 [INFO] connector_1:Evs  :: EVSE IEC Set PWM Off
+2026-12-29 01:18:00.258989 [INFO] connector_1:Evs  :: EVSE ISO SLAC UNMATCHED
+2026-12-29 01:18:00.259311 [INFO] connector_1:Evs  :: EVSE ISO D-LINK_READY (false)
+
+2026-12-29 01:18:00.260952 [INFO] iso15118_charge  :: SDP dlink_ready set to false
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+2026-12-29 01:18:04.084367 [INFO] manager          :: SIGINT/SIGTERM received
+2026-12-29 01:18:04.084508 [INFO] manager          :: Manager state transition: Running -> ShutdownRequested
+2026-12-29 01:18:04.084904 [INFO] manager          :: Shutting down modules...
+2026-12-29 01:18:04.084938 [INFO] manager          :: Manager state transition: ShutdownRequested -> ForceTerminating
+2026-12-29 01:18:04.084950 [INFO] manager          :: Terminating modules (graceful shutdown not enabled)...
+2026-12-29 01:18:04.085630 [INFO] manager          :: SIGTERM of child: api (pid: 1448091) succeeded.
+2026-12-29 01:18:04.085876 [INFO] manager          :: SIGTERM of child: auth (pid: 1448092) succeeded.
+2026-12-29 01:18:04.086229 [INFO] manager          :: SIGTERM of child: connector_1 (pid: 1448093) succeeded.
+2026-12-29 01:18:04.086283 [INFO] manager          :: SIGTERM of child: connector_1_powerpath (pid: 1448094) succeeded.
+2026-12-29 01:18:04.086323 [INFO] manager          :: SIGTERM of child: energy_manager (pid: 1448095) succeeded.
+2026-12-29 01:18:04.086360 [INFO] manager          :: SIGTERM of child: error_history (pid: 1448096) succeeded.
+2026-12-29 01:18:04.086428 [INFO] manager          :: SIGTERM of child: ev_api (pid: 1448101) succeeded.
+2026-12-29 01:18:04.086484 [INFO] manager          :: SIGTERM of child: ev_manager (pid: 1448103) succeeded.
+2026-12-29 01:18:04.086541 [INFO] manager          :: SIGTERM of child: evse_security (pid: 1448104) succeeded.
+2026-12-29 01:18:04.089731 [INFO] manager          :: SIGTERM of child: grid_connection_point (pid: 1448105) succeeded.
+2026-12-29 01:18:04.090041 [INFO] manager          :: SIGTERM of child: iso15118_car (pid: 1448106) succeeded.
+2026-12-29 01:18:04.090227 [INFO] manager          :: SIGTERM of child: iso15118_charger (pid: 1448107) succeeded.
+2026-12-29 01:18:04.090309 [INFO] manager          :: SIGTERM of child: persistent_store (pid: 1448112) succeeded.
+2026-12-29 01:18:04.090437 [INFO] manager          :: SIGTERM of child: setup (pid: 1448114) succeeded.
+2026-12-29 01:18:04.090522 [INFO] manager          :: SIGTERM of child: slac (pid: 1448115) succeeded.
+2026-12-29 01:18:04.090611 [INFO] manager          :: SIGTERM of child: token_provider (pid: 1448116) succeeded.
+2026-12-29 01:18:04.090690 [INFO] manager          :: SIGTERM of child: token_validator (pid: 1448121) succeeded.
+2026-12-29 01:18:04.090778 [INFO] manager          :: Module api (pid 1448091) shutdown [6ms] with status: signal=15
+2026-12-29 01:18:04.090842 [INFO] manager          :: Module auth (pid 1448092) shutdown [6ms] with status: signal=15
+2026-12-29 01:18:04.105239 [INFO] manager          :: Module connector_1_powerpath (pid 1448094) shutdown [20ms] with status: signal=15
+2026-12-29 01:18:04.108472 [INFO] manager          :: Module ev_api (pid 1448101) shutdown [23ms] with status: signal=15
+2026-12-29 01:18:04.116370 [INFO] manager          :: Module error_history (pid 1448096) shutdown [31ms] with status: signal=15
+2026-12-29 01:18:04.116507 [INFO] manager          :: Module ev_manager (pid 1448103) shutdown [32ms] with status: signal=15
+2026-12-29 01:18:04.119223 [INFO] manager          :: Module slac (pid 1448115) shutdown [34ms] with status: signal=15
+2026-12-29 01:18:04.119796 [INFO] manager          :: Module setup (pid 1448114) shutdown [35ms] with status: signal=15
+2026-12-29 01:18:04.120692 [INFO] manager          :: Module iso15118_car (pid 1448106) shutdown [36ms] with status: signal=15
+2026-12-29 01:18:04.121525 [INFO] manager          :: Module evse_security (pid 1448104) shutdown [37ms] with status: signal=15
+2026-12-29 01:18:04.124038 [INFO] manager          :: Module token_validator (pid 1448121) shutdown [39ms] with status: signal=15
+2026-12-29 01:18:04.124154 [INFO] manager          :: Module persistent_store (pid 1448112) shutdown [39ms] with status: signal=15
+2026-12-29 01:18:04.124454 [INFO] manager          :: Module token_provider (pid 1448116) shutdown [39ms] with status: signal=15
+2026-12-29 01:18:04.124966 [INFO] manager          :: Module energy_manager (pid 1448095) shutdown [40ms] with status: signal=15
+2026-12-29 01:18:04.135072 [INFO] manager          :: Module iso15118_charger (pid 1448107) shutdown [50ms] with status: signal=15
+2026-12-29 01:18:04.136400 [INFO] manager          :: Module grid_connection_point (pid 1448105) shutdown [51ms] with status: signal=15
+2026-12-29 01:18:04.138461 [INFO] manager          :: Module connector_1 (pid 1448093) shutdown [53ms] with status: signal=15
+2026-12-29 01:18:04.138723 [INFO] manager          :: Manager state transition: ForceTerminating -> ShutdownFinalizing
+2026-12-29 01:18:04.139238 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) auth (signal=15) connector_1_powerpath (signal=15) ev_api (signal=15) error_history (signal=15) ev_manager (signal=15) slac (signal=15) setup (signal=15) iso15118_car (signal=15) evse_security (signal=15) token_validator (signal=15) persistent_store (signal=15) token_provider (signal=15) energy_manager (signal=15) iso15118_charger (signal=15) grid_connection_point (signal=15) connector_1 (signal=15)
+2026-12-29 01:18:04.139264 [INFO] manager          :: 👋👋👋 EVerest manager is exiting [54ms] 👋👋👋
+2026-12-29 01:18:04.139278 [INFO] manager          :: Manager state transition: ShutdownFinalizing -> Exiting

@@ -1,0 +1,8 @@
+# Frames as recorded, per direction. Ordering within a direction is real;
+# the two directions are not interleaved, because the recording has no timestamps.
+
+## EV -> station: 79 byte(s), 1 frame(s)
+[0] SupportedAppProtocolReq payloadType=0x8001 bytes=79
+    01fe8001000000478000f3ab9371d34b9b79d39ba321d34b9b79d189a98989c1d1699181d22218010000040001d75726e3a69736f3a31353131383a323a323031333a4d73674465660040000100880
+
+## station -> EV: 0 byte(s), 0 frame(s)

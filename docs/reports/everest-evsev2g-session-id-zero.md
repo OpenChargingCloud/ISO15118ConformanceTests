@@ -1,5 +1,9 @@
 # Draft report to EVerest (`EvseV2G`) — a SessionID of zero passes the `[V2G2-460]` check
 
+> **`EvseV2G` only.** The successor `Evse15118D20` refuses the zero SessionID with
+> `FAILED_UnknownSession`; `EvseV2G` in **2026.10.1** still serves it to `SessionStop`. Measured
+> 2026-12-29 on the same build. [run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md).
+
 > **Reproduced on the wire against the 2026.10.0 release, 2026-11-27, and over a whole session:** our
 > car sent eight zero bytes as SessionID in every request after `SessionSetup` and was served 44
 > exchanges to `SessionStop`, all `OK`. A wrong non-zero id got `FAILED_UnknownSession`. [Run](../interop-runs/2026-11-27-everest-2026.10.0-findings-live/notes.md).

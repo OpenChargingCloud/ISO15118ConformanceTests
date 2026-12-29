@@ -6,6 +6,10 @@ Back to the [interop matrix](../../README.md).
 
 ---
 
+> **On `Evse15118D20`, 2026.10.1 (2026-12-29):** the update is relayed to the backend like an installation,
+> so the empty handler is gone. Without a backend the station never answers. An update with our MO backend
+> behind it has not been run ([run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md)).
+
 **On the wire 2026-08-16, and the gate turned out to be ours.** Their station's certificate service
 advertises **parameter-set-ID 1 only** — `Update` is an explicit `TODO` — so a conformant car, which pairs
 *Update → set 2*, is answered `FAILED_ServiceSelectionInvalid` and never reaches the handler. Ours was one.

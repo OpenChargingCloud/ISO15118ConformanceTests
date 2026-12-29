@@ -6,6 +6,10 @@ Back to the [interop matrix](../../README.md).
 
 ---
 
+> **On `Evse15118D20`, 2026.10.1 (2026-12-29):** ✅ 2 of 2 and one full charge of 30,16 kWh over TLS 1.2.
+> `FAILED_CertificateRevoked` is carried. A metering receipt with a bad signature is refused, which
+> `EvseV2G` accepts ([run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md)).
+
 > **On 2026.10.0 (2026-11-27): the charge below repeats against the release**, with the same
 > numbers: 81 loops, 30,16 kWh, 20 % → 70 %, over TLS 1.2. `FAILED_CertificateRevoked` is carried 2 of 2
 > ([run](../interop-runs/2026-11-27-everest-2026.10.0-iso2-pnc/notes.md)).

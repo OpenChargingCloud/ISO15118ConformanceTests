@@ -6,6 +6,10 @@ Back to the [interop matrix](../../README.md).
 
 ---
 
+> **On `Evse15118D20`, 2026.10.1 (2026-12-29):** one module serves both protocols and honours `Priority`: a
+> car with `-2` first is served in `-2`. `-20` over TLS 1.2 has not
+> been driven against it ([run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md)).
+
 > **On 2026.10.0 (2026-11-26/27): unchanged.**
 > - The `-2`-only, `-20`-only and both-with-`-2`-first offers all complete ✅.
 > - The last of these is still routed to **`-20`** (`AuthorizationSetupReq`, then `DC_ChargeLoop`), so

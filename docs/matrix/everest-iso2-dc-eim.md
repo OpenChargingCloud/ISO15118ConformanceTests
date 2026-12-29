@@ -6,6 +6,10 @@ Back to the [interop matrix](../../README.md).
 
 ---
 
+> **On `Evse15118D20`, 2026.10.1 (2026-12-29):** ✅ 2 of 2 over plain TCP, 1 of 1 over TLS 1.2, and one
+> full charge of 30,16 kWh. This is the module that replaces `EvseV2G`; it checks the control pilot, which
+> `EvseV2G` did not ([run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md)).
+
 > **On 2026.10.0 (2026-11-26/27):** ✅ two sessions in one `EvseV2G` process (45 and 43 pairs, every
 > response `OK`) and ✅ once through `IsoMux`. The station is still on cbV2G, so this remains a
 > behavioural result. `EvseV2G` ships deprecated in the release, earliest removal 2027.04.0

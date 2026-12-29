@@ -1,0 +1,618 @@
+2026-12-29 01:14:56.117458 [INFO] manager          :: Manager state transition: Idle -> Initializing
+2026-12-29 01:14:56.128853 [INFO] manager          ::   ________      __                _   
+2026-12-29 01:14:56.128937 [INFO] manager          ::  |  ____\ \    / /               | |
+2026-12-29 01:14:56.128945 [INFO] manager          ::  | |__   \ \  / /__ _ __ ___  ___| |_
+2026-12-29 01:14:56.128953 [INFO] manager          ::  |  __|   \ \/ / _ \ '__/ _ \/ __| __|
+2026-12-29 01:14:56.128961 [INFO] manager          ::  | |____   \  /  __/ | |  __/\__ \ |_
+2026-12-29 01:14:56.128968 [INFO] manager          ::  |______|   \/ \___|_|  \___||___/\__|
+2026-12-29 01:14:56.128975 [INFO] manager          :: 
+2026-12-29 01:14:56.128982 [INFO] manager          :: everest-framework 0.26.0-dev 6ec45dd0b
+2026-12-29 01:14:56.128990 [INFO] manager          :: everest-core 2026.10.1-dev 6ec45dd0b
+2026-12-29 01:14:56.128997 [INFO] manager          :: 
+2026-12-29 01:14:56.129007 [INFO] manager          :: Using MQTT broker localhost:1883
+2026-12-29 01:14:56.130027 [INFO] manager          :: Migration files to apply:
+2026-12-29 01:14:56.130071 [INFO] manager          :: Migration file [up] version 1, path: /home/ahzf/everest/dist-26101/share/everest/migrations/1_up-initial.sql
+2026-12-29 01:14:56.130089 [INFO] manager          :: Migration file [up] version 2, path: /home/ahzf/everest/dist-26101/share/everest/migrations/2_up-forward-exceptions.sql
+2026-12-29 01:14:56.130096 [INFO] manager          :: Migration file [up] version 3, path: /home/ahzf/everest/dist-26101/share/everest/migrations/3_up-access_config.sql
+2026-12-29 01:14:56.130104 [INFO] manager          :: Migration file [up] version 4, path: /home/ahzf/everest/dist-26101/share/everest/migrations/4_up-multi_config.sql
+2026-12-29 01:14:56.139184 [INFO] manager          :: Database not initialized, seeding from YAML config file: "/home/ahzf/everest/configs-26101/dc2-d20-reject.yaml"
+2026-12-29 01:14:56.159757 [INFO] manager          :: Loading config file at: /home/ahzf/everest/configs-26101/dc2-d20-reject.yaml
+2026-12-29 01:14:56.417883 [INFO] manager          :: Module configs written to database successfully
+2026-12-29 01:14:56.447002 [INFO] manager          :: Loading module configs from pre-loaded database configuration
+2026-12-29 01:14:56.711442 [INFO] manager          :: Loading module configs from pre-loaded database configuration
+2026-12-29 01:14:56.933267 [INFO] manager          :: Loading module configs from pre-loaded database configuration
+2026-12-29 01:14:57.208802 [INFO] manager          :: Config loading completed in 298ms
+2026-12-29 01:14:57.209945 [INFO] manager          :: Manager state transition: Initializing -> StartingModules
+2026-12-29 01:14:57.210254 [INFO] manager          :: Starting 19 modules
+2026-12-29 01:14:59.701753 [WARN] ev_api:EvAPI    void module::EvAPI::init() :: DEPRECATED MODULE
+  component       : EvAPI
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : none, the module is removed without a replacement
+2026-12-29 01:14:59.702786 [INFO] ev_api:EvAPI     :: Module ev_api initialized [2418ms]
+2026-12-29 01:14:59.704072 [WARN] api:API         void module::API::init() :: DEPRECATED MODULE
+  component       : API
+  deprecated      : 2026.10.0, earliest removal 2027.04.0
+  migration guide : use the EVerest API modules (evse_manager_consumer_API and others)
+2026-12-29 01:14:59.711859 [INFO] imd:IMDSimulato  :: Module imd initialized [2400ms]
+2026-12-29 01:14:59.714038 [INFO] grid_connection  :: Module grid_connection_point initialized [2384ms]
+2026-12-29 01:14:59.715462 [INFO] api:API          :: Module api initialized [2437ms]
+2026-12-29 01:14:59.715475 [INFO] auth:Auth        :: Module auth initialized [2439ms]
+2026-12-29 01:14:59.721764 [INFO] token_provider:  :: Module token_provider initialized [2378ms]
+2026-12-29 01:14:59.726086 [INFO] ev_manager:EvMa  :: Module ev_manager initialized [2436ms]
+2026-12-29 01:14:59.726696 [INFO] iso15118_charge  :: Module iso15118_charger initialized [2398ms]
+2026-12-29 01:14:59.727454 [INFO] energy_manager:  :: Module energy_manager initialized [2450ms]
+2026-12-29 01:14:59.742117 [INFO] api_sink:Energy  :: Module api_sink initialized [2470ms]
+2026-12-29 01:14:59.744241 [INFO] ovm:OVMSimulato  :: Can control the over voltage measurement values over the topic: everest_api/ovm/cmd/set_over_voltage_measurement_V via MQTT
+2026-12-29 01:14:59.744637 [INFO] ovm:OVMSimulato  :: Module ovm initialized [2410ms]
+2026-12-29 01:14:59.747911 [INFO] error_history:E  :: Using database at "/tmp/error_history.db"
+2026-12-29 01:14:59.748133 [INFO] error_history:E  :: Checking database
+2026-12-29 01:14:59.750884 [INFO] error_history:E  :: Module error_history initialized [2471ms]
+2026-12-29 01:14:59.755694 [INFO] evse_manager:Ev  :: Module evse_manager initialized [2450ms]
+2026-12-29 01:14:59.762372 [INFO] slac:SlacSimula  :: Module slac initialized [2422ms]
+2026-12-29 01:14:59.780218 [INFO] iso15118_car:Ev  :: Module iso15118_car initialized [2394ms]
+2026-12-29 01:14:59.783199 [INFO] token_validator  :: Module token_validator initialized [2433ms]
+2026-12-29 01:14:59.790477 [INFO] powersupply_dc:  :: Module powersupply_dc initialized [2435ms]
+2026-12-29 01:14:59.808164 [INFO] evse_security:E  :: Module evse_security initialized [2433ms]
+2026-12-29 01:14:59.842791 [INFO] yeti_driver:Yet  :: Module yeti_driver initialized [2479ms]
+2026-12-29 01:14:59.887406 [INFO] manager          :: Clearing retained topics published by manager during startup
+2026-12-29 01:14:59.888279 [INFO] manager          :: 🚙🚙🚙 All modules are initialized. EVerest up and running [2678ms] 🚙🚙🚙
+2026-12-29 01:14:59.888370 [INFO] manager          :: Manager state transition: StartingModules -> Running
+2026-12-29 01:14:59.895065 [INFO] iso15118_car:Ev  :: Ev15118: using the EVCC MAC of interface lo
+2026-12-29 01:14:59.924472 [INFO] evse_security:E  :: Requesting certificate file: [V2G] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/v2g/V2G_ROOT_CA.pem"
+2026-12-29 01:14:59.939745 [INFO] iso15118_car:Ev  :: Ev15118: set_dc_params
+2026-12-29 01:14:59.971805 [INFO] evse_security:E  :: Requesting certificate file: [MO] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/mo/MO_ROOT_CA.pem"
+2026-12-29 01:14:59.983020 [INFO] ev_manager:EvMa  :: SLAC state: UNMATCHED
+2026-12-29 01:15:00.021787 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G
+2026-12-29 01:15:00.024562 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-12-29 01:15:00.024875 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/SECC_LEAF.pem"]
+2026-12-29 01:15:00.032980 [WARN] auth:Auth       void module::ReservationHandler::load_reservations() :: Can not load reservations because no storage was configured.
+2026-12-29 01:15:00.136114 [INFO] iso15118_charge  :: SECC leaf certificate /home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem (prime256v1) is presented on TLS 1.2 (ISO 15118-2)
+2026-12-29 01:15:00.139063 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G20
+2026-12-29 01:15:00.140315 [WARN] evse_security:E evse_security::GetCertificateFullInfoResult evse_security::EvseSecurity::get_full_leaf_certificate_info_internal(const evse_security::CertificateQueryParams&) :: Could not find valid certificate
+2026-12-29 01:15:00.187187 [WARN] iso15118_charge std::vector<iso15118::config::ChainConfig> module::charger::map_valid_chains(const types::evse_security::GetCertificateFullInfoResult&) :: get_all_valid_certificates_info returned non-Accepted status: NotFoundValid
+2026-12-29 01:15:00.435190 [INFO] evse_manager:Ev  :: Ignoring BSP Event, BSP is not enabled yet.
+2026-12-29 01:15:00.436713 [INFO] ovm:OVMSimulato  :: Over voltage monitoring: stopped.
+2026-12-29 01:15:00.615327 [INFO] iso15118_charge  :: debug_mode enabled: publishing v2g_messages (message id plus the raw V2GTP frame as hex and base64) and ev_app_protocol
+2026-12-29 01:15:00.791503 [INFO] evse_security:E  :: Requesting certificate file: [V2G] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/v2g/V2G_ROOT_CA.pem"
+2026-12-29 01:15:00.837768 [INFO] evse_security:E  :: Requesting certificate file: [MO] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/mo/MO_ROOT_CA.pem"
+2026-12-29 01:15:00.924203 [INFO] evse_security:E  :: Requesting certificate file: [V2G] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/v2g/V2G_ROOT_CA.pem"
+2026-12-29 01:15:00.970369 [INFO] evse_security:E  :: Requesting certificate file: [MO] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/mo/MO_ROOT_CA.pem"
+2026-12-29 01:15:01.019338 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G
+2026-12-29 01:15:01.020712 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-12-29 01:15:01.021004 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/SECC_LEAF.pem"]
+2026-12-29 01:15:01.027041 [INFO] evse_manager:Ev  :: Cleaning up any other transaction on start up
+2026-12-29 01:15:01.071279 [INFO] iso15118_charge  :: SECC leaf certificate /home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem (prime256v1) is presented on TLS 1.2 (ISO 15118-2)
+2026-12-29 01:15:01.115144 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G20
+2026-12-29 01:15:01.116275 [WARN] evse_security:E evse_security::GetCertificateFullInfoResult evse_security::EvseSecurity::get_full_leaf_certificate_info_internal(const evse_security::CertificateQueryParams&) :: Could not find valid certificate
+2026-12-29 01:15:01.118120 [WARN] iso15118_charge std::vector<iso15118::config::ChainConfig> module::charger::map_valid_chains(const types::evse_security::GetCertificateFullInfoResult&) :: get_all_valid_certificates_info returned non-Accepted status: NotFoundValid
+2026-12-29 01:15:01.118220 [INFO] iso15118_charge  :: SSL config refresh: applying SSL config with 1 chain(s)
+2026-12-29 01:15:01.119634 [INFO] iso15118_charge  :: Network device eth0 appeared
+2026-12-29 01:15:01.168391 [INFO] iso15118_charge  :: Starting SDP server with address: ::
+2026-12-29 01:15:01.168628 [INFO] iso15118_charge  :: Using ethernet interface: eth0
+2026-12-29 01:15:01.252241 [INFO] evse_manager:Ev  :: 🌀🌀🌀 Ready to start charging 🌀🌀🌀
+2026-12-29 01:15:05.480055 [INFO] ev_manager:EvMa  :: <<< UNPLUGGED: resetting the vehicle - CP state A (resistor released), power off, SLAC unmatched, charging stopped
+2026-12-29 01:15:05.746973 [INFO] ev_manager:EvMa  :: Vehicle reset complete - ready for the next plug-in
+2026-12-29 01:15:05.747091 [INFO] ev_manager:EvMa  :: Finished simulation. The vehicle keeps its state until a stop or unplug.
+2026-12-29 01:15:05.747167 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: Disconnected -> A
+2026-12-29 01:15:09.499460 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 01:15:09.499561 [INFO] ev_manager:EvMa  :: <<< UNPLUGGED: resetting the vehicle - CP state A (resistor released), power off, SLAC unmatched, charging stopped
+2026-12-29 01:15:09.675306 [INFO] ev_manager:EvMa  :: Vehicle reset complete - ready for the next plug-in
+2026-12-29 01:15:11.677078 [INFO] ev_manager:EvMa  :: Simulation waiting on: iso_wait_slac_matched
+2026-12-29 01:15:11.855439 [INFO] ev_manager:EvMa  :: CP measured at the vehicle inlet: A -> B
+2026-12-29 01:15:12.239422 [INFO] ev_manager:EvMa  :: SLAC state: MATCHING
+2026-12-29 01:15:12.344043 [INFO] evse_manager:Ev  :: SYS  Session logging started.
+2026-12-29 01:15:12.344287 [INFO] evse_manager:Ev  :: EVSE IEC Session Started: EVConnected
+2026-12-29 01:15:12.345986 [INFO] token_provider:  :: Publishing new dummy token: {
+    "authorization_type": "RFID",
+    "id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    },
+    "parent_id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    }
+}
+2026-12-29 01:15:12.346175 [INFO] auth:Auth        :: Plug In event for evse#1, starting auth
+2026-12-29 01:15:12.347562 [INFO] auth:Auth        :: Received new token: {
+    "authorization_type": "RFID",
+    "id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    },
+    "parent_id_token": {
+        "type": "ISO14443",
+        "value": "[redacted] hash: CE55F71752B68164"
+    }
+}
+2026-12-29 01:15:12.391447 [INFO] token_validator  :: Got validation request for token: [redacted] hash: CE55F71752B68164
+2026-12-29 01:15:12.406578 [INFO] evse_manager:Ev  :: EVSE ISO SLAC MATCHING
+2026-12-29 01:15:12.641794 [INFO] token_validator  :: Returning validation status: Invalid
+2026-12-29 01:15:12.644578 [INFO] auth:Auth        :: Result for token: [redacted] hash: CE55F71752B68164: REJECTED
+2026-12-29 01:15:12.845136 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM On (5.0%) took 0 ms
+2026-12-29 01:15:14.658255 [INFO] ev_manager:EvMa  :: SLAC state: MATCHED
+2026-12-29 01:15:14.658495 [INFO] evse_manager:Ev  :: EVSE ISO SLAC MATCHED
+2026-12-29 01:15:14.658798 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_READY (true)
+2026-12-29 01:15:14.741296 [INFO] ev_manager:EvMa  :: Simulation waiting on: sleep
+2026-12-29 01:15:14.742864 [INFO] iso15118_charge  :: V2G communication setup timeout started (18000 ms)
+2026-12-29 01:15:15.307812 [INFO] iso15118_charge  :: Got SDP request from fe80::215:5dff:fe3f:d0c8%eth0
+2026-12-29 01:15:17.973122 [INFO] iso15118_charge  :: Incoming connection from [fe80::215:5dff:fe3f:d0c8%eth0]:40142
+2026-12-29 01:15:17.973298 [INFO] iso15118_charge  :: Accepted connection on port 50000
+2026-12-29 01:15:17.973379 [INFO] iso15118_charge  :: V2G communication setup timeout anchored at TCP/TLS establishment
+2026-12-29 01:15:17.983895 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SupportedAppProtocolReq
+2026-12-29 01:15:18.083632 [INFO] evse_manager:Ev  :: EVSE ISO V2G SupportedAppProtocolRes
+2026-12-29 01:15:18.104850 [INFO] iso15118_charge  :: V2G communication setup timeout anchored at D-LINK ready
+2026-12-29 01:15:18.105505 [INFO] iso15118_charge  :: ISO2 SessionSetup received evccid: AB:CD:EF:01:02:03
+2026-12-29 01:15:18.107889 [INFO] iso15118_charge  :: ISO2 SessionSetup: new session established
+2026-12-29 01:15:18.108069 [INFO] iso15118_charge  :: V2G session established (SessionSetupReq received); communication setup timeout cancelled
+2026-12-29 01:15:18.127117 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SessionSetupReq
+2026-12-29 01:15:18.207526 [INFO] evse_manager:Ev  :: EVSE ISO V2G SessionSetupRes
+2026-12-29 01:15:18.250999 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G ServiceDiscoveryReq
+2026-12-29 01:15:18.339266 [INFO] evse_manager:Ev  :: EVSE ISO V2G ServiceDiscoveryRes
+2026-12-29 01:15:18.339951 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G PaymentServiceSelectionReq
+2026-12-29 01:15:18.431564 [INFO] evse_manager:Ev  :: EVSE ISO V2G PaymentServiceSelectionRes
+2026-12-29 01:15:18.431982 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:18.567260 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:18.611030 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:18.682669 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:18.736263 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:18.906995 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:18.907510 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:18.990368 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:19.078873 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:19.141620 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:19.193069 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:19.292835 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:19.379218 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:19.470975 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:19.514883 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:19.602628 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:19.649521 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:19.749193 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:19.811175 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:19.942832 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:19.986584 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:20.074911 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:20.118610 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:20.200490 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:20.251889 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:20.410747 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:20.411206 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:20.594469 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:20.594926 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:20.656138 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:20.707441 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:20.814880 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:20.858909 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:20.959371 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:21.012229 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:21.112873 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:21.165980 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:21.266114 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:21.317848 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:21.451300 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:21.495015 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:21.582917 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:21.626884 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:21.721786 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:21.814705 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:21.946701 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:21.947025 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:22.026618 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:22.078945 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:22.178390 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:22.229766 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:22.414850 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:22.415555 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:22.480576 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:22.575080 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:22.633913 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:22.685096 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:22.815182 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:22.902794 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:22.990825 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:22.991389 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:23.090121 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:23.141688 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:23.241654 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:23.293378 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:23.427404 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:23.470735 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:23.579035 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:23.626802 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:23.698461 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:23.748494 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:23.915343 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:23.915758 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:24.007125 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:24.051789 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:24.151714 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:24.203666 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:24.303449 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:24.434740 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:24.479159 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:24.523088 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:24.615081 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:24.659624 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:24.759446 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:24.818673 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:24.951122 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:24.994865 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:25.083207 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:25.170558 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:25.216065 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:25.269398 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:25.414725 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:25.458672 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:25.520461 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:25.607219 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:25.673851 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:25.724910 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:25.824726 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:25.919235 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:25.978150 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:26.029093 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:26.129135 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:26.262701 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:26.358872 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:26.359562 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:26.433049 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:26.484599 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:26.586861 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:26.638014 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:26.738417 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:26.818938 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:26.950808 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:26.951347 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:27.040546 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:27.127019 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:27.193520 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:27.244651 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:27.367220 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:27.455098 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:27.498897 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:27.548844 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:27.649321 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:27.701211 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:27.818776 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:27.863133 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:27.952288 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:28.004085 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:28.104056 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:28.157508 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:28.257720 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:28.308977 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:28.439424 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:28.483199 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:28.579083 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:28.623077 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:28.713256 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:28.763876 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:28.923150 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:28.923619 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:29.017752 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:29.068081 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:29.168804 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:29.220200 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:29.320306 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:29.419205 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:29.473791 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:29.525511 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:29.659459 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:29.746628 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:29.779059 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:29.829689 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:29.963207 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:30.007301 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:30.103100 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:30.147197 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:30.234280 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:30.285077 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:30.423228 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:30.466623 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:30.535852 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:30.623185 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:30.689957 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:30.778808 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:30.882785 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:30.927040 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:30.993981 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:31.049458 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:31.149483 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:31.199898 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:31.300128 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:31.431172 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:31.475267 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:31.523330 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:31.614915 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:31.659123 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:31.756944 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:31.823287 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:31.911193 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:32.042960 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:32.087284 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:32.131101 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:32.217409 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:32.267977 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:32.426997 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:32.427409 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:32.521751 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:32.615111 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:32.672929 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:32.724408 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:32.827005 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:32.915102 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:32.977394 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:33.110770 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:33.198538 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:33.198878 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:33.279115 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:33.330090 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:33.463294 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:33.507059 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:33.581417 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:33.670717 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:33.732735 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:33.831081 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:33.926908 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:33.970773 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:34.036047 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:34.123165 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:34.254516 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:34.254849 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:34.340920 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:34.435029 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:34.494077 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:34.545232 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:34.645026 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:34.696093 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:34.826835 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:34.871187 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:34.959374 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:35.002938 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:35.123339 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:35.166749 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:35.253810 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:35.342911 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:35.430980 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:35.475070 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:35.556597 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:35.650651 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:35.709148 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:35.760039 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:35.930932 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:35.931593 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:36.014003 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:36.064832 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:36.164982 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:36.217514 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:36.317658 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:36.450794 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:36.494833 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:36.543226 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:36.634787 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:36.678743 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:36.773489 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:36.827061 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:36.959176 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:37.002774 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:37.077128 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:37.167029 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:37.229794 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:37.281028 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:37.438972 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:37.439437 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:37.551236 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:37.595228 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:37.685082 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:37.736134 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:37.836234 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:37.966636 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:38.011165 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:38.059199 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:38.146990 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:38.192727 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:38.292508 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:38.344357 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:38.475438 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:38.519036 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:38.611349 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:38.654933 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:38.748700 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:38.831216 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:38.947499 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:38.991209 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:39.053687 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:39.143217 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:39.204509 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:39.256112 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:39.434695 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:39.435359 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:39.509134 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:39.561738 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:39.662243 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:39.751157 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:39.875073 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:39.875571 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:39.963776 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:40.017045 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:40.143125 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:40.187069 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:40.268772 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:40.320394 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:40.451301 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:40.495143 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:40.574433 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:40.663191 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:40.725242 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:40.790288 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:40.879168 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:40.967106 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:41.029255 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:41.080545 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:41.180766 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:41.231403 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:41.331813 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:41.419179 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:41.485259 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:41.536373 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:41.651189 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:41.695125 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:41.789215 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:41.841852 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:41.975666 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:42.062867 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:42.106861 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:42.151071 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:42.246025 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:42.296475 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:42.438664 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:42.482953 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:42.548723 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:42.601170 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:42.701859 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:42.752429 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:42.852744 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:42.946866 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:43.034777 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:43.122504 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:43.166693 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:43.214608 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:43.308351 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:43.399045 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:43.460991 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:43.511862 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:43.611621 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:43.664694 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:43.765081 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:43.834576 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:43.959434 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:44.002692 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:44.069176 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:44.119662 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:44.220132 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:44.273447 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:44.442971 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:44.443489 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:44.524834 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:44.578123 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:44.677484 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:44.728115 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:44.834899 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:44.966896 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:45.010719 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:45.054620 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:45.158941 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:45.202960 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:45.291045 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:45.378499 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:45.436524 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:45.489159 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:45.589387 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:45.678874 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:45.745067 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:45.839109 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:45.970854 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:45.971485 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:46.049304 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:46.100093 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:46.200199 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:46.253890 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:46.391312 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:46.435197 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:46.504713 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:46.557839 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:46.666721 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:46.710779 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:46.838846 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:46.882872 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:46.959751 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:47.012840 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:47.112817 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:47.198613 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:47.264129 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:47.317247 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:47.451360 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:47.494862 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:47.568195 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:47.621126 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:47.721706 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:47.772333 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:47.947071 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:47.947678 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:48.025924 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:48.076836 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:48.177404 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:48.227980 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:48.328263 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:48.415093 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:48.559022 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:48.559433 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-29 01:15:48.632314 [INFO] iso15118_charge  :: Closing TCP connection
+2026-12-29 01:15:48.632499 [INFO] iso15118_charge  :: TCP connection closed gracefully
+2026-12-29 01:15:48.632527 [INFO] iso15118_charge  :: Connection is closed
+2026-12-29 01:15:48.675171 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-29 01:15:48.675513 [INFO] evse_manager:Ev  :: EVSE ISO SessionStopRes sent, arming CP oscillator retain timer [V2G-DC-968]
+2026-12-29 01:15:48.675817 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM Off
+2026-12-29 01:15:48.951112 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_ERROR.req
+2026-12-29 01:15:48.951313 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM Off
+2026-12-29 01:15:49.038942 [INFO] evse_manager:Ev  :: EVSE IEC D-LINK_ERROR with 5 percent PWM: X1, E/F for T_step_EF, then X1/nominal
+2026-12-29 01:15:49.039401 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: Wait for Auth->T_step_X1
+2026-12-29 01:15:49.039568 [INFO] evse_manager:Ev  :: EVSE IEC Enter T_step_X1
+2026-12-29 01:15:49.039660 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM Off
+2026-12-29 01:15:49.082949 [INFO] evse_manager:Ev  :: EVSE ISO SLAC UNMATCHED
+2026-12-29 01:15:49.083279 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_READY (false)
+2026-12-29 01:15:50.130498 [INFO] evse_manager:Ev  :: EVSE IEC Exit T_step_X1: unmatched, go to E/F
+2026-12-29 01:15:50.130853 [INFO] evse_manager:Ev  :: EVSE IEC Charger state: T_step_X1->T_step_EF
+2026-12-29 01:15:50.130922 [INFO] evse_manager:Ev  :: EVSE IEC Enter T_step_EF
+2026-12-29 01:15:50.130967 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM F
+2026-12-29 01:15:50.310680 [INFO] evse_manager:Ev  ::                                     CAR IEC Event BCDtoEF
+2026-12-29 01:15:54.217311 [INFO] evse_manager:Ev  :: EVSE IEC Pause in X1 for EV READY regulations
+2026-12-29 01:15:54.217666 [INFO] evse_manager:Ev  :: EVSE IEC Set PWM Off
+2026-12-29 01:15:54.397990 [INFO] manager          :: SIGINT/SIGTERM received
+2026-12-29 01:15:54.398071 [INFO] manager          :: Manager state transition: Running -> ShutdownRequested
+2026-12-29 01:15:54.398463 [INFO] manager          :: Shutting down modules...
+2026-12-29 01:15:54.398482 [INFO] manager          :: Manager state transition: ShutdownRequested -> ForceTerminating
+2026-12-29 01:15:54.398490 [INFO] manager          :: Terminating modules (graceful shutdown not enabled)...
+2026-12-29 01:15:54.399122 [INFO] manager          :: SIGTERM of child: api (pid: 1447045) succeeded.
+2026-12-29 01:15:54.399332 [INFO] manager          :: SIGTERM of child: api_sink (pid: 1447046) succeeded.
+2026-12-29 01:15:54.399539 [INFO] manager          :: SIGTERM of child: auth (pid: 1447047) succeeded.
+2026-12-29 01:15:54.399729 [INFO] manager          :: SIGTERM of child: energy_manager (pid: 1447048) succeeded.
+2026-12-29 01:15:54.399882 [INFO] manager          :: SIGTERM of child: error_history (pid: 1447049) succeeded.
+2026-12-29 01:15:54.400080 [INFO] manager          :: SIGTERM of child: ev_api (pid: 1447050) succeeded.
+2026-12-29 01:15:54.400257 [INFO] manager          :: SIGTERM of child: ev_manager (pid: 1447051) succeeded.
+2026-12-29 01:15:54.400516 [INFO] manager          :: SIGTERM of child: evse_manager (pid: 1447056) succeeded.
+2026-12-29 01:15:54.400706 [INFO] manager          :: SIGTERM of child: evse_security (pid: 1447078) succeeded.
+2026-12-29 01:15:54.400894 [INFO] manager          :: SIGTERM of child: grid_connection_point (pid: 1447080) succeeded.
+2026-12-29 01:15:54.401059 [INFO] manager          :: SIGTERM of child: imd (pid: 1447087) succeeded.
+2026-12-29 01:15:54.401212 [INFO] manager          :: SIGTERM of child: iso15118_car (pid: 1447089) succeeded.
+2026-12-29 01:15:54.401350 [INFO] manager          :: SIGTERM of child: iso15118_charger (pid: 1447092) succeeded.
+2026-12-29 01:15:54.401497 [INFO] manager          :: SIGTERM of child: ovm (pid: 1447093) succeeded.
+2026-12-29 01:15:54.401667 [INFO] manager          :: SIGTERM of child: powersupply_dc (pid: 1447104) succeeded.
+2026-12-29 01:15:54.401834 [INFO] manager          :: SIGTERM of child: slac (pid: 1447106) succeeded.
+2026-12-29 01:15:54.401955 [INFO] manager          :: SIGTERM of child: token_provider (pid: 1447107) succeeded.
+2026-12-29 01:15:54.402099 [INFO] manager          :: SIGTERM of child: token_validator (pid: 1447108) succeeded.
+2026-12-29 01:15:54.402259 [INFO] manager          :: SIGTERM of child: yeti_driver (pid: 1447109) succeeded.
+2026-12-29 01:15:54.402334 [INFO] manager          :: Module api (pid 1447045) shutdown [4ms] with status: signal=15
+2026-12-29 01:15:54.402380 [INFO] manager          :: Module api_sink (pid 1447046) shutdown [4ms] with status: signal=15
+2026-12-29 01:15:54.402408 [INFO] manager          :: Module auth (pid 1447047) shutdown [4ms] with status: signal=15
+2026-12-29 01:15:54.402437 [INFO] manager          :: Module energy_manager (pid 1447048) shutdown [4ms] with status: signal=15
+2026-12-29 01:15:54.402468 [INFO] manager          :: Module ev_api (pid 1447050) shutdown [4ms] with status: signal=15
+2026-12-29 01:15:54.402647 [INFO] manager          :: Module ev_manager (pid 1447051) shutdown [4ms] with status: signal=15
+2026-12-29 01:15:54.402725 [INFO] manager          :: Module error_history (pid 1447049) shutdown [4ms] with status: signal=15
+2026-12-29 01:15:54.405663 [INFO] manager          :: Module evse_manager (pid 1447056) shutdown [7ms] with status: signal=15
+2026-12-29 01:15:54.405733 [INFO] manager          :: Module evse_security (pid 1447078) shutdown [7ms] with status: signal=15
+2026-12-29 01:15:54.405760 [INFO] manager          :: Module grid_connection_point (pid 1447080) shutdown [7ms] with status: signal=15
+2026-12-29 01:15:54.405784 [INFO] manager          :: Module imd (pid 1447087) shutdown [7ms] with status: signal=15
+2026-12-29 01:15:54.405804 [INFO] manager          :: Module iso15118_car (pid 1447089) shutdown [7ms] with status: signal=15
+2026-12-29 01:15:54.405832 [INFO] manager          :: Module ovm (pid 1447093) shutdown [7ms] with status: signal=15
+2026-12-29 01:15:54.405853 [INFO] manager          :: Module powersupply_dc (pid 1447104) shutdown [7ms] with status: signal=15
+2026-12-29 01:15:54.405874 [INFO] manager          :: Module slac (pid 1447106) shutdown [7ms] with status: signal=15
+2026-12-29 01:15:54.405894 [INFO] manager          :: Module token_provider (pid 1447107) shutdown [7ms] with status: signal=15
+2026-12-29 01:15:54.405913 [INFO] manager          :: Module token_validator (pid 1447108) shutdown [7ms] with status: signal=15
+2026-12-29 01:15:54.406712 [INFO] manager          :: Module yeti_driver (pid 1447109) shutdown [8ms] with status: signal=15
+2026-12-29 01:15:54.407156 [INFO] manager          :: Module iso15118_charger (pid 1447092) shutdown [9ms] with status: signal=15
+2026-12-29 01:15:54.407184 [INFO] manager          :: Manager state transition: ForceTerminating -> ShutdownFinalizing
+2026-12-29 01:15:54.407599 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) api_sink (signal=15) auth (signal=15) energy_manager (signal=15) ev_api (signal=15) ev_manager (signal=15) error_history (signal=15) evse_manager (signal=15) evse_security (signal=15) grid_connection_point (signal=15) imd (signal=15) iso15118_car (signal=15) ovm (signal=15) powersupply_dc (signal=15) slac (signal=15) token_provider (signal=15) token_validator (signal=15) yeti_driver (signal=15) iso15118_charger (signal=15)
+2026-12-29 01:15:54.407630 [INFO] manager          :: 👋👋👋 EVerest manager is exiting [9ms] 👋👋👋
+2026-12-29 01:15:54.407643 [INFO] manager          :: Manager state transition: ShutdownFinalizing -> Exiting

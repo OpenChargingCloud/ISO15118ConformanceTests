@@ -1,0 +1,58 @@
+# Frames as recorded, per direction. Ordering within a direction is real;
+# the two directions are not interleaved, because the recording has no timestamps.
+
+## EV -> station: 338 byte(s), 13 frame(s)
+[0] SupportedAppProtocolReq payloadType=0x8001 bytes=44
+    01fe8001000000248000ebab9371d34b9b79d189a98989c1d191d191818999d26b9b3a232b30020000040040
+[1] SessionSetupReq payloadType=0x8001 bytes=29
+    01fe800100000015809802000000000000000011d01aaf37bc04080c00
+[2] ServiceDiscoveryReq payloadType=0x8001 bytes=21
+    01fe80010000000d80980207818a4a15fa631a11b8
+[3] PaymentServiceSelectionReq payloadType=0x8001 bytes=24
+    01fe80010000001080980207818a4a15fa631a1132001280
+[4] AuthorizationReq payloadType=0x8001 bytes=21
+    01fe80010000000d80980207818a4a15fa631a1008
+[5] AuthorizationReq payloadType=0x8001 bytes=21
+    01fe80010000000d80980207818a4a15fa631a1008
+[6] ChargeParameterDiscoveryReq payloadType=0x8001 bytes=39
+    01fe80010000001f80980207818a4a15fa631a1094423183c2ac040c409003030c0800c3006000
+[7] PowerDeliveryReq payloadType=0x8001 bytes=30
+    01fe80010000001680980207818a4a15fa631a1150000000020a140222c0
+[8] ChargingStatusReq payloadType=0x8001 bytes=21
+    01fe80010000000d80980207818a4a15fa631a10b0
+[9] ChargingStatusReq payloadType=0x8001 bytes=21
+    01fe80010000000d80980207818a4a15fa631a10b0
+[10] ChargingStatusReq payloadType=0x8001 bytes=21
+    01fe80010000000d80980207818a4a15fa631a10b0
+[11] PowerDeliveryReq payloadType=0x8001 bytes=24
+    01fe80010000001080980207818a4a15fa631a1151000600
+[12] SessionStopReq payloadType=0x8001 bytes=22
+    01fe80010000000e80980207818a4a15fa631a11f000
+
+## station -> EV: 483 byte(s), 13 frame(s)
+[0] SupportedAppProtocolRes (OK_SuccessfulNegotiation) payloadType=0x8001 bytes=12
+    01fe80010000000480400040
+[1] SessionSetupRes (OK_NewSessionEstablished) payloadType=0x8001 bytes=39
+    01fe80010000001f80980207818a4a15fa631a11e020451114a9413960a914c4c8ccd0d4a8c480
+[2] ServiceDiscoveryRes (OK) payloadType=0x8001 bytes=44
+    01fe80010000002480980207818a4a15fa631a11c0012004041050d7d110d7d0da185c99da5b99c050004900
+[3] PaymentServiceSelectionRes (OK) payloadType=0x8001 bytes=22
+    01fe80010000000e80980207818a4a15fa631a114000
+[4] AuthorizationRes (OK) payloadType=0x8001 bytes=23
+    01fe80010000000f80980207818a4a15fa631a10100200
+[5] AuthorizationRes (OK) payloadType=0x8001 bytes=23
+    01fe80010000000f80980207818a4a15fa631a10100000
+[6] ChargeParameterDiscoveryRes (OK) payloadType=0x8001 bytes=47
+    01fe80010000002780980207818a4a15fa631a10a000000000002028c141050a0110a80000004207e0880861003200
+[7] PowerDeliveryRes (OK) payloadType=0x8001 bytes=25
+    01fe80010000001180980207818a4a15fa631a116000000000
+[8] ChargingStatusRes (OK) payloadType=0x8001 bytes=67
+    01fe80010000003b80980207818a4a15fa631a10c000451114a9413960a914c4c8ccd0d4a8c4000043080190045651551257d413d5d154935155115480006000000000
+[9] ChargingStatusRes (OK) payloadType=0x8001 bytes=67
+    01fe80010000003b80980207818a4a15fa631a10c000451114a9413960a914c4c8ccd0d4a8c4000043080190045651551257d413d5d154935155115480006000000000
+[10] ChargingStatusRes (OK) payloadType=0x8001 bytes=67
+    01fe80010000003b80980207818a4a15fa631a10c000451114a9413960a914c4c8ccd0d4a8c4000043080190045651551257d413d5d154935155115480006000000000
+[11] PowerDeliveryRes (OK) payloadType=0x8001 bytes=25
+    01fe80010000001180980207818a4a15fa631a116000000000
+[12] SessionStopRes (OK) payloadType=0x8001 bytes=22
+    01fe80010000000e80980207818a4a15fa631a120000

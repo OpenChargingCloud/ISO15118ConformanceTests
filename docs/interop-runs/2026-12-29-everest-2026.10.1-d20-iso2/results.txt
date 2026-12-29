@@ -1,0 +1,48 @@
+ac2              s1 PASS   13 pairs    3 loops  last SessionStopReq/OK
+ac2              s2 PASS   13 pairs    3 loops  last SessionStopReq/OK
+ac2-early        s1 FAIL    8 pairs    0 loops  last PowerDeliveryReq/FAILED_ContactorError PowerDeliveryRes=FAILED_ContactorError cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered PowerDeliveryResType with FAILED_ContactorError; the session ends here.
+ac2-early-v2g    s1 PASS   13 pairs    3 loops  last SessionStopReq/OK
+ac2-tls          s1 PASS   13 pairs    3 loops  last SessionStopReq/OK
+ac2-v2g          s1 PASS   13 pairs    3 loops  last SessionStopReq/OK
+both-2           s1 PASS   43 pairs    3 loops  last SessionStopReq/OK
+both-20          s1 PASS   74 pairs    3 loops  last SessionStopReq/OK
+both-2first      s1 PASS   44 pairs    3 loops  last SessionStopReq/OK
+both-2tls        s1 PASS   47 pairs    3 loops  last SessionStopReq/OK
+both-tls         s1 FAIL    0 pairs    0 loops  last -                                   System.IO.IOException : Unable to write data to the transport connection: Connection reset by peer.
+certupd          s1 FAIL    4 pairs    0 loops  last PaymentServiceSelectionReq/OK       System.OperationCanceledException : The operation was canceled.
+certupd-v2g      s1 FAIL    5 pairs    0 loops  last CertificateUpdateReq/OK             System.Security.Cryptography.CryptographicException : DHpublickey: expected a 65-byte uncompressed P-256 point.
+dc2              s1 PASS   45 pairs    3 loops  last SessionStopReq/OK
+dc2              s2 PASS   46 pairs    3 loops  last SessionStopReq/OK
+dc2-charge       s1 PASS  127 pairs   81 loops  last SessionStopReq/OK
+dc2-early        s1 FAIL    8 pairs    0 loops  last CableCheckReq/FAILED               CableCheckRes=FAILED cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered CableCheckResType with FAILED; the session ends here.
+dc2-early-v2g    s1 PASS   51 pairs    3 loops  last SessionStopReq/OK
+dc2-tls          s1 PASS   52 pairs    3 loops  last SessionStopReq/OK
+dc2-tlsonly      s1 PASS   54 pairs    3 loops  last SessionStopReq/OK
+dc2-v2g          s1 PASS   48 pairs    3 loops  last SessionStopReq/OK
+pnc2             s1 PASS   50 pairs    3 loops  last SessionStopReq/OK
+pnc2             s2 PASS   48 pairs    3 loops  last SessionStopReq/OK
+pnc2-charge      s1 PASS  125 pairs   81 loops  last SessionStopReq/OK
+pnc2-revoked     s1 FAIL    8 pairs    0 loops  last AuthorizationReq/FAILED_CertificateRevoked AuthorizationRes=FAILED_CertificateRevoked cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered AuthorizationResType with FAILED_CertificateRevoked; the session ends here.
+pnc2-v2g         s1 PASS   54 pairs    3 loops  last SessionStopReq/OK
+pnc2-val         s1 PASS   46 pairs    3 loops  last SessionStopReq/OK
+receipt          s1 PASS   49 pairs    3 loops  last SessionStopReq/OK
+receipt          s2 PASS   48 pairs    3 loops  last SessionStopReq/OK
+receipt-bad      s1 FAIL   51 pairs    1 loops  last MeteringReceiptReq/FAILED_MeteringSignatureNotValid MeteringReceiptRes=FAILED_MeteringSignatureNotValid cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered MeteringReceiptResType with FAILED_MeteringSignatureNotValid; the session e
+receipt-bad-v2g  s1 PASS   54 pairs    3 loops  last SessionStopReq/OK
+reject2          s1 FAIL  203 pairs    0 loops  last AuthorizationReq/FAILED            AuthorizationRes=FAILED cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered AuthorizationResType with FAILED; the session ends here.
+reject20         s1 FAIL  553 pairs    0 loops  last AuthorizationReq/WARNING_EIMAuthorizationFailure AuthorizationRes=WARNING_EIMAuthorizationFailure cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered AuthorizationRes with WARNING_EIMAuthorizationFailure: not authorized, so t
+reneg            s1 FAIL   52 pairs    1 loops  last CableCheckReq/FAILED               CableCheckRes=FAILED cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered CableCheckResType with FAILED; the session ends here.
+reneg            s2 FAIL   49 pairs    1 loops  last CableCheckReq/FAILED               CableCheckRes=FAILED cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered CableCheckResType with FAILED; the session ends here.
+reneg-slow       s1 PASS   35 pairs    3 loops  last SessionStopReq/OK
+reneg-slow       s2 PASS   37 pairs    3 loops  last SessionStopReq/OK
+reneg-slow-v2g   s1 FAIL   37 pairs    1 loops  last CableCheckReq/FAILED               CableCheckRes=FAILED cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered CableCheckResType with FAILED; the session ends here.
+reneg-slow-v2g   s2 FAIL   36 pairs    1 loops  last CableCheckReq/FAILED               CableCheckRes=FAILED cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered CableCheckResType with FAILED; the session ends here.
+reneg-stay       s1 PASS   36 pairs    3 loops  last SessionStopReq/OK
+reneg-stay       s2 PASS   35 pairs    3 loops  last SessionStopReq/OK
+reneg-stay-v2g   s1 FAIL   23 pairs    1 loops  last CableCheckReq/FAILED               CableCheckRes=FAILED cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered CableCheckResType with FAILED; the session ends here.
+reneg-stay-v2g   s2 FAIL   23 pairs    1 loops  last CableCheckReq/FAILED               CableCheckRes=FAILED cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered CableCheckResType with FAILED; the session ends here.
+reneg-v2g        s1 FAIL   49 pairs    1 loops  last CableCheckReq/FAILED               CableCheckRes=FAILED cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered CableCheckResType with FAILED; the session ends here.
+reneg-v2g        s2 FAIL   52 pairs    1 loops  last CableCheckReq/FAILED               CableCheckRes=FAILED cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered CableCheckResType with FAILED; the session ends here.
+sid-wrong        s1 FAIL    3 pairs    0 loops  last ServiceDiscoveryReq/FAILED_UnknownSession ServiceDiscoveryRes=FAILED_UnknownSession cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered ServiceDiscoveryResType with FAILED_UnknownSession; the session ends here.
+sid-zero         s1 FAIL    3 pairs    0 loops  last ServiceDiscoveryReq/FAILED_UnknownSession ServiceDiscoveryRes=FAILED_UnknownSession cloud.charging.open.protocols.ISO15118.Session.SessionAborted : the station answered ServiceDiscoveryResType with FAILED_UnknownSession; the session ends here.
+sid-zero-v2g     s1 PASS   48 pairs    3 loops  last SessionStopReq/OK

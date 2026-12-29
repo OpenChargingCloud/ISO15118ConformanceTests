@@ -1,5 +1,9 @@
 # Draft report to EVerest (`EvseV2G`) — `CertificateUpdateRes` is sent from the union slot the previous response left behind
 
+> **`EvseV2G` only.** `Evse15118D20` relays the update to the backend. Reproduced again on `EvseV2G`
+> **2026.10.1**, 2026-12-29. One observation about the successor: with no backend behind it the request is
+> never answered, because the waiting state has no timeout. [run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md).
+
 > **Reproduced on the wire against the 2026.10.0 release, 2026-11-27:** `CertificateUpdateRes = OK`
 > with a `DHpublickey` that is not a P-256 point, as on 2026.02.1. [Run](../interop-runs/2026-11-27-everest-2026.10.0-findings-live/notes.md).
 

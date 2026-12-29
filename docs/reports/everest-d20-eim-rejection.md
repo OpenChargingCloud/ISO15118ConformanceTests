@@ -1,5 +1,11 @@
 # Draft report to EVerest (`everest-core`) — a rejected EIM authorization is never reported to the `-20` stack
 
+> **Still live in 2026.10.1, with a different last answer.** Measured 2026-12-29: after **55,0 s** the
+> `-20` station answers `WARNING_EIMAuthorizationFailure` and `Finished`, where 2026.10.0 answered
+> `FAILED`. So the code is now right, and the complaint is the delay alone: the gate at
+> `evse_managerImpl.cpp:466` is unchanged and `[V2G20-2230]` allows 1,5 s. Drop the argument about the
+> wrong code when sending. [run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md).
+
 > **Reproduced on the wire against the 2026.10.0 release, 2026-11-27 — with a shorter tail.** `Auth`
 > logs `REJECTED`, the `-20` station answers `OK, Ongoing` ≈550 times and then `FAILED` after
 > **54,9 s**. The release replaced `TIMEOUT_EIM_ONGOING` (180 s) with `TIMEOUT_ONGOING` (55 s,
