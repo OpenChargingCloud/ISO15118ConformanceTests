@@ -1,0 +1,6 @@
+Presenting server certificate: DC=CPO, C=UK, O=Switch, CN=SECCCert (+2 intermediate(s))
+SECC listening on [::]:55000 (protocol -2, AC, TLS Dotnet)...
+SDP: advertising [fe80::215:5dff:fe3f:d0c8%2]:55000 (TLS) on eth0...
+-2 CertificateInstallation: digest True, signature True (grammar=xmldsig-standalone), receiver DC=OEM, C=UK, O=Switch, CN=OEMProvCert, wrapped for receiver True; answered with eMAID DE-VAN-C00000001-6, form standard.
+
+✗ Session aborted: V2GTP frame: connection closed before a full 8-byte header arrived.

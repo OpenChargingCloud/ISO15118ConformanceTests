@@ -1,0 +1,6 @@
+SECC listening on [::]:55000 (protocol -20, DC, TLS None)...
+SDP: advertising [fe80::215:5dff:fe3f:d0c8%2]:55000 (NoTLS) on eth0...
+SAP: prepared to select ISO 15118-20 on a plain TCP connection — [V2G20-2356] says a station should not, and this one will anyway because that is what the run is for. Use TLS 1.3 for a conformant session.
+CertificateInstallation: OEM DC=OEM, C=UK, O=Switch, CN=OEMProvCert; digest OK, signature OK (grammar=xmldsig-standalone), contract issued (OEM key not P-521 — blob undecryptable for EV); OEM chain not checked — no --trust-roots.
+
+✗ Session aborted: V2GTP frame: connection closed before a full 8-byte header arrived.

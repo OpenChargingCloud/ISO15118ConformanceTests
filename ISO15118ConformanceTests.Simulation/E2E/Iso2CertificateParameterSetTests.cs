@@ -109,7 +109,7 @@ namespace ISO15118ConformanceTests.Simulation.E2E
                            CertInstallRequest = new Iso2CertInstallOptions(
                                                     oemDer, signKey, agreement, action,
                                                     Emaid: action == Iso2CertificateAction.Update
-                                                               ? "DE-VAN-C00000009-7"
+                                                               ? "DEVANC00000009"
                                                                : null),
                            CertificateParameterSetId = parameterSet
                        };

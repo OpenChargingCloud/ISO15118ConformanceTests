@@ -1,5 +1,9 @@
 # Interop run — ISO 15118-20 **contract provisioning** (CertificateInstallation), live: Josev EVCC → our SECC
 
+> **Corrected 2026-12-29:** *validated* below means decoded and accepted by their message model. Their handler
+> raises `NotImplementedError` before it looks at the signature
+> ([run](../2026-12-29-josev-station-signatures/notes.md)).
+
 - **Date:** 2026-07-22
 - **Our side:** `secc --protocol 20 --mode dc --sdp --interface eth0` (plain TCP); the SECC now announces
   `CertificateInstallationService: true` and implements the full issue path.

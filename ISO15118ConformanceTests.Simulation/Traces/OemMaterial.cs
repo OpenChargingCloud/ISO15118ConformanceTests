@@ -163,8 +163,8 @@ internal static class OemMaterial
             iso2Oem      = Identity(existing, "iso2Oem",      ECCurve.NamedCurves.nistP256,
                                     "CN=WMIVIN0000000042", HashAlgorithmName.SHA256, emaid: null),
             iso2Expiring = Identity(existing, "iso2Expiring", ECCurve.NamedCurves.nistP256,
-                                    "CN=DE-VAN-C00000009-7", HashAlgorithmName.SHA256,
-                                    emaid: "DE-VAN-C00000009-7"),
+                                    "CN=DEVANC00000009", HashAlgorithmName.SHA256,
+                                    emaid: "DEVANC00000009"),
             iso20Oem     = Identity(existing, "iso20Oem",     ECCurve.NamedCurves.nistP521,
                                     "CN=WMIVIN0000000521", HashAlgorithmName.SHA512, emaid: null),
         }, new JsonSerializerOptions { WriteIndented = true });

@@ -1,0 +1,72 @@
+INFO    2026-12-29 02:37:06,913 - iso15118.evcc.evcc_settings (48): EVCC environment settings:
+INFO    2026-12-29 02:37:06,913 - iso15118.evcc.evcc_settings (50): PKI_PATH                      : /venv/lib/python3.10/site-packages/iso15118/shared/pki/
+INFO    2026-12-29 02:37:06,913 - iso15118.evcc.evcc_settings (50): MESSAGE_LOG_JSON              : True
+INFO    2026-12-29 02:37:06,913 - iso15118.evcc.evcc_settings (50): MESSAGE_LOG_EXI               : True
+INFO    2026-12-29 02:37:06,913 - iso15118.evcc.evcc_settings (50): ENABLE_TLS_1_3                : False
+INFO    2026-12-29 02:37:06,914 - iso15118.evcc.evcc_settings (52): NETWORK_INTERFACE             : eth0
+INFO    2026-12-29 02:37:06,914 - iso15118.evcc.evcc_settings (52): LOG_LEVEL                     : INFO
+INFO    2026-12-29 02:37:06,914 - iso15118.evcc.evcc_settings (52): EVCC_CONFIG_PATH              : /cfg/ac2-certinstall.json
+INFO    2026-12-29 02:37:06,931 - iso15118.evcc.evcc_config (120): EVCC Settings
+INFO    2026-12-29 02:37:06,931 - iso15118.evcc.evcc_config (123): supported_energy_services     : [<ServiceV20.AC: 1>]
+INFO    2026-12-29 02:37:06,931 - iso15118.evcc.evcc_config (123): is_cert_install_needed        : True
+INFO    2026-12-29 02:37:06,931 - iso15118.evcc.evcc_config (123): use_tls                       : True
+INFO    2026-12-29 02:37:06,931 - iso15118.evcc.evcc_config (123): sdp_retry_cycles              : 1
+INFO    2026-12-29 02:37:06,931 - iso15118.evcc.evcc_config (123): max_contract_certs            : 3
+INFO    2026-12-29 02:37:06,931 - iso15118.evcc.evcc_config (123): enforce_tls                   : False
+INFO    2026-12-29 02:37:06,931 - iso15118.evcc.evcc_config (123): supported_protocols           : [<Protocol.ISO_15118_2: (<Namespace.ISO_V2_MSG_DEF: 'urn:iso:15118:2:2013:MsgDef'>, <enum 'ISOV2PayloadTypes'>)>]
+INFO    2026-12-29 02:37:06,931 - iso15118.evcc.evcc_config (123): energy_transfer_mode          : AC_three_phase_core
+INFO    2026-12-29 02:37:06,931 - iso15118.evcc.evcc_config (123): max_supporting_points         : 1024
+INFO    2026-12-29 02:37:06,931 - iso15118.evcc.evcc_config (123): charge_loop_cycle             : 10
+INFO    2026-12-29 02:37:06,931 - iso15118.evcc.evcc_config (123): charge_loop_delay_time        : 0
+INFO    2026-12-29 02:37:11,785 - iso15118.shared.exi_codec (177): EXI Codec version: 1.55
+INFO    2026-12-29 02:37:11,785 - iso15118.evcc (30): Starting 15118 version: 0.31.2
+INFO    2026-12-29 02:37:11,785 - iso15118.evcc.comm_session_handler (313): Communication session handler started
+INFO    2026-12-29 02:37:11,786 - iso15118.evcc.comm_session_handler (398): Remaining SDP requests: 50
+INFO    2026-12-29 02:37:11,886 - iso15118.evcc.comm_session_handler (335): Sending SDPRequest: [Security: TLS, Protocol: TCP]
+INFO    2026-12-29 02:37:11,947 - iso15118.evcc.transport.udp_client (105): Received datagram from UDP server at address ('fe80::215:5dff:fe3f:d0c8', 15118, 0, 2)
+INFO    2026-12-29 02:37:11,948 - iso15118.evcc.comm_session_handler (485): SDPResponse received: [ IP address: fe80::215:5dff:fe3f:d0c8, Port: 55000 , Security: TLS , Transport: TCP ]
+INFO    2026-12-29 02:37:11,948 - iso15118.evcc.comm_session_handler (416): Starting TLS client, trying to connect to fe80::215:5dff:fe3f:d0c8 at port 55000 ...
+INFO    2026-12-29 02:37:12,351 - iso15118.evcc.comm_session_handler (423): TCP client connected
+INFO    2026-12-29 02:37:12,358 - iso15118.shared.comm_session (344): Starting a new communication session
+INFO    2026-12-29 02:37:12,358 - iso15118.shared.states (139): Entered state SupportedAppProtocol
+INFO    2026-12-29 02:37:12,358 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2010:AppProtocol): {"supportedAppProtocolReq": {"AppProtocol": [{"ProtocolNamespace": "urn:iso:15118:2:2013:MsgDef", "VersionNumberMajor": 2, "VersionNumberMinor": 0, "SchemaID": 1, "Priority": 1}]}}
+INFO    2026-12-29 02:37:12,552 - iso15118.shared.comm_session (431): Sent supportedAppProtocolReq
+INFO    2026-12-29 02:37:13,257 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2010:AppProtocol): {"supportedAppProtocolRes":{"ResponseCode":"OK_SuccessfulNegotiation","SchemaID":1}}
+INFO    2026-12-29 02:37:13,257 - iso15118.shared.comm_session (235): supportedAppProtocolRes received
+INFO    2026-12-29 02:37:13,258 - iso15118.evcc.states.sap_states (159): Chosen protocol: ISO_15118_2
+INFO    2026-12-29 02:37:13,258 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "00"}, "Body": {"SessionSetupReq": {"EVCCID": "00155D3FD0C8"}}}}
+INFO    2026-12-29 02:37:13,748 - iso15118.shared.comm_session (431): Sent SessionSetupReq
+INFO    2026-12-29 02:37:13,748 - iso15118.shared.states (139): Entered state SessionSetup
+INFO    2026-12-29 02:37:15,728 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"D215C5975DC11434"},"Body":{"SessionSetupRes":{"ResponseCode":"OK_NewSessionEstablished","EVSEID":"DE*ABC*E1","EVSETimeStamp":1798511835}}}}
+INFO    2026-12-29 02:37:15,728 - iso15118.shared.comm_session (235): SessionSetupRes received
+INFO    2026-12-29 02:37:15,729 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "D215C5975DC11434"}, "Body": {"ServiceDiscoveryReq": {}}}}
+INFO    2026-12-29 02:37:15,934 - iso15118.shared.comm_session (431): Sent ServiceDiscoveryReq
+INFO    2026-12-29 02:37:15,935 - iso15118.shared.states (139): Entered state ServiceDiscovery
+INFO    2026-12-29 02:37:16,190 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"D215C5975DC11434"},"Body":{"ServiceDiscoveryRes":{"ResponseCode":"OK","PaymentOptionList":{"PaymentOption":["Contract","ExternalPayment"]},"ChargeService":{"ServiceID":1,"ServiceName":"AC","ServiceCategory":"EVCharging","FreeService":true,"SupportedEnergyTransferMode":{"EnergyTransferMode":["AC_three_phase_core"]}},"ServiceList":{"Service":[{"ServiceID":2,"ServiceName":"Certificate","ServiceCategory":"ContractCertificate","FreeService":true}]}}}}}
+INFO    2026-12-29 02:37:16,191 - iso15118.shared.comm_session (235): ServiceDiscoveryRes received
+INFO    2026-12-29 02:37:16,191 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "D215C5975DC11434"}, "Body": {"ServiceDetailReq": {"ServiceID": 2}}}}
+INFO    2026-12-29 02:37:16,364 - iso15118.shared.comm_session (431): Sent ServiceDetailReq
+INFO    2026-12-29 02:37:16,364 - iso15118.shared.states (139): Entered state ServiceDetail
+INFO    2026-12-29 02:37:16,529 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"D215C5975DC11434"},"Body":{"ServiceDetailRes":{"ResponseCode":"OK","ServiceID":2,"ServiceParameterList":{"ParameterSet":[{"ParameterSetID":1,"Parameter":[{"Name":"Service","stringValue":"Installation"}]},{"ParameterSetID":2,"Parameter":[{"Name":"Service","stringValue":"Update"}]}]}}}}}
+INFO    2026-12-29 02:37:16,530 - iso15118.shared.comm_session (235): ServiceDetailRes received
+INFO    2026-12-29 02:37:16,531 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "D215C5975DC11434"}, "Body": {"PaymentServiceSelectionReq": {"SelectedPaymentOption": "Contract", "SelectedServiceList": {"SelectedService": [{"ServiceID": 1}, {"ServiceID": 2}]}}}}}
+INFO    2026-12-29 02:37:16,688 - iso15118.shared.comm_session (431): Sent PaymentServiceSelectionReq
+INFO    2026-12-29 02:37:16,688 - iso15118.shared.states (139): Entered state PaymentServiceSelection
+INFO    2026-12-29 02:37:16,856 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"D215C5975DC11434"},"Body":{"PaymentServiceSelectionRes":{"ResponseCode":"OK"}}}}
+INFO    2026-12-29 02:37:16,856 - iso15118.shared.comm_session (235): PaymentServiceSelectionRes received
+INFO    2026-12-29 02:37:16,857 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"CertificateInstallationReq": {"Id": "id1", "OEMProvisioningCert": "MIIB4TCCAYagAwIBAgICMEAwCgYIKoZIzj0EAwIwRzESMBAGA1UEAwwJT0VNU3ViQ0EyMQ8wDQYDVQQKDAZTd2l0Y2gxCzAJBgNVBAYTAlVLMRMwEQYKCZImiZPyLGQBGRYDT0VNMB4XDTI2MTIyOTAyMzA0NloXDTMwMTIyODAyMzA0NlowSTEUMBIGA1UEAwwLT0VNUHJvdkNlcnQxDzANBgNVBAoMBlN3aXRjaDELMAkGA1UEBhMCVUsxEzARBgoJkiaJk/IsZAEZFgNPRU0wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAS3/BKewAByq8WyDsoBWMkQmiWWcRCZ1WpiAgpgZoj2Nv1Yhk+AyNc5La6REFUyHazLcZJehHy8+nRgECDgVoVoo2AwXjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIDiDAdBgNVHQ4EFgQU7Izzlp3lVA3k4R8tx7pJV/6JHskwHwYDVR0jBBgwFoAUnPyc9Ll8pIkz21PARDBl4XjTFBgwCgYIKoZIzj0EAwIDSQAwRgIhALaSLYgpg5xsrjUsax7jiQq4ZPcyVYbMhKOfPNecETVSAiEAlQp6DCYGdqY5zuyDK33OoKgIBAgVv51gnIp+QRoNnTg=", "ListOfRootCertificateIDs": {"RootCertificateID": [{"X509IssuerName": "<Name(CN=V2GRootCA,O=Switch,C=UK,DC=V2G)>", "X509SerialNumber": 12345}]}}}
+INFO    2026-12-29 02:37:17,370 - iso15118.shared.exi_codec (248): Message to encode (ns=http://www.w3.org/2000/09/xmldsig#): {"SignedInfo": {"CanonicalizationMethod": {"Algorithm": "http://www.w3.org/TR/canonical-exi/"}, "SignatureMethod": {"Algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256"}, "Reference": [{"Transforms": {"Transform": [{"Algorithm": "http://www.w3.org/TR/canonical-exi/"}]}, "DigestMethod": {"Algorithm": "http://www.w3.org/2001/04/xmlenc#sha256"}, "DigestValue": "PrnmhoqcdS4oFUBYdOQGRcQ1/2sXH2jpFx9XwtW6Xd4=", "URI": "#id1"}]}}
+INFO    2026-12-29 02:37:17,560 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "D215C5975DC11434", "Signature": {"SignedInfo": {"CanonicalizationMethod": {"Algorithm": "http://www.w3.org/TR/canonical-exi/"}, "SignatureMethod": {"Algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256"}, "Reference": [{"Transforms": {"Transform": [{"Algorithm": "http://www.w3.org/TR/canonical-exi/"}]}, "DigestMethod": {"Algorithm": "http://www.w3.org/2001/04/xmlenc#sha256"}, "DigestValue": "PrnmhoqcdS4oFUBYdOQGRcQ1/2sXH2jpFx9XwtW6Xd4=", "URI": "#id1"}]}, "SignatureValue": {"value": "K6sBM+TMBNLa84AAg3X1Ng8bOKRcswTWz9nev+/JmG7dbh+FTJVzft7QI8pX0Ec9hFzLQl/h+UCahKbmffSzOg=="}}}, "Body": {"CertificateInstallationReq": {"Id": "id1", "OEMProvisioningCert": "MIIB4TCCAYagAwIBAgICMEAwCgYIKoZIzj0EAwIwRzESMBAGA1UEAwwJT0VNU3ViQ0EyMQ8wDQYDVQQKDAZTd2l0Y2gxCzAJBgNVBAYTAlVLMRMwEQYKCZImiZPyLGQBGRYDT0VNMB4XDTI2MTIyOTAyMzA0NloXDTMwMTIyODAyMzA0NlowSTEUMBIGA1UEAwwLT0VNUHJvdkNlcnQxDzANBgNVBAoMBlN3aXRjaDELMAkGA1UEBhMCVUsxEzARBgoJkiaJk/IsZAEZFgNPRU0wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAS3/BKewAByq8WyDsoBWMkQmiWWcRCZ1WpiAgpgZoj2Nv1Yhk+AyNc5La6REFUyHazLcZJehHy8+nRgECDgVoVoo2AwXjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIDiDAdBgNVHQ4EFgQU7Izzlp3lVA3k4R8tx7pJV/6JHskwHwYDVR0jBBgwFoAUnPyc9Ll8pIkz21PARDBl4XjTFBgwCgYIKoZIzj0EAwIDSQAwRgIhALaSLYgpg5xsrjUsax7jiQq4ZPcyVYbMhKOfPNecETVSAiEAlQp6DCYGdqY5zuyDK33OoKgIBAgVv51gnIp+QRoNnTg=", "ListOfRootCertificateIDs": {"RootCertificateID": [{"X509IssuerName": "<Name(CN=V2GRootCA,O=Switch,C=UK,DC=V2G)>", "X509SerialNumber": 12345}]}}}}}
+INFO    2026-12-29 02:37:17,669 - iso15118.shared.comm_session (431): Sent CertificateInstallationReq
+INFO    2026-12-29 02:37:17,669 - iso15118.shared.states (139): Entered state CertificateInstallation
+INFO    2026-12-29 02:37:18,373 - iso15118.shared.comm_session (395): The data link will terminate in 2 seconds and the TCP connection will close in 5 seconds. 
+INFO    2026-12-29 02:37:18,373 - iso15118.shared.comm_session (399): Reason: Error occurred while processing message  in state CertificateInstallation : Incorrect padding. 
+INFO    2026-12-29 02:37:20,376 - iso15118.shared.comm_session (410): terminated the data link
+INFO    2026-12-29 02:37:23,385 - iso15118.shared.comm_session (417): TCP connection closed to peer with address ('fe80::215:5dff:fe3f:d0c8', 55000, 0, 2)
+ERROR    2026-12-29 02:37:23,386 - iso15118.evcc.comm_session_handler (569): EVCC tried to initiate a V2GCommunicationSession, but maximum number of SDP retry cycles (1) is now reached. Shutting down high-level communication. Unplug and plug in the cable again if you want to start anew.
+Traceback (most recent call last):
+  File "/venv/lib/python3.10/site-packages/iso15118/evcc/comm_session_handler.py", line 567, in get_from_rcv_queue
+    await self.restart_sdp(True)
+  File "/venv/lib/python3.10/site-packages/iso15118/evcc/comm_session_handler.py", line 384, in restart_sdp
+    raise SDPFailedError(
+iso15118.shared.exceptions.SDPFailedError: EVCC tried to initiate a V2GCommunicationSession, but maximum number of SDP retry cycles (1) is now reached. Shutting down high-level communication. Unplug and plug in the cable again if you want to start anew.

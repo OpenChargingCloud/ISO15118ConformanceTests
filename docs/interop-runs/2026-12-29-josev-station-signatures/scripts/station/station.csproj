@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Built by build.sh and by nothing else; in no solution. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Features>$(Features);runtime-async=on</Features>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>preview</LangVersion>
+    <AssemblyName>station</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Stack>..\..\..\..\..\libs\EVSimulatorApp\libs\WWCP_ISO15118</Stack>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="JosevSecc2.cs" />
+    <Compile Include="obj\Program.g.cs" />
+    <Compile Include="$(Stack)\WWCP_ISO15118_SECC\SeccOptions.cs" />
+    <Compile Include="$(Stack)\WWCP_ISO15118_SECC\SeccPki.cs" />
+    <ProjectReference Include="$(Stack)\WWCP_ISO15118_SharedCC\WWCP_ISO15118_SharedCC.csproj" />
+    <ProjectReference Include="$(Stack)\WWCP_ISO15118_Session\WWCP_ISO15118_Session.csproj" />
+    <ProjectReference Include="$(Stack)\WWCP_ISO15118_PKI\WWCP_ISO15118_PKIBuilder\WWCP_ISO15118_PKIBuilder.csproj" />
+  </ItemGroup>
+
+</Project>
