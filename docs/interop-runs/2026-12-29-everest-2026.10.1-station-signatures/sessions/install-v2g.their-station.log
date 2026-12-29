@@ -1,0 +1,51 @@
+2026-12-29 14:32:48.278036 [[1;33mWARN[0m] [1;32miso15118_charge[0m [1;36mvoid module::EvseV2G::init()[0m [1;30m:[0m[1;32m[0m: DEPRECATED MODULE
+2026-12-29 14:32:48.279173 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34miso15118_charger[0m initialized [3133ms]
+2026-12-29 14:32:48.425890 [[1;37mINFO[0m] [1;32mauth:Auth      [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mauth[0m initialized [3233ms]
+2026-12-29 14:32:48.474909 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mevse_security[0m initialized [3486ms]
+2026-12-29 14:32:48.714763 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: TCP server on eth0 is listening on port [fe80::215:5dff:fe3f:d0c8%2]:61341
+2026-12-29 14:32:48.714921 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: TLS server on eth0 is listening on port [fe80::215:5dff:fe3f:d0c8%2]:64109
+2026-12-29 14:32:48.735421 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Requesting leaf certificate info: V2G
+2026-12-29 14:32:48.744337 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-12-29 14:32:48.744885 [[1;37mINFO[0m] [1;32mevse_security:E[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/SECC_LEAF.pem"]
+2026-12-29 14:32:48.858339 [[1;33mWARN[0m] [1;32mauth:Auth      [0m [1;36mvoid module::ReservationHandler::load_reservations()[0m [1;30m:[0m[1;32m[0m: Can not load reservations because no storage was configured.
+2026-12-29 14:32:48.922094 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SDP socket setup succeeded
+2026-12-29 14:32:49.004579 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Ignoring bidirectional SupportedEnergyTransferMode
+2026-12-29 14:33:01.365880 [[1;37mINFO[0m] [1;32mauth:Auth      [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Plug In event for evse#1, starting auth
+2026-12-29 14:33:01.367773 [[1;37mINFO[0m] [1;32mauth:Auth      [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received new token: {
+2026-12-29 14:33:01.368023 [[1;33mWARN[0m] [1;32mauth:Auth      [0m [1;36mmodule::AuthHandler::get_referenced_evses(const types::authorization::ProvidedIdToken&)::<lambda(int)>[0m [1;30m:[0m[1;32m[0m: Provided token included references to evse_id that does not exist
+2026-12-29 14:33:01.368359 [[1;33mWARN[0m] [1;32mauth:Auth      [0m [1;36mmodule::AuthHandler::get_referenced_evses(const types::authorization::ProvidedIdToken&)::<lambda(int)>[0m [1;30m:[0m[1;32m[0m: Provided token included references to evse_id that does not exist
+2026-12-29 14:33:01.368541 [[1;37mINFO[0m] [1;32mauth:Auth      [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Result for token: [redacted] hash: CE55F71752B68164: NO_CONNECTOR_AVAILABLE
+2026-12-29 14:33:03.484623 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SDP dlink_ready set to true
+2026-12-29 14:33:04.003506 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received packet from [fe80::215:5dff:fe3f:d0c8]:15119 with security 0x00 and protocol 0x00
+2026-12-29 14:33:04.003572 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SDP requested TLS, announcing TLS
+2026-12-29 14:33:04.003852 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: sendto([fe80::215:5dff:fe3f:d0c8]:15119) succeeded
+2026-12-29 14:33:16.529410 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: V2G TCP/TLS connection established, SDP communication setup timeout cancelled
+2026-12-29 14:33:16.534565 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Incoming TLS connection
+2026-12-29 14:33:16.540979 [[1;31mERRO[0m] [1;32miso15118_charge[0m [1;36mvoid {anonymous}::log_handler(openssl::log_level_t, const std::string&)[0m [1;30m:[0m[1;32m[0m: OcspCache::lookup: not in cache: c88bbd7d29d418d4a935d1b6f5ffce310fafdeca
+2026-12-29 14:33:16.899523 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Handling SupportedAppProtocolReq
+2026-12-29 14:33:16.900078 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Protocol negotiation was successful. Selected protocol is ISO15118
+2026-12-29 14:33:17.328208 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SessionSetupReq.EVCCID: AB:CD:EF:01:02:03
+2026-12-29 14:33:17.328311 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: No session_id found or not equal to the id from the preceding v2g session. Generating random session id.
+2026-12-29 14:33:17.328326 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Created new session with id 0xac31360ce7016cb1
+2026-12-29 14:33:17.504344 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Selected service id 2 found
+2026-12-29 14:33:17.504398 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SelectedPaymentOption: Contract
+2026-12-29 14:33:17.626740 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: CertificateInstallation-phase started
+2026-12-29 14:33:17.627069 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Waiting for the CertInstallationExiRes msg
+2026-12-29 14:33:19.959612 [[1;37mINFO[0m] [1;32mauth:Auth      [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Received new token: {
+2026-12-29 14:33:20.261203 [[1;37mINFO[0m] [1;32mauth:Auth      [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Providing authorization to evse#1
+2026-12-29 14:33:20.292984 [[1;31mERRO[0m] [1;32miso15118_charge[0m [1;36mvoid dlog_func(dloglevel_t, const char*, int, const char*, const char*, ...)[0m [1;30m:[0m[1;32m[0m: No valid PaymentOptions configured, falling back to ExternalPayment
+2026-12-29 14:33:20.392021 [[1;37mINFO[0m] [1;32mauth:Auth      [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Result for token: [redacted] hash: A617FDC33CBF0AAD: USED_TO_START_TRANSACTION
+2026-12-29 14:33:20.453991 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Parameter-phase started
+2026-12-29 14:33:20.454878 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Selected energy transfer mode: DC_extended
+2026-12-29 14:33:26.422436 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Precharge-phase started
+2026-12-29 14:33:30.080255 [[1;33mWARN[0m] [1;32miso15118_charge[0m [1;36mvoid dlog_func(dloglevel_t, const char*, int, const char*, const char*, ...)[0m [1;30m:[0m[1;32m[0m: Contactor not reported open within 3000 ms, sending the PowerDeliveryRes anyway
+2026-12-29 14:33:30.080677 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Response message (type 14) sent after 3001 ms, 3000 ms of it waiting for another module
+2026-12-29 14:33:30.082235 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Welding-phase started
+2026-12-29 14:33:30.751547 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: Response message (type 16) sent after 669 ms, 669 ms of it waiting for another module
+2026-12-29 14:33:30.852239 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: v2g_dispatch_connection exited with 0
+2026-12-29 14:33:30.972990 [[1;37mINFO[0m] [1;32miso15118_charge[0m [1;36m[0m [1;30m:[0m[1;32m[0m: SDP dlink_ready set to false
+2026-12-29 14:33:36.822469 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: evse_security (pid: 1553079) [1m[32msucceeded[0m.
+2026-12-29 14:33:36.822959 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: SIGTERM of child: iso15118_charger (pid: 1553104) [1m[32msucceeded[0m.
+2026-12-29 14:33:36.839605 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34mevse_security[0m (pid 1553079) shutdown [19ms] with status: signal=15
+2026-12-29 14:33:36.845052 [[1;37mINFO[0m] [1;32mmanager        [0m [1;36m[0m [1;30m:[0m[1;32m[0m: Module [1m[34miso15118_charger[0m (pid 1553104) shutdown [25ms] with status: signal=15
+2026-12-29 14:33:36.847310 [[1;33mWARN[0m] [1;32mmanager        [0m [1;36mstd::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&)[0m [1;30m:[0m[1;32m[0m: Modules that did not shut down cleanly: api_sink (signal=15) auth (signal=15) energy_manager (signal=15) grid_connection_point (signal=15) powersupply_dc (signal=15) ev_api (signal=15) token_provider (signal=15) yeti_driver (signal=15) slac (signal=15) imd (signal=15) evse_security (signal=15) ovm (signal=15) iso15118_car (signal=15) token_validator (signal=15) api (signal=15) evse_manager (signal=15) ev_manager (signal=15) iso15118_charger (signal=15) error_history (signal=15)

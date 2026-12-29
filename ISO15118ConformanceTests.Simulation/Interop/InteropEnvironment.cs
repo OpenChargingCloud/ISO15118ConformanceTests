@@ -17,6 +17,7 @@
 
 using System.Net.Security;
 using System.Security.Authentication;
+using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 
 using NUnit.Framework;
@@ -65,6 +66,13 @@ namespace ISO15118ConformanceTests.Simulation.Interop;
 ///         certificate <i>our station</i> presents in a reverse run, and the only way that direction can run
 ///         over TLS at all (see <see cref="ServerTlsOrNull"/>). <c>V2G_INTEROP_TLS_REQUIRE_CLIENT=1</c>
 ///         additionally demands the car's.</description></item>
+///   <item><term><c>V2G_INTEROP_PROVISION_SIGNER</c></term><description><c>&lt;pfx&gt;[:password]</c> —
+///         our -2 station offers the certificate service and signs the contracts it issues as this
+///         provisioning service (see <see cref="ProvisioningSignerOrNull"/>). <c>dev</c> leaves it the
+///         self-signed identity it makes up. <c>V2G_INTEROP_SIGN_OLDER=1</c> signs in the form used until
+///         2026-12-28.</description></item>
+///   <item><term><c>V2G_INTEROP_TARIFF_SIGNER</c></term><description><c>&lt;pfx&gt;[:password]</c> — our
+///         station signs its tariffs with this key: P-256 for -2, P-521 for -20.</description></item>
 ///   <item><term><c>V2G_INTEROP_NO_PNC</c></term><description><c>1</c> to advertise EIM only (-20).</description></item>
 ///   <item><term><c>V2G_INTEROP_DISCHARGE</c></term><description>a magnitude — our station discharges
 ///         their car in a -20 BPT Dynamic session, amperes for DC and watts for AC (see
@@ -816,6 +824,68 @@ internal static class InteropEnvironment
     /// </remarks>
     public static Boolean TamperMeteringReceipt()
         => Read("V2G_INTEROP_RECEIPT_TAMPER") == "1";
+
+
+    /// <summary>
+    /// The provisioning service our ISO 15118-2 station signs its contracts as in a reverse run:
+    /// <c>V2G_INTEROP_PROVISION_SIGNER=&lt;pfx&gt;[:password]</c>, leaf with key plus its Sub-CAs. Setting it
+    /// is also what makes the station offer the certificate service. Null leaves that service out.
+    /// </summary>
+    /// <remarks>
+    /// A car that checks the answer follows this chain to its V2G root, so the material has to come from the
+    /// car's own PKI. <c>dev</c> keeps the self-signed identity <see cref="Secc2"/> makes up, which such a car
+    /// has to refuse.
+    /// </remarks>
+    public static X509Certificate2Collection? ProvisioningSignerOrNull()
+        => Read("V2G_INTEROP_PROVISION_SIGNER") switch
+           {
+               null or ""  => null,
+               "dev"       => [],
+               var spec    => LoadIdentity(spec, "V2G_INTEROP_PROVISION_SIGNER"),
+           };
+
+
+    /// <summary>-2 only: our station signs an issued contract as it did until 2026-12-28, over the grammar of
+    /// the message set. A control: a car that follows [V2G2-1020] has to refuse it.
+    /// <c>V2G_INTEROP_SIGN_OLDER=1</c>.</summary>
+    public static Boolean SignsOlderForm()
+        => Read("V2G_INTEROP_SIGN_OLDER") == "1";
+
+
+    /// <summary>The key our station signs its tariffs with in a reverse run, or null for a plain schedule:
+    /// <c>V2G_INTEROP_TARIFF_SIGNER=&lt;pfx&gt;[:password]</c>.</summary>
+    public static ECDsa? TariffSignKeyOrNull()
+    {
+
+        var spec = Read("V2G_INTEROP_TARIFF_SIGNER");
+        if (String.IsNullOrWhiteSpace(spec))
+            return null;
+
+        var leaf = LoadIdentity(spec, "V2G_INTEROP_TARIFF_SIGNER").First(c => c.HasPrivateKey);
+        var key  = leaf.GetECDsaPrivateKey()
+                       ?? throw new ArgumentException("V2G_INTEROP_TARIFF_SIGNER: the private key is not ECDSA.");
+
+        TestContext.Out.WriteLine($"Tariffs: signed with {leaf.Subject}, {key.KeySize}-bit EC.");
+        return key;
+
+    }
+
+
+    private static X509Certificate2Collection LoadIdentity(String spec, String variable)
+    {
+
+        var separator = spec.LastIndexOf(':');
+        var (path, password) = separator > 1
+                                   ? (spec[..separator], spec[(separator + 1)..])
+                                   : (spec, (String?) null);
+
+        var contents = X509CertificateLoader.LoadPkcs12CollectionFromFile(path, password, X509KeyStorageFlags.Exportable);
+
+        return contents.Any(c => c.HasPrivateKey)
+                   ? contents
+                   : throw new ArgumentException($"{variable}: no certificate in '{path}' carries a private key.");
+
+    }
 
 
     public static Iso2CertInstallOptions? CertificateProvisioningOrNull()

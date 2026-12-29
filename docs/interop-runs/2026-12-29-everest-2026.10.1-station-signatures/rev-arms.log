@@ -1,0 +1,107 @@
+### arm dc2-stored  config dc2-stored.yaml  -2 dc  2026-12-29T14:26:35+01:00
+dotnet test exit 0
+--- our station
+ Metering receipts (inbound, -2): 1, 1 verified, grammar=xmldsig-standalone.
+Metering receipts (inbound, -2): 1, 1 verified, grammar=xmldsig-standalone.
+  Passed TheirPyEvJosev_AgainstOurSecc_RunsToCompletion [29 s]
+ Plug & Charge (inbound, -2): contract CN=DEVANC00000001, O=Vanaheimr (dev); challenge OK, digest OK, signature OK, grammar=xmldsig-standalone; chain no trust roots configured — chain not validated.
+Plug & Charge (inbound, -2): contract CN=DEVANC00000001, O=Vanaheimr (dev); challenge OK, digest OK, signature OK, grammar=xmldsig-standalone; chain no trust roots configured — chain not validated.
+ TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, client certificate none.
+TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, client certificate none.
+ TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, we presented DC=CPO, C=DE, O=EVerest, CN=SECCCert
+TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, we presented DC=CPO, C=DE, O=EVerest, CN=SECCCert
+--- their car
+2026-12-29 14:26:47.719692 [INFO] iso15118_car:Ev  :: Ev15118: this session presents the Plug&Charge contract for eMAID DEVANC00000001 stored in /home/ahzf/everest/run/26101-sign/store
+2026-12-29 14:27:07.134041 [INFO] iso15118_car:Ev  :: Ev15118: session stopped
+2026-12-29 14:27:09.383932 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) api_sink (signal=15) auth (signal=15) energy_m
+--- store after dc2-stored
+subject=O=Vanaheimr (dev), CN=DEVANC00000001
+serial=A48634B67BEFE1B4
+eMAID DEVANC00000001
+stored key belongs to the certificate
+### arm ac2-install  config ac2-install.yaml  -2 ac  2026-12-29T14:27:13+01:00
+dotnet test exit 0
+--- our station
+ Contract provisioning (inbound, -2): DC=OEM, C=DE, O=EVerest, CN=OEMProvCert, digest OK, signature OK, grammar=xmldsig-standalone; issued DEVANC00000001, signed by DC=CPS, C=DE, O=EVerest, CN=CPS Leaf in the form of the standard.
+Contract provisioning (inbound, -2): DC=OEM, C=DE, O=EVerest, CN=OEMProvCert, digest OK, signature OK, grammar=xmldsig-standalone; issued DEVANC00000001, signed by DC=CPS, C=DE, O=EVerest, CN=CPS Leaf in the form of the standard.
+ Metering receipts (inbound, -2): 1, 1 verified, grammar=xmldsig-standalone.
+Metering receipts (inbound, -2): 1, 1 verified, grammar=xmldsig-standalone.
+  Passed TheirPyEvJosev_AgainstOurSecc_RunsToCompletion [36 s]
+ Plug & Charge (inbound, -2): contract CN=DEVANC00000001, O=Vanaheimr (dev); challenge OK, digest OK, signature OK, grammar=xmldsig-standalone; chain no trust roots configured — chain not validated.
+Plug & Charge (inbound, -2): contract CN=DEVANC00000001, O=Vanaheimr (dev); challenge OK, digest OK, signature OK, grammar=xmldsig-standalone; chain no trust roots configured — chain not validated.
+ TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, client certificate none.
+TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, client certificate none.
+ TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, we presented DC=CPO, C=DE, O=EVerest, CN=SECCCert
+TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, we presented DC=CPO, C=DE, O=EVerest, CN=SECCCert
+--- their car
+2026-12-29 14:27:27.191795 [INFO] iso15118_car:Ev  :: Ev15118: no Plug&Charge contract stored in /home/ahzf/everest/run/26101-sign/store yet; this session uses the configured contract material
+2026-12-29 14:27:28.173511 [INFO] iso15118_car:Ev  :: Ev15118: Plug&Charge contract installed for eMAID DEVANC00000001, stored in /home/ahzf/everest/run/26101-sign/store
+2026-12-29 14:27:52.973300 [INFO] iso15118_car:Ev  :: Ev15118: session stopped
+2026-12-29 14:27:55.290170 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) api_sink (signal=15) connector_1_powerpath (si
+--- store after ac2-install
+subject=O=Vanaheimr (dev), CN=DEVANC00000001
+serial=5D7EF0177C40656F
+eMAID DEVANC00000001
+stored key belongs to the certificate
+### arm dc2-older  config dc2-install.yaml  -2 dc  2026-12-29T14:27:59+01:00
+dotnet test exit 1
+--- our station
+ Contract provisioning (inbound, -2): DC=OEM, C=DE, O=EVerest, CN=OEMProvCert, digest OK, signature OK, grammar=xmldsig-standalone; issued DEVANC00000001, signed by DC=CPS, C=DE, O=EVerest, CN=CPS Leaf in the older form.
+Contract provisioning (inbound, -2): DC=OEM, C=DE, O=EVerest, CN=OEMProvCert, digest OK, signature OK, grammar=xmldsig-standalone; issued DEVANC00000001, signed by DC=CPS, C=DE, O=EVerest, CN=CPS Leaf in the older form.
+  Error Message:
+  Failed TheirPyEvJosev_AgainstOurSecc_RunsToCompletion [11 s]
+ TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, client certificate none.
+TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, client certificate none.
+ TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, we presented DC=CPO, C=DE, O=EVerest, CN=SECCCert
+TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, we presented DC=CPO, C=DE, O=EVerest, CN=SECCCert
+--- their car
+2026-12-29 14:28:12.615346 [INFO] iso15118_car:Ev  :: Ev15118: no Plug&Charge contract stored in /home/ahzf/everest/run/26101-sign/store yet; this session uses the configured contract material
+2026-12-29 14:28:13.312487 [ERRO] iso15118_car:Ev module::ev::ISO15118_evImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: PnC: CertificateInstallationRes signature verification failed
+2026-12-29 14:28:13.312510 [ERRO] iso15118_car:Ev module::ev::ISO15118_evImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: CertificateInstallation: response signature verification failed; stopping the sessio
+2026-12-29 14:28:13.312567 [INFO] iso15118_car:Ev  :: Ev15118: session stopped
+2026-12-29 14:28:16.002541 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) api_sink (signal=15) auth (signal=15) energy_m
+--- store after dc2-older
+empty
+### arm dc2-dev  config dc2-install.yaml  -2 dc  2026-12-29T14:28:20+01:00
+dotnet test exit 1
+--- our station
+ Contract provisioning (inbound, -2): DC=OEM, C=DE, O=EVerest, CN=OEMProvCert, digest OK, signature OK, grammar=xmldsig-standalone; issued DEVANC00000001, signed by our own dev identity in the form of the standard.
+Contract provisioning (inbound, -2): DC=OEM, C=DE, O=EVerest, CN=OEMProvCert, digest OK, signature OK, grammar=xmldsig-standalone; issued DEVANC00000001, signed by our own dev identity in the form of the standard.
+  Error Message:
+  Failed TheirPyEvJosev_AgainstOurSecc_RunsToCompletion [13 s]
+ TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, client certificate none.
+TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, client certificate none.
+ TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, we presented DC=CPO, C=DE, O=EVerest, CN=SECCCert
+TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, we presented DC=CPO, C=DE, O=EVerest, CN=SECCCert
+--- their car
+2026-12-29 14:28:36.024234 [INFO] iso15118_car:Ev  :: Ev15118: no Plug&Charge contract stored in /home/ahzf/everest/run/26101-sign/store yet; this session uses the configured contract material
+2026-12-29 14:28:37.218441 [ERRO] iso15118_car:Ev module::ev::ISO15118_evImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: X509_STORE_CTX_verify (0) self-signed certificate
+2026-12-29 14:28:37.218551 [ERRO] iso15118_car:Ev module::ev::ISO15118_evImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: PnC: SAProvisioningCertificate chain verification failed
+2026-12-29 14:28:37.218581 [ERRO] iso15118_car:Ev module::ev::ISO15118_evImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: CertificateInstallation: response signature verification failed; stopping the sessio
+2026-12-29 14:28:37.218650 [INFO] iso15118_car:Ev  :: Ev15118: session stopped
+2026-12-29 14:28:40.297251 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) api_sink (signal=15) auth (signal=15) energy_m
+--- store after dc2-dev
+empty
+### arm ac2-tariff  config ac2-plain.yaml  -2 ac  2026-12-29T14:28:44+01:00
+dotnet test exit 0
+--- our station
+  Passed TheirPyEvJosev_AgainstOurSecc_RunsToCompletion [36 s]
+ Tariffs: signed with DC=MO, C=DE, O=EVerest, CN=PKI-Ext_CRT_MO_SUB2_VALID, 256-bit EC.
+Tariffs: signed with DC=MO, C=DE, O=EVerest, CN=PKI-Ext_CRT_MO_SUB2_VALID, 256-bit EC.
+--- their car
+2026-12-29 14:29:25.499510 [INFO] iso15118_car:Ev  :: Ev15118: session stopped
+2026-12-29 14:29:28.198049 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) api_sink (signal=15) auth (signal=15) energy_m
+### arm ac20-tariff  config ac20-plain.yaml  -20 ac  2026-12-29T14:29:33+01:00
+dotnet test exit 0
+--- our station
+ Energy transfer service: 1 (AC) — their EV's pick out of our catalogue.
+Energy transfer service: 1 (AC) — their EV's pick out of our catalogue.
+  Passed TheirPyEvJosev_AgainstOurSecc_RunsToCompletion [35 s]
+ Tariffs: signed with CN=Tariff signer P-521 (this run), 521-bit EC.
+Tariffs: signed with CN=Tariff signer P-521 (this run), 521-bit EC.
+--- their car
+2026-12-29 14:29:50.814474 [WARN] iso15118_car:Ev module::ev::ISO15118_evImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: EVSE supports certificate installation service, but this is not implemented in the E
+2026-12-29 14:29:50.906612 [WARN] iso15118_car:Ev module::ev::ISO15118_evImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: No Scheduled parameter set offers the preferred ThreePhase connector; selecting Sing
+2026-12-29 14:30:15.235540 [INFO] iso15118_car:Ev  :: Ev15118: session stopped
+2026-12-29 14:30:17.909016 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: auth (signal=15) energy_manager (signal=15) error_history (sig
+=== ARMS DONE 2026-12-29T14:30:21+01:00

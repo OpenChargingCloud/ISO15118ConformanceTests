@@ -1,0 +1,47 @@
+Test run for /home/ahzf/wsl-artifacts-sign/bin/ISO15118ConformanceTests.Simulation/release/ISO15118ConformanceTests.Simulation.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+/home/ahzf/wsl-artifacts-sign/bin/ISO15118ConformanceTests.Simulation/release/ISO15118ConformanceTests.Simulation.dll
+NUnit Adapter 6.3.1.0: Test execution started
+Running selected tests in /home/ahzf/wsl-artifacts-sign/bin/ISO15118ConformanceTests.Simulation/release/ISO15118ConformanceTests.Simulation.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Explicit run
+SDP: request from [fe80::215:5dff:fe3f:d0c8%2]:56355 — ISO_15118_2, TLS, TCP
+SDP: answered [fe80::215:5dff:fe3f:d0c8%2]:56355 with [fe80::215:5dff:fe3f:d0c8%2]:55000 (TLS, TCP), 28 byte(s).
+TLS (station): presenting DC=CPO, C=DE, O=EVerest, CN=SECCCert (+2 chain certificate(s)), TLS 1.2
+SDP: advertising [fe80::215:5dff:fe3f:d0c8%2]:55000 (TLS) on eth0 — their EV should discover this station rather than be pointed at it.
+Waiting for their EV on [::]:55000 (TLS) ...
+TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, client certificate none.
+TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, we presented DC=CPO, C=DE, O=EVerest, CN=SECCCert
+Contract provisioning (inbound, -2): DC=OEM, C=DE, O=EVerest, CN=OEMProvCert, digest OK, signature OK, grammar=xmldsig-standalone; issued DEVANC00000001, signed by DC=CPS, C=DE, O=EVerest, CN=CPS Leaf in the form of the standard.
+Plug & Charge (inbound, -2): contract CN=DEVANC00000001, O=Vanaheimr (dev); challenge OK, digest OK, signature OK, grammar=xmldsig-standalone; chain no trust roots configured — chain not validated.
+Metering receipts (inbound, -2): 1, 1 verified, grammar=xmldsig-standalone.
+Recorded:
+  /home/ahzf/everest/run/26101-sign/dc2-install/rec/everest-iso15118-2-dc-reverse-tls.ev-to-station.bin
+  /home/ahzf/everest/run/26101-sign/dc2-install/rec/everest-iso15118-2-dc-reverse-tls.station-to-ev.bin
+  /home/ahzf/everest/run/26101-sign/dc2-install/rec/everest-iso15118-2-dc-reverse-tls.frames.log
+  /home/ahzf/everest/run/26101-sign/dc2-install/rec/everest-iso15118-2-dc-reverse-tls.flow.md
+  /home/ahzf/everest/run/26101-sign/dc2-install/rec/everest-iso15118-2-dc-reverse-tls.trace-not-built.txt
+
+  Passed TheirPyEvJosev_AgainstOurSecc_RunsToCompletion [31 s]
+  Standard Output Messages:
+ TLS (station): presenting DC=CPO, C=DE, O=EVerest, CN=SECCCert (+2 chain certificate(s)), TLS 1.2
+ SDP: advertising [fe80::215:5dff:fe3f:d0c8%2]:55000 (TLS) on eth0 — their EV should discover this station rather than be pointed at it.
+ Waiting for their EV on [::]:55000 (TLS) ...
+ TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, client certificate none.
+ TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, we presented DC=CPO, C=DE, O=EVerest, CN=SECCCert
+ Contract provisioning (inbound, -2): DC=OEM, C=DE, O=EVerest, CN=OEMProvCert, digest OK, signature OK, grammar=xmldsig-standalone; issued DEVANC00000001, signed by DC=CPS, C=DE, O=EVerest, CN=CPS Leaf in the form of the standard.
+ Plug & Charge (inbound, -2): contract CN=DEVANC00000001, O=Vanaheimr (dev); challenge OK, digest OK, signature OK, grammar=xmldsig-standalone; chain no trust roots configured — chain not validated.
+ Metering receipts (inbound, -2): 1, 1 verified, grammar=xmldsig-standalone.
+ Recorded:
+   /home/ahzf/everest/run/26101-sign/dc2-install/rec/everest-iso15118-2-dc-reverse-tls.ev-to-station.bin
+   /home/ahzf/everest/run/26101-sign/dc2-install/rec/everest-iso15118-2-dc-reverse-tls.station-to-ev.bin
+   /home/ahzf/everest/run/26101-sign/dc2-install/rec/everest-iso15118-2-dc-reverse-tls.frames.log
+   /home/ahzf/everest/run/26101-sign/dc2-install/rec/everest-iso15118-2-dc-reverse-tls.flow.md
+   /home/ahzf/everest/run/26101-sign/dc2-install/rec/everest-iso15118-2-dc-reverse-tls.trace-not-built.txt
+
+
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 31.9325 Seconds
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
