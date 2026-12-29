@@ -406,11 +406,17 @@ internal static class InteropSession
 
         if (protocol == ProtocolVariant.Iso15118_2)
         {
-            var secc = new Secc2(mode, SequenceTimeout, TimeProvider.System)
-                           {
-                               RequestRenegotiation   = requestRenegotiation,
-                               ContractChainValidator = InteropEnvironment.ContractRootsOrNull(),
-                           };
+            var signer = InteropEnvironment.ProvisioningSignerOrNull();
+
+            var secc = signer is null
+                           ? new Secc2(mode, SequenceTimeout, TimeProvider.System)
+                           : new ProvisioningSecc2(mode, SequenceTimeout, TimeProvider.System, signer,
+                                                   InteropEnvironment.SignsOlderForm());
+
+            secc.OfferCertificateService = signer is not null;
+            secc.RequestRenegotiation    = requestRenegotiation;
+            secc.ContractChainValidator  = InteropEnvironment.ContractRootsOrNull();
+            secc.TariffSignKey           = InteropEnvironment.TariffSignKeyOrNull();
 
             // `Secc2` verifies a Contract session's signed AuthorizationReq and every signed
             // MeteringReceiptReq, and until 2026-08-15 this branch reported neither — so a reverse `-2`
@@ -458,6 +464,7 @@ internal static class InteropSession
         // Same knob as the `-2` branch above, for the same reason: without it an inbound contract
         // signature is checked against the leaf the car presented and nobody asks who issued it.
         secc20.ContractChainValidator   = InteropEnvironment.ContractRootsOrNull();
+        secc20.TariffSignKey            = InteropEnvironment.TariffSignKeyOrNull();
 
         // Zero is "no ServiceSelectionReq ever arrived", not service 0 — the state machine's own sentinel,
         // and the CLI reads it the same way. Reported as null so a session that stopped before selection is

@@ -7,8 +7,10 @@ Back to the [interop matrix](../../README.md).
 ---
 
 > **On `Evse15118D20`, 2026.10.1 (2026-12-29):** the update is relayed to the backend like an installation,
-> so the empty handler is gone. Without a backend the station never answers. An update with our MO backend
-> behind it has not been run ([run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md)).
+> so the empty handler is gone. Without a backend the station never answers
+> ([run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md)).
+> With our MO backend behind it the update completes: the station offers parameter set 2, relays both messages
+> unchanged, and our car opens the renewed contract's key ([run](../interop-runs/2026-12-29-everest-2026.10.1-station-signatures/notes.md)).
 
 **On the wire 2026-08-16, and the gate turned out to be ours.** Their station's certificate service
 advertises **parameter-set-ID 1 only** — `Update` is an explicit `TODO` — so a conformant car, which pairs

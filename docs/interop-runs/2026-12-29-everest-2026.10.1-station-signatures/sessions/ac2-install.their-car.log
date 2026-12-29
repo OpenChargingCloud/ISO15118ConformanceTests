@@ -1,0 +1,36 @@
+2026-12-29 14:27:19.812658 [INFO] evse_security:E  :: Module evse_security initialized [2121ms]
+2026-12-29 14:27:19.826943 [INFO] iso15118_car:Ev  :: Module iso15118_car initialized [2138ms]
+2026-12-29 14:27:20.026586 [INFO] iso15118_car:Ev  :: Ev15118: using the EVCC MAC of interface eth0
+2026-12-29 14:27:20.075348 [INFO] iso15118_car:Ev  :: Ev15118: set_dc_params
+2026-12-29 14:27:20.078194 [INFO] evse_security:E  :: Requesting certificate file: [V2G] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/v2g/V2G_ROOT_CA.pem"
+2026-12-29 14:27:20.127527 [INFO] evse_security:E  :: Requesting certificate file: [MO] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/mo/MO_ROOT_CA.pem"
+2026-12-29 14:27:20.211556 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G
+2026-12-29 14:27:20.214375 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-12-29 14:27:20.214727 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/SECC_LEAF.pem"]
+2026-12-29 14:27:20.343572 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G20
+2026-12-29 14:27:20.344704 [WARN] evse_security:E evse_security::GetCertificateFullInfoResult evse_security::EvseSecurity::get_full_leaf_certificate_info_internal(const evse_security::CertificateQueryParams&) :: Could not find valid certificate
+2026-12-29 14:27:20.387413 [WARN] iso15118_charge std::vector<iso15118::config::ChainConfig> module::charger::map_valid_chains(const types::evse_security::GetCertificateFullInfoResult&) :: get_all_valid_certificates_info returned non-Accepted status: NotFoundValid
+2026-12-29 14:27:20.391356 [INFO] evse_security:E  :: Requesting certificate file: [V2G] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/v2g/V2G_ROOT_CA.pem"
+2026-12-29 14:27:20.435824 [INFO] evse_security:E  :: Requesting certificate file: [MO] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/mo/MO_ROOT_CA.pem"
+2026-12-29 14:27:20.519859 [INFO] evse_security:E  :: Requesting certificate file: [V2G] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/v2g/V2G_ROOT_CA.pem"
+2026-12-29 14:27:20.564997 [INFO] evse_security:E  :: Requesting certificate file: [MO] file:"/home/ahzf/everest/dist-26101/etc/everest/certs/ca/mo/MO_ROOT_CA.pem"
+2026-12-29 14:27:20.614937 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G
+2026-12-29 14:27:20.616426 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem"]
+2026-12-29 14:27:20.616732 [INFO] evse_security:E  :: Found valid leaf: ["/home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/SECC_LEAF.pem"]
+2026-12-29 14:27:20.758938 [INFO] evse_security:E  :: Requesting leaf certificate info: V2G20
+2026-12-29 14:27:20.759962 [WARN] evse_security:E evse_security::GetCertificateFullInfoResult evse_security::EvseSecurity::get_full_leaf_certificate_info_internal(const evse_security::CertificateQueryParams&) :: Could not find valid certificate
+2026-12-29 14:27:20.767150 [WARN] iso15118_charge std::vector<iso15118::config::ChainConfig> module::charger::map_valid_chains(const types::evse_security::GetCertificateFullInfoResult&) :: get_all_valid_certificates_info returned non-Accepted status: NotFoundValid
+2026-12-29 14:27:27.191210 [INFO] iso15118_car:Ev  :: Ev15118: start_charging requested (DepartureTime 86400 s, EAmount 0 kWh)
+2026-12-29 14:27:27.191795 [INFO] iso15118_car:Ev  :: Ev15118: no Plug&Charge contract stored in /home/ahzf/everest/run/26101-sign/store yet; this session uses the configured contract material
+2026-12-29 14:27:27.204282 [INFO] iso15118_car:Ev  :: Ev15118: connected to SECC
+2026-12-29 14:27:27.485958 [INFO] iso15118_car:Ev  :: Ev15118: selected protocol ISO15118-2-2013
+2026-12-29 14:27:27.486123 [INFO] iso15118_car:Ev  :: EV switched to the ISO15118-2-2013 engine
+2026-12-29 14:27:27.609394 [INFO] iso15118_car:Ev  :: Ev15118: EVSE id DE*ABC*E1
+2026-12-29 14:27:27.609513 [INFO] iso15118_car:Ev  :: ISO 15118-2 session established, EVSEID DE*ABC*E1
+2026-12-29 14:27:28.173511 [INFO] iso15118_car:Ev  :: Ev15118: Plug&Charge contract installed for eMAID DEVANC00000001, stored in /home/ahzf/everest/run/26101-sign/store
+2026-12-29 14:27:52.973300 [INFO] iso15118_car:Ev  :: Ev15118: session stopped
+2026-12-29 14:27:55.283329 [INFO] manager          :: SIGTERM of child: evse_security (pid: 1549617) succeeded.
+2026-12-29 14:27:55.283695 [INFO] manager          :: SIGTERM of child: iso15118_car (pid: 1549619) succeeded.
+2026-12-29 14:27:55.286288 [INFO] manager          :: Module evse_security (pid 1549617) shutdown [5ms] with status: signal=15
+2026-12-29 14:27:55.286574 [INFO] manager          :: Module iso15118_car (pid 1549619) shutdown [6ms] with status: signal=15
+2026-12-29 14:27:55.290170 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) api_sink (signal=15) connector_1_powerpath (signal=15) energy_manager (signal=15) error_history (signal=15) ev_manager (signal=15) evse_security (signal=15) token_validator (signal=15) iso15118_car (signal=15) token_provider (signal=15) slac (signal=15) iso15118_charger (signal=15) evse_manager (signal=15) grid_connection_point (signal=15) auth (signal=15)

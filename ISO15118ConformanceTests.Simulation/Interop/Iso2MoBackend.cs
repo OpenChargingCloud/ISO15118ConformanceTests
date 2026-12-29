@@ -26,8 +26,8 @@ namespace ISO15118ConformanceTests.Simulation.Interop;
 
 /// <summary>
 /// Stands in as the <b>mobility operator / certificate provisioning backend</b> behind a charging
-/// station: takes the EXI of an ISO 15118-2 <c>CertificateInstallationReq</c>, issues a contract, and
-/// hands back the EXI of the signed <c>CertificateInstallationRes</c>.
+/// station: takes the EXI of an ISO 15118-2 <c>CertificateInstallationReq</c> or <c>CertificateUpdateReq</c>,
+/// issues a contract, and hands back the EXI of the signed response.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -114,10 +114,14 @@ internal static class Iso2MoBackend
 
         var request = (V2G_Message) Iso2Codec.DecodeAny(requestExi, out _);
 
-        if (request.Body.BodyElement is not CertificateInstallationReqType install)
-            throw new InvalidOperationException(
-                $"the station forwarded a {request.Body.BodyElement?.GetType().Name ?? "(null)"}, " +
-                 "not a CertificateInstallationReq.");
+        var parameterSet = request.Body.BodyElement switch
+        {
+            CertificateInstallationReqType => Secc2.CertificateInstallationParameterSetId,
+            CertificateUpdateReqType       => Secc2.CertificateUpdateParameterSetId,
+            var other                      => throw new InvalidOperationException(
+                                                  $"the station forwarded a {other?.GetType().Name ?? "(null)"}, " +
+                                                   "neither a CertificateInstallationReq nor a CertificateUpdateReq."),
+        };
 
         // The session id is the station's, and the answer has to carry it back. FixedSessionId is the
         // recording seam; here it is what makes an out-of-band issuer speak inside somebody else's
@@ -133,7 +137,7 @@ internal static class Iso2MoBackend
         V2G_Message Wrap(BodyBaseType body) =>
             new(new MessageHeaderType(sessionId, Notification: null, Signature: null), new BodyType(body));
 
-        // Three messages to reach the phase in which a CertificateInstallationReq is expected. They are
+        // Three messages to reach the phase in which a provisioning request is expected. They are
         // synthesized rather than replayed: their station already ran this part of the session with the
         // real car, and this station exists only to issue the contract.
         secc.Handle(Wrap(new SessionSetupReqType(new Byte[] { 1 })));
@@ -143,8 +147,7 @@ internal static class Iso2MoBackend
                              new SelectedServiceListType(new[]
                              {
                                  new SelectedServiceType(1, null),
-                                 new SelectedServiceType(Secc2.CertificateServiceId,
-                                                         Secc2.CertificateInstallationParameterSetId),
+                                 new SelectedServiceType(Secc2.CertificateServiceId, parameterSet),
                              }))));
 
         // The request goes in **as it arrived**, header and all. Re-wrapping it in a fresh header — which
@@ -153,17 +156,21 @@ internal static class Iso2MoBackend
         // because FixedSessionId above was taken from this very header.
         var response = secc.Handle(request);
 
-        if (response.Body.BodyElement is not CertificateInstallationResType issued)
-            throw new InvalidOperationException(
-                $"our own station answered a {response.Body.BodyElement?.GetType().Name ?? "(null)"}.");
+        var emaid = response.Body.BodyElement switch
+        {
+            CertificateInstallationResType installed => installed.EMAID.Value,
+            CertificateUpdateResType       updated   => updated.EMAID.Value,
+            var other                                => throw new InvalidOperationException(
+                                                            $"our own station answered a {other?.GetType().Name ?? "(null)"}."),
+        };
 
         var buffer = new Byte[8192];
         if (!Iso2Codec.TryEncode(response, buffer, out var length))
-            throw new InvalidOperationException("the CertificateInstallationRes did not encode.");
+            throw new InvalidOperationException("the provisioning response did not encode.");
 
         var verdict = secc.CertInstall;
         var description =
-            $"issued {issued.EMAID.Value} to {verdict?.ReceiverSubject ?? "?"}; " +
+            $"{(verdict?.IsUpdate == true ? "renewed" : "issued")} {emaid} to {verdict?.ReceiverSubject ?? "?"}; " +
             $"the car's own signature {(verdict?.SignatureOk == true ? "verified" : "did NOT verify")}, " +
             $"answer wrapped for its key: {(verdict?.EncryptedForReceiver == true ? "yes" : "NO")}; " +
             $"{length} EXI bytes back";

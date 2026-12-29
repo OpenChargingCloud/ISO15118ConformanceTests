@@ -1,0 +1,9 @@
+install-d20  Req  backend 800  wire 800 (header says 800)  identical True
+install-d20  Res  backend 1446  wire 1446 (header says 1446)  identical True
+            PaymentServiceSelectionReq 80980207bd3a9142efed51d130001200400110
+update-d20   Req  backend 2202  wire 2202 (header says 2202)  identical True
+update-d20   Res  backend 1450  wire 1450 (header says 1450)  identical True
+            PaymentServiceSelectionReq 80980216ba54d622a6dbc91130001200400210
+install-v2g  Req  backend 800  wire 800 (header says 800)  identical True
+install-v2g  Res  backend 1445  wire 1446 (header says 1446)  identical False; wire has +1 bytes, extra 06
+            PaymentServiceSelectionReq 8098022b0c4d8339c05b2c5130001200400110
