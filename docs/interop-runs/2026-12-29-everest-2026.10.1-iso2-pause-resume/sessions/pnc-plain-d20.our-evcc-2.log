@@ -1,0 +1,43 @@
+Test run for /home/ahzf/wsl-artifacts-pause/bin/ISO15118ConformanceTests.Simulation/release/ISO15118ConformanceTests.Simulation.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+/home/ahzf/wsl-artifacts-pause/bin/ISO15118ConformanceTests.Simulation/release/ISO15118ConformanceTests.Simulation.dll
+NUnit Adapter 6.3.1.0: Test execution started
+Running selected tests in /home/ahzf/wsl-artifacts-pause/bin/ISO15118ConformanceTests.Simulation/release/ISO15118ConformanceTests.Simulation.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Explicit run
+Connecting to their SECC at [fe80::215:5dff:fe3f:d0c8%2]:50000 ...
+WARNING: set for this run and read by nothing — V2G_INTEROP_CONTRACT_PASS, V2G_INTEROP_TLS_TRUST. Whatever they were meant to change did not change, so do not write the run up as though they had. Either the fixture does not pass them on, or the name is misspelled.
+[-2] SessionSetupReq: id 0952100940DE4E46
+[-2] PaymentServiceSelectionReq: ExternalPayment
+[-2] SessionSetupRes: OK_OldSessionJoined, id 0952100940DE4E46
+[-2] ServiceDiscoveryRes: OK, payment [ExternalPayment], energy [DC_extended]
+Recorded:
+  /home/ahzf/everest/run/26101-pause/pnc-plain-d20/rec-2/everest-iso15118-2-dc-forward.ev-to-station.bin
+  /home/ahzf/everest/run/26101-pause/pnc-plain-d20/rec-2/everest-iso15118-2-dc-forward.station-to-ev.bin
+  /home/ahzf/everest/run/26101-pause/pnc-plain-d20/rec-2/everest-iso15118-2-dc-forward.frames.log
+  /home/ahzf/everest/run/26101-pause/pnc-plain-d20/rec-2/everest-iso15118-2-dc-forward.flow.md
+  /home/ahzf/everest/run/26101-pause/pnc-plain-d20/rec-2/everest-iso15118-2-dc-forward.trace.json
+  Failed OurEvcc_AgainstTheirEvseV2G_RunsToCompletion [1 m 1 s]
+  Error Message:
+   cloud.charging.open.protocols.ISO15118.Session.SessionAborted : Authorization: the station kept answering 'Ongoing' for 60 s (limit 60 s); the session ends here.
+  Stack Trace:
+--- End of stack trace from previous location ---
+1)    at cloud.charging.open.protocols.ISO15118.Timing.OngoingGuard.Tick() in /home/ahzf/i15118-pause/libs/EVSimulatorApp/libs/WWCP_ISO15118/WWCP_ISO15118_Session/Timing/OngoingGuard.cs:line 69
+--- End of stack trace from previous location ---
+  Standard Output Messages:
+ Connecting to their SECC at [fe80::215:5dff:fe3f:d0c8%2]:50000 ...
+ WARNING: set for this run and read by nothing — V2G_INTEROP_CONTRACT_PASS, V2G_INTEROP_TLS_TRUST. Whatever they were meant to change did not change, so do not write the run up as though they had. Either the fixture does not pass them on, or the name is misspelled.
+ [-2] SessionSetupReq: id 0952100940DE4E46
+ [-2] PaymentServiceSelectionReq: ExternalPayment
+ [-2] SessionSetupRes: OK_OldSessionJoined, id 0952100940DE4E46
+ [-2] ServiceDiscoveryRes: OK, payment [ExternalPayment], energy [DC_extended]
+ Recorded:
+   /home/ahzf/everest/run/26101-pause/pnc-plain-d20/rec-2/everest-iso15118-2-dc-forward.ev-to-station.bin
+   /home/ahzf/everest/run/26101-pause/pnc-plain-d20/rec-2/everest-iso15118-2-dc-forward.station-to-ev.bin
+   /home/ahzf/everest/run/26101-pause/pnc-plain-d20/rec-2/everest-iso15118-2-dc-forward.frames.log
+   /home/ahzf/everest/run/26101-pause/pnc-plain-d20/rec-2/everest-iso15118-2-dc-forward.flow.md
+   /home/ahzf/everest/run/26101-pause/pnc-plain-d20/rec-2/everest-iso15118-2-dc-forward.trace.json
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+ Total time: 1.0775 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

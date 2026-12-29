@@ -108,6 +108,15 @@ internal sealed class InteropRecording
         => tap = new RecordingStream(inner);
 
 
+    /// <summary>What an ISO 15118-2 session said about itself, read off the recorded frames, for
+    /// comparing a resumed session with the paused one. Empty before <see cref="Tap"/>.</summary>
+    public IReadOnlyList<String> Iso2Facts(Boolean weAreTheEvcc)
+        => tap is null
+               ? []
+               : Iso2SessionFacts.Of(SplitAsFarAsPossible(weAreTheEvcc ? tap.Sent     : tap.Received).Frames,
+                                     SplitAsFarAsPossible(weAreTheEvcc ? tap.Received : tap.Sent).Frames);
+
+
     /// <param name="weAreTheEvcc">Which end of the wire this process was. It decides nothing about the
     /// recording and everything about the labels: a trace's "requests" are the EV's frames whether we
     /// sent them or received them, and a capture filed under the wrong direction is worse than none.</param>

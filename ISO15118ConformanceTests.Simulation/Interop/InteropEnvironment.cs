@@ -788,6 +788,48 @@ internal static class InteropEnvironment
         => Read("V2G_INTEROP_RENEGOTIATE") == "1";
 
 
+    /// <summary>
+    /// <c>V2G_INTEROP_PAUSE=1</c>, ISO 15118-2 only. Forward: our car ends with <c>SessionStopReq(Pause)</c>
+    /// and prints the session id a later run resumes with. Reverse: this run expects <i>their</i> car to
+    /// pause, and our station then takes a second connection and offers to rejoin. <c>forget</c> instead of
+    /// <c>1</c> is the control for that: our station takes the second connection and no longer knows the
+    /// session, so the car has to live with a new one (<c>[V2G2-756]</c>).
+    /// </summary>
+    public static Boolean Pause()
+        => Read("V2G_INTEROP_PAUSE") is "1" or "forget";
+
+    /// <summary>The <c>forget</c> half of <see cref="Pause"/>.</summary>
+    public static Boolean ForgetPaused()
+        => Read("V2G_INTEROP_PAUSE") == "forget";
+
+
+    /// <summary>
+    /// <c>V2G_INTEROP_RESUME=&lt;16 hex digits&gt;[,&lt;Wh already charged&gt;]</c>, ISO 15118-2 only: our car
+    /// opens with this session id instead of zero (<c>[V2G2-740]</c>), and asks for that much less energy
+    /// (<c>[V2G2-743]</c>). Null opens a new session.
+    /// </summary>
+    public static (Byte[] SessionId, Double AlreadyChargedWh)? Resume()
+    {
+
+        var raw = Read("V2G_INTEROP_RESUME");
+        if (String.IsNullOrWhiteSpace(raw))
+            return null;
+
+        var parts = raw.Split(',');
+        var hex   = parts[0].Trim();
+        var wh    = 0d;
+
+        // Refused rather than ignored: a resume that quietly became a new session completes just as well.
+        if (hex.Length != 16 || !hex.All(Uri.IsHexDigit) || parts.Length > 2 ||
+            (parts.Length == 2 && !Double.TryParse(parts[1], System.Globalization.CultureInfo.InvariantCulture, out wh)))
+            throw new ArgumentException($"V2G_INTEROP_RESUME is '{raw}'; expected 16 hex digits, optionally "
+                                      + "followed by a comma and the watt-hours already charged.");
+
+        return (Convert.FromHexString(hex), wh);
+
+    }
+
+
     /// <summary>-2 DC only: renegotiate the way our car did until 2026-08-15 — straight from the new
     /// <c>ChargeParameterDiscovery</c> to <c>PowerDelivery(Start)</c>, skipping <c>CableCheck</c> and
     /// <c>PreCharge</c>. <c>V2G_INTEROP_RENEG_SKIP_ISOLATION=1</c>.</summary>

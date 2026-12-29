@@ -30,6 +30,9 @@
 > Still live there: the outgoing half of `metering-chain`. `renegotiation-supply` is repaired except for a
 > race. **One new finding**, the fifty-first: `d20-iso2-contactor-before-session`. The table above counts
 > 2026.10.0 and does not include it. [run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md).
+>
+> **Seen the same day, not drafted:** two defects of `EvseV2G` with paused sessions. `main` removed the module on
+> 2026-12-02, so they concern the release lines only. [run](../interop-runs/2026-12-29-everest-2026.10.1-iso2-pause-resume/notes.md#two-defects-in-evsev2g).
 
 > **EVerest re-swept 2026-11-04 — ten of these are obsolete.** Every EVerest report was re-read
 > against `everest-core` `main` (`5d83027`): ten are **fixed upstream and must not be sent**, two are

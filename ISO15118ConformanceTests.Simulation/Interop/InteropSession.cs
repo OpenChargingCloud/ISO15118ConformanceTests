@@ -25,6 +25,8 @@ using cloud.charging.open.protocols.ISO15118.StateMachines.Iso2;
 using cloud.charging.open.protocols.ISO15118.StateMachines.Iso20;
 using cloud.charging.open.protocols.ISO15118.Timing;
 
+using ChargingSession = cloud.charging.open.protocols.ISO15118_2.Generated.ChargingSession;
+
 namespace ISO15118ConformanceTests.Simulation.Interop;
 
 /// <summary>
@@ -79,7 +81,11 @@ internal static class InteropSession
                                      // the fixed three iterations. Null on every run that configured none,
                                      // which is every recorded one.
                                      ChargeStop? BatteryStop = null,
-                                     Double? DeliveredWh = null);
+                                     Double? DeliveredWh = null,
+                                     // -2 only: what SessionSetupRes said, and the id the session ran under.
+                                     // A refused resume completes as an ordinary new session.
+                                     String? SessionSetupCode = null,
+                                     String? SessionId = null);
 
 
     /// <summary>
@@ -130,6 +136,8 @@ internal static class InteropSession
     /// <param name="PlugAndChargeIso2">The `-2` twin of <paramref name="PlugAndCharge"/>: what
     /// <c>Secc2</c> made of a signed <c>AuthorizationReq</c> — challenge echo, reference digest, ECDSA
     /// signature, the <c>SignedInfo</c> grammar it verified under, and how the contract chain fared.</param>
+    /// <param name="Paused">-2 only: the car ended with <c>SessionStopReq(Pause)</c>, so
+    /// <paramref name="SessionId"/> is what it may come back with.</param>
     /// <param name="MeteringReceipts">One verdict per signed `-2` <c>MeteringReceiptReq</c>. A PnC car
     /// owes these (<c>[V2G2-903]</c>) and our station verifies each; an empty list in a Contract session
     /// means none arrived, which is a different statement from "they did not verify".</param>
@@ -137,7 +145,9 @@ internal static class InteropSession
                                      PnCAuthResult? PlugAndCharge = null, String? SequenceErrorAt = null,
                                      Boolean? EvControlModeIsDynamic = null,
                                      Iso2PnCResult? PlugAndChargeIso2 = null,
-                                     IReadOnlyList<Iso2ReceiptResult>? MeteringReceipts = null);
+                                     IReadOnlyList<Iso2ReceiptResult>? MeteringReceipts = null,
+                                     Boolean Paused = false,
+                                     Byte[]? SessionId = null);
 
 
     /// <param name="preferDynamic">-20 only: drive the session in Dynamic control mode (ControlMode = 2)
@@ -187,6 +197,10 @@ internal static class InteropSession
     /// <c>EVSEProcessing = Ongoing</c>, overriding the 60 s default. Set by
     /// <c>V2G_INTEROP_ONGOING=&lt;seconds&gt;</c>, and needed to reach a station's own timer at all —
     /// see <see cref="InteropEnvironment.OngoingTimeout"/> for the three that are longer than 60 s.</param>
+    /// <param name="pause">-2 only: end with <c>SessionStopReq(Pause)</c>. <c>V2G_INTEROP_PAUSE=1</c>.</param>
+    /// <param name="resume">-2 only: rejoin this paused session. <c>V2G_INTEROP_RESUME</c>. A -20 resume
+    /// also needs the station binding and the selected service, which these two knobs do not carry, so
+    /// both are refused there; the EVCC program has <c>--pause-resume</c> for it.</param>
     public static async Task<EvccOutcome> RunEvccAsync(Stream stream, ProtocolVariant protocol, PowerMode mode,
                                                        CancellationToken ct, Boolean preferDynamic = false,
                                                        PncEvccOptions? pnc = null, Boolean mcs = false,
@@ -196,7 +210,9 @@ internal static class InteropSession
                                                        IReadOnlyList<UInt16>? supportedServiceIds = null,
                                                        Iso2CertInstallOptions? certificateProvisioning = null,
                                                        Boolean renegotiate = false,
-                                                       TimeSpan? ongoingTimeout = null)
+                                                       TimeSpan? ongoingTimeout = null,
+                                                       Boolean pause = false,
+                                                       (Byte[] SessionId, Double AlreadyChargedWh)? resume = null)
     {
 
         if (mcs)
@@ -261,6 +277,10 @@ internal static class InteropSession
                                // with raw Python. Wired 2026-08-15.
                                SendSessionId      = sendSessionId,
 
+                               StopMode           = pause ? ChargingSession.Pause : ChargingSession.Terminate,
+                               ResumeSessionId    = resume?.SessionId,
+                               AlreadyChargedWh   = resume?.AlreadyChargedWh ?? 0,
+
                                // A charge loop that ends when the car is done rather than after three
                                // iterations, and a real interval between them. Both null unless a run asks:
                                // every recorded interop session was taken at three iterations, 50 ms apart,
@@ -312,8 +332,14 @@ internal static class InteropSession
                                    Provisioning:   provisioning,
                                    Renegotiations: evcc.Renegotiations,
                                    BatteryStop:    evcc.BatteryStop,
-                                   DeliveredWh:    evcc.Battery?.DeliveredWh);
+                                   DeliveredWh:    evcc.Battery?.DeliveredWh,
+                                   SessionSetupCode: evcc.SessionSetupCode.ToString(),
+                                   SessionId:      Convert.ToHexString(evcc.SessionId));
         }
+
+        if (pause || resume is not null)
+            throw new ArgumentException("Pause and resume were asked of an ISO 15118-20 session; these two "
+                                      + "knobs drive the -2 car only.", pause ? nameof(pause) : nameof(resume));
 
         Evcc20Base evcc20 = (mode, mcs) switch
         {
@@ -394,11 +420,13 @@ internal static class InteropSession
     /// artifacts — so the one live renegotiation session this project has against a foreign EV is a pair
     /// of console logs. This is the knob that makes such a run recordable.
     /// </para></param>
+    /// <param name="resumeSessionId">-2 only: the paused session our station offers to rejoin.</param>
     public static async Task<SeccOutcome> RunSeccAsync(Stream stream, ProtocolVariant protocol, PowerMode mode,
                                                        CancellationToken ct, Boolean preferDynamic = false,
                                                        Boolean offerPlugAndCharge = true, Boolean mcs = false,
                                                        Action<SeccOutcome>? observed = null,
-                                                       Boolean requestRenegotiation = false)
+                                                       Boolean requestRenegotiation = false,
+                                                       Byte[]? resumeSessionId = null)
     {
 
         if (mcs)
@@ -415,6 +443,7 @@ internal static class InteropSession
 
             secc.OfferCertificateService = signer is not null;
             secc.RequestRenegotiation    = requestRenegotiation;
+            secc.ResumeSessionId         = resumeSessionId;
             secc.ContractChainValidator  = InteropEnvironment.ContractRootsOrNull();
             secc.TariffSignKey           = InteropEnvironment.TariffSignKeyOrNull();
 
@@ -428,7 +457,9 @@ internal static class InteropSession
                                              PlugAndChargeIso2: secc.PnCAuth,
                                              MeteringReceipts:  secc.MeteringReceipts.Count > 0
                                                                     ? secc.MeteringReceipts
-                                                                    : null);
+                                                                    : null,
+                                             Paused:            secc.Paused,
+                                             SessionId:         secc.SessionId);
             try
             {
                 await secc.RunAsync(stream, ct);

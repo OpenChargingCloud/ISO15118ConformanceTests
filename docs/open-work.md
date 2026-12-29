@@ -81,7 +81,11 @@ the first time on 2026-12-29, against 2026.10.1: AC, DC, TLS 1.2 and Plug & Char
 - ~~**Certificate installation and update with our MO backend** behind this module.~~ **Done the same day**, both
   relayed byte for byte ([run](interop-runs/2026-12-29-everest-2026.10.1-station-signatures/notes.md)). Left of it: the `-20` installation, which the
   module relays too. Our backend answers `-2` only.
-- **Pause and resume in `-2`**, untried against either module.
+- ~~**Pause and resume in `-2`**, untried against either module.~~ **Done the same day**, both directions, 32 arms
+  ([run](interop-runs/2026-12-29-everest-2026.10.1-iso2-pause-resume/notes.md)). This module resumes with EIM and with Plug & Charge. `EvseV2G` never
+  authorizes a resumed Plug & Charge session, and a contract car that pauses and leaves locks out the next EIM car;
+  `main` has removed that module, so both concern the release lines only and no report was drafted. What it found in
+  us is in *Ours to fix*.
 - **AC_DER:** no session layer on our side. What one would take is in
   [`ac-der-scoping.md`](ac-der-scoping.md); its second step needs a decision first.
 - **DIN 70121:** the module offers it, our stack has no session layer for it, and none is planned here.
@@ -455,6 +459,12 @@ backlog is that half of it turns out not to have been work.
 
 ## Ours to fix
 
+- **On a `-2` resume our station offers too much, and our car looks too little.** Found 2026-12-29 against EVerest
+  ([run](interop-runs/2026-12-29-everest-2026.10.1-iso2-pause-resume/notes.md#three-gaps-of-ours)). No session failed on the first two.
+  - `Secc2` offers `Contract` and `ExternalPayment` again. `[V2G2-741]` allows only the option chosen before.
+  - `Secc2` offers the schedule for its full 3600 s again. The same clause wants it shortened by the time that has
+    passed.
+  - `Evcc2` without a contract selects `ExternalPayment` even where the station offers only `Contract`.
 - ~~**Our DC car discharges past empty, and counts what it never had.**~~ **Fixed 2026-11-28, two of
   three; the third was not ours.** Found the same day against EVerest's exporting station: a pack
   starting at 50 % of 60 kWh ended at `0.0 %`, `-38.86 kWh delivered`
