@@ -75,6 +75,14 @@ lines above replace it for Compose v2 + a current Debian.)
 > rather than renaming the clone — `docker tag josev-src-evcc:latest iso15118-evcc:latest` — since the
 > run notes name the checkout by its commit and not by its path.
 
+> **Either image holds both programs.** Their EVCC is in the SECC image as well
+> (`--entrypoint /venv/bin/python … -c "from iso15118.evcc.main import run; run()"`), so one build is enough.
+
+> **Their test PKI runs out.** The SECC leaf lives two months and the CPS leaf three. When a run fails in the
+> handshake or on `CertExpiredError`, make it anew; `setup.sh` of
+> [the 2026-12-29 run](../../docs/interop-runs/2026-12-29-josev-station-signatures/scripts/setup.sh) does so in
+> a copy and leaves the clone alone.
+
 > **One PKI serves both protocols, and that is theirs, not ours.** Every certificate path in Josev
 > resolves under `iso15118_2/certs/` whatever the session is, hard-coded, with their own *"TODO: Make
 > filepath flexible"* above it (`iso15118/shared/security.py:1445`). `create_certs.sh -v iso-20` writes a
@@ -122,6 +130,7 @@ matching write-up under `docs/interop-runs/2026-07-22-*/`):
 | `reverse-certinstall-sdp.sh` / `certinstall-probe.py` | -20 CertificateInstallation (contract provisioning) |
 | `live-evcc-pause-resume.sh` | Pause → reconnect → `OK_OldSessionJoined` resume, forward |
 | `reverse-renegotiate-sdp.sh` / `live-evcc-renegotiate.sh` | Renegotiation (-2 both ways, -20 to Josev's limit) |
+| [`2026-12-29-josev-station-signatures`](../../docs/interop-runs/2026-12-29-josev-station-signatures/notes.md) | what our station signs, checked by their code: -2 CertificateInstallation and tariffs, -20 price schedule |
 | `reverse-tariff-sdp.sh` / `live-evcc-tariff.sh` / `live-evcc-tariff-verify.sh` | Signed tariffs: our signed -2/-20 offers consumed by Josev; our EVCC verifying Josev's real MO-Sub-CA2-signed SalesTariff |
 
 ## Running

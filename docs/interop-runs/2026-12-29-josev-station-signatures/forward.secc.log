@@ -1,0 +1,196 @@
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (112): SECC settings:
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): NETWORK_INTERFACE             : eth0
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): LOG_LEVEL                     : INFO
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): SECC_ENFORCE_TLS              : False
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): FREE_CHARGING_SERVICE         : False
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): FREE_CERT_INSTALL_SERVICE     : True
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): USE_CPO_BACKEND               : False
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): ALLOW_CERT_INSTALL_SERVICE    : True
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): PROTOCOLS                     : ['DIN_SPEC_70121', 'ISO_15118_2', 'ISO_15118_20_AC', 'ISO_15118_20_DC']
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): AUTH_MODES                    : ['EIM', 'PNC']
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): STANDBY_ALLOWED               : False
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): PKI_PATH                      : /venv/lib/python3.10/site-packages/iso15118/shared/pki/
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): MESSAGE_LOG_JSON              : True
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): MESSAGE_LOG_EXI               : False
+INFO    2026-12-29 03:17:47,012 - iso15118.secc.secc_settings (114): ENABLE_TLS_1_3                : False
+INFO    2026-12-29 03:17:52,632 - iso15118.shared.exi_codec (177): EXI Codec version: 1.55
+INFO    2026-12-29 03:17:52,632 - iso15118.secc (31): Starting 15118 version: 0.31.2
+INFO    2026-12-29 03:17:52,632 - iso15118.secc.comm_session_handler (235): Communication session handler started
+INFO    2026-12-29 03:17:52,632 - iso15118.secc.transport.udp_server (137): UDP server socket ready
+INFO    2026-12-29 03:17:52,633 - iso15118.secc.transport.udp_server (123): UDP server started at address FF02::1%eth0 and port 15118
+INFO    2026-12-29 03:17:54,301 - iso15118.secc.comm_session_handler (437): SDPRequest received: [Security: NO_TLS, Protocol: TCP]
+INFO    2026-12-29 03:17:54,307 - iso15118.secc.transport.tcp_server (134): TCP server started at address fe80::215:5dff:fe3f:d0c8%eth0 and port 50005
+INFO    2026-12-29 03:17:54,317 - iso15118.secc.comm_session_handler (464): Sending SDPResponse: [ IP address: fe80::215:5dff:fe3f:d0c8, Port: 50005 , Security: NO_TLS , Transport: TCP ]
+INFO    2026-12-29 03:17:54,401 - iso15118.secc.transport.udp_server (201): UDP server has been paused.
+INFO    2026-12-29 03:17:54,401 - iso15118.secc.comm_session_handler (284): TCP client connected, client address is ('fe80::215:5dff:fe3f:d0c8', 49004, 0, 2).
+INFO    2026-12-29 03:17:54,420 - iso15118.shared.comm_session (344): Starting a new communication session
+INFO    2026-12-29 03:17:54,420 - iso15118.shared.states (139): Entered state SupportedAppProtocol
+INFO    2026-12-29 03:17:54,733 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2010:AppProtocol): {"supportedAppProtocolReq":{"AppProtocol":[{"ProtocolNamespace":"urn:iso:15118:2:2013:MsgDef","VersionNumberMajor":2,"VersionNumberMinor":0,"SchemaID":1,"Priority":1}]}}
+INFO    2026-12-29 03:17:54,733 - iso15118.shared.comm_session (235): supportedAppProtocolReq received
+INFO    2026-12-29 03:17:54,733 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2010:AppProtocol): {"supportedAppProtocolRes": {"ResponseCode": "OK_SuccessfulNegotiation", "SchemaID": 1}}
+INFO    2026-12-29 03:17:54,825 - iso15118.secc.states.sap_states (147): Chosen protocol: ISO_15118_2
+INFO    2026-12-29 03:17:54,825 - iso15118.shared.comm_session (431): Sent supportedAppProtocolRes
+INFO    2026-12-29 03:17:54,826 - iso15118.secc.controller.simulator (766): iso15118 state: SupportedAppProtocol
+INFO    2026-12-29 03:17:54,826 - iso15118.shared.states (139): Entered state SessionSetup
+INFO    2026-12-29 03:17:55,284 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"0000000000000000"},"Body":{"SessionSetupReq":{"EVCCID":"ABCDEF010203"}}}}
+INFO    2026-12-29 03:17:55,284 - iso15118.shared.comm_session (235): SessionSetupReq received
+WARNING    2026-12-29 03:17:55,286 - iso15118.secc.states.iso15118_2_states (198): EVCC's session ID 0000000000000000 does not match . New session ID 3E99327518A644A9 assigned
+INFO    2026-12-29 03:17:55,286 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "3E99327518A644A9"}, "Body": {"SessionSetupRes": {"ResponseCode": "OK_NewSessionEstablished", "EVSEID": "UK123E1234", "EVSETimeStamp": 1798514275}}}}
+INFO    2026-12-29 03:17:55,565 - iso15118.shared.comm_session (431): Sent SessionSetupRes
+INFO    2026-12-29 03:17:55,565 - iso15118.secc.controller.simulator (766): iso15118 state: SessionSetup
+INFO    2026-12-29 03:17:55,565 - iso15118.shared.states (139): Entered state ServiceDiscovery
+INFO    2026-12-29 03:17:55,751 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"3E99327518A644A9"},"Body":{"ServiceDiscoveryReq":{}}}}
+INFO    2026-12-29 03:17:55,752 - iso15118.shared.comm_session (235): ServiceDiscoveryReq received
+INFO    2026-12-29 03:17:55,752 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "3E99327518A644A9"}, "Body": {"ServiceDiscoveryRes": {"ResponseCode": "OK", "PaymentOptionList": {"PaymentOption": ["ExternalPayment"]}, "ChargeService": {"ServiceID": 1, "ServiceName": "AC_DC_Charging", "ServiceCategory": "EVCharging", "FreeService": false, "SupportedEnergyTransferMode": {"EnergyTransferMode": ["DC_extended", "AC_three_phase_core"]}}}}}}
+INFO    2026-12-29 03:17:55,989 - iso15118.shared.comm_session (431): Sent ServiceDiscoveryRes
+INFO    2026-12-29 03:17:55,989 - iso15118.secc.controller.simulator (766): iso15118 state: ServiceDiscovery
+INFO    2026-12-29 03:17:56,154 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"3E99327518A644A9"},"Body":{"PaymentServiceSelectionReq":{"SelectedPaymentOption":"ExternalPayment","SelectedServiceList":{"SelectedService":[{"ServiceID":1}]}}}}}
+INFO    2026-12-29 03:17:56,155 - iso15118.shared.comm_session (235): PaymentServiceSelectionReq received
+INFO    2026-12-29 03:17:56,155 - iso15118.shared.states (139): Entered state PaymentServiceSelection
+INFO    2026-12-29 03:17:56,155 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "3E99327518A644A9"}, "Body": {"PaymentServiceSelectionRes": {"ResponseCode": "OK"}}}}
+INFO    2026-12-29 03:17:56,356 - iso15118.shared.comm_session (431): Sent PaymentServiceSelectionRes
+INFO    2026-12-29 03:17:56,356 - iso15118.secc.controller.simulator (766): iso15118 state: PaymentServiceSelection
+INFO    2026-12-29 03:17:56,566 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"3E99327518A644A9"},"Body":{"AuthorizationReq":{}}}}
+INFO    2026-12-29 03:17:56,566 - iso15118.shared.comm_session (235): AuthorizationReq received
+INFO    2026-12-29 03:17:56,566 - iso15118.shared.states (139): Entered state Authorization
+INFO    2026-12-29 03:17:56,567 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "3E99327518A644A9"}, "Body": {"AuthorizationRes": {"ResponseCode": "OK", "EVSEProcessing": "Finished"}}}}
+INFO    2026-12-29 03:17:56,850 - iso15118.shared.comm_session (431): Sent AuthorizationRes
+INFO    2026-12-29 03:17:56,850 - iso15118.secc.controller.simulator (766): iso15118 state: Authorization
+INFO    2026-12-29 03:17:56,850 - iso15118.shared.states (139): Entered state ChargeParameterDiscovery
+INFO    2026-12-29 03:17:57,110 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"3E99327518A644A9"},"Body":{"ChargeParameterDiscoveryReq":{"RequestedEnergyTransferMode":"AC_three_phase_core","AC_EVChargeParameter":{"EAmount":{"Multiplier":0,"Unit":"Wh","Value":22000},"EVMaxVoltage":{"Multiplier":0,"Unit":"V","Value":400},"EVMaxCurrent":{"Multiplier":0,"Unit":"A","Value":32},"EVMinCurrent":{"Multiplier":0,"Unit":"A","Value":6}}}}}}
+INFO    2026-12-29 03:17:57,110 - iso15118.shared.comm_session (235): ChargeParameterDiscoveryReq received
+INFO    2026-12-29 03:17:57,111 - iso15118.secc.controller.simulator (1109): Send rated limits to CS.
+INFO    2026-12-29 03:17:57,111 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"SalesTariff": {"Id": "id1", "SalesTariffID": 10, "NumEPriceLevels": 1, "SalesTariffEntry": [{"EPriceLevel": 1, "RelativeTimeInterval": {"start": 0, "duration": 86400}}]}}
+INFO    2026-12-29 03:17:57,230 - iso15118.shared.exi_codec (248): Message to encode (ns=http://www.w3.org/2000/09/xmldsig#): {"SignedInfo": {"CanonicalizationMethod": {"Algorithm": "http://www.w3.org/TR/canonical-exi/"}, "SignatureMethod": {"Algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256"}, "Reference": [{"Transforms": {"Transform": [{"Algorithm": "http://www.w3.org/TR/canonical-exi/"}]}, "DigestMethod": {"Algorithm": "http://www.w3.org/2001/04/xmlenc#sha256"}, "DigestValue": "ralwRkiB/uBn2TU6Q/IQq1ey1MVxvmK8cm/Rg2YmXT0=", "URI": "#id1"}]}}
+INFO    2026-12-29 03:17:57,340 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "3E99327518A644A9", "Signature": {"SignedInfo": {"CanonicalizationMethod": {"Algorithm": "http://www.w3.org/TR/canonical-exi/"}, "SignatureMethod": {"Algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256"}, "Reference": [{"Transforms": {"Transform": [{"Algorithm": "http://www.w3.org/TR/canonical-exi/"}]}, "DigestMethod": {"Algorithm": "http://www.w3.org/2001/04/xmlenc#sha256"}, "DigestValue": "ralwRkiB/uBn2TU6Q/IQq1ey1MVxvmK8cm/Rg2YmXT0=", "URI": "#id1"}]}, "SignatureValue": {"value": "v80x+KA4hwJS0J1b3m0kcJk992zpseM8kw1P8uJomwjVAkK6SI+X1VuHB9QaA0x5X0L+dLA5VPWBdbqA+1jwag=="}}}, "Body": {"ChargeParameterDiscoveryRes": {"ResponseCode": "OK", "EVSEProcessing": "Finished", "SAScheduleList": {"SAScheduleTuple": [{"SAScheduleTupleID": 1, "PMaxSchedule": {"PMaxScheduleEntry": [{"PMax": {"Value": 11000, "Multiplier": 0, "Unit": "W"}, "RelativeTimeInterval": {"start": 0, "duration": 86400}}]}, "SalesTariff": {"Id": "id1", "SalesTariffID": 10, "NumEPriceLevels": 1, "SalesTariffEntry": [{"EPriceLevel": 1, "RelativeTimeInterval": {"start": 0, "duration": 86400}}]}}]}, "AC_EVSEChargeParameter": {"AC_EVSEStatus": {"NotificationMaxDelay": 0, "EVSENotification": "None", "RCD": false}, "EVSENominalVoltage": {"Value": 400, "Multiplier": 0, "Unit": "V"}, "EVSEMaxCurrent": {"Value": 32, "Multiplier": 0, "Unit": "A"}}}}}}
+INFO    2026-12-29 03:17:57,491 - iso15118.shared.comm_session (431): Sent ChargeParameterDiscoveryRes
+INFO    2026-12-29 03:17:57,492 - iso15118.secc.controller.simulator (766): iso15118 state: ChargeParameterDiscovery
+INFO    2026-12-29 03:17:57,492 - iso15118.shared.states (139): Entered state PowerDelivery
+INFO    2026-12-29 03:17:57,799 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"3E99327518A644A9"},"Body":{"PowerDeliveryReq":{"ChargeProgress":"Start","SAScheduleTupleID":1,"ChargingProfile":{"ProfileEntry":[{"ChargingProfileEntryStart":0,"ChargingProfileEntryMaxPower":{"Multiplier":0,"Unit":"W","Value":11000}}]}}}}}
+INFO    2026-12-29 03:17:57,800 - iso15118.shared.comm_session (235): PowerDeliveryReq received
+INFO    2026-12-29 03:17:57,801 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "3E99327518A644A9"}, "Body": {"PowerDeliveryRes": {"ResponseCode": "OK", "AC_EVSEStatus": {"NotificationMaxDelay": 0, "EVSENotification": "None", "RCD": false}}}}}
+INFO    2026-12-29 03:17:57,915 - iso15118.shared.comm_session (431): Sent PowerDeliveryRes
+INFO    2026-12-29 03:17:57,915 - iso15118.secc.controller.simulator (766): iso15118 state: PowerDelivery
+INFO    2026-12-29 03:17:57,915 - iso15118.shared.states (139): Entered state ChargingStatus
+INFO    2026-12-29 03:17:58,043 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"3E99327518A644A9"},"Body":{"ChargingStatusReq":{}}}}
+INFO    2026-12-29 03:17:58,043 - iso15118.shared.comm_session (235): ChargingStatusReq received
+INFO    2026-12-29 03:17:58,044 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "3E99327518A644A9"}, "Body": {"ChargingStatusRes": {"ResponseCode": "OK", "EVSEID": "UK123E1234", "SAScheduleTupleID": 1, "EVSEMaxCurrent": {"Value": 300, "Multiplier": 0, "Unit": "A"}, "ReceiptRequired": false, "AC_EVSEStatus": {"NotificationMaxDelay": 0, "EVSENotification": "None", "RCD": false}}}}}
+INFO    2026-12-29 03:17:58,130 - iso15118.shared.comm_session (431): Sent ChargingStatusRes
+INFO    2026-12-29 03:17:58,130 - iso15118.secc.controller.simulator (766): iso15118 state: ChargingStatus
+INFO    2026-12-29 03:17:58,272 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"3E99327518A644A9"},"Body":{"ChargingStatusReq":{}}}}
+INFO    2026-12-29 03:17:58,273 - iso15118.shared.comm_session (235): ChargingStatusReq received
+INFO    2026-12-29 03:17:58,273 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "3E99327518A644A9"}, "Body": {"ChargingStatusRes": {"ResponseCode": "OK", "EVSEID": "UK123E1234", "SAScheduleTupleID": 1, "EVSEMaxCurrent": {"Value": 300, "Multiplier": 0, "Unit": "A"}, "ReceiptRequired": false, "AC_EVSEStatus": {"NotificationMaxDelay": 0, "EVSENotification": "None", "RCD": false}}}}}
+INFO    2026-12-29 03:17:58,380 - iso15118.shared.comm_session (431): Sent ChargingStatusRes
+INFO    2026-12-29 03:17:58,380 - iso15118.secc.controller.simulator (766): iso15118 state: ChargingStatus
+INFO    2026-12-29 03:17:58,509 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"3E99327518A644A9"},"Body":{"ChargingStatusReq":{}}}}
+INFO    2026-12-29 03:17:58,510 - iso15118.shared.comm_session (235): ChargingStatusReq received
+INFO    2026-12-29 03:17:58,510 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "3E99327518A644A9"}, "Body": {"ChargingStatusRes": {"ResponseCode": "OK", "EVSEID": "UK123E1234", "SAScheduleTupleID": 1, "EVSEMaxCurrent": {"Value": 300, "Multiplier": 0, "Unit": "A"}, "ReceiptRequired": false, "AC_EVSEStatus": {"NotificationMaxDelay": 0, "EVSENotification": "None", "RCD": false}}}}}
+INFO    2026-12-29 03:17:58,605 - iso15118.shared.comm_session (431): Sent ChargingStatusRes
+INFO    2026-12-29 03:17:58,605 - iso15118.secc.controller.simulator (766): iso15118 state: ChargingStatus
+INFO    2026-12-29 03:17:58,796 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"3E99327518A644A9"},"Body":{"PowerDeliveryReq":{"ChargeProgress":"Stop","SAScheduleTupleID":1}}}}
+INFO    2026-12-29 03:17:58,797 - iso15118.shared.comm_session (235): PowerDeliveryReq received
+INFO    2026-12-29 03:17:58,797 - iso15118.shared.states (139): Entered state PowerDelivery
+INFO    2026-12-29 03:17:58,797 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "3E99327518A644A9"}, "Body": {"PowerDeliveryRes": {"ResponseCode": "OK", "AC_EVSEStatus": {"NotificationMaxDelay": 0, "EVSENotification": "None", "RCD": false}}}}}
+INFO    2026-12-29 03:17:58,948 - iso15118.shared.comm_session (431): Sent PowerDeliveryRes
+INFO    2026-12-29 03:17:58,948 - iso15118.secc.controller.simulator (766): iso15118 state: PowerDelivery
+INFO    2026-12-29 03:17:58,948 - iso15118.shared.states (139): Entered state SessionStop
+INFO    2026-12-29 03:17:59,119 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"3E99327518A644A9"},"Body":{"SessionStopReq":{"ChargingSession":"Terminate"}}}}
+INFO    2026-12-29 03:17:59,120 - iso15118.shared.comm_session (235): SessionStopReq received
+INFO    2026-12-29 03:17:59,120 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "3E99327518A644A9"}, "Body": {"SessionStopRes": {"ResponseCode": "OK"}}}}
+INFO    2026-12-29 03:17:59,237 - iso15118.shared.comm_session (431): Sent SessionStopRes
+INFO    2026-12-29 03:17:59,237 - iso15118.secc.controller.simulator (766): iso15118 state: SessionStop
+INFO    2026-12-29 03:17:59,237 - iso15118.shared.comm_session (395): The data link will terminate in 2 seconds and the TCP connection will close in 5 seconds. 
+INFO    2026-12-29 03:17:59,237 - iso15118.shared.comm_session (399): Reason: EV requested to terminate the communication session
+INFO    2026-12-29 03:18:01,240 - iso15118.secc.controller.simulator (1097): Session ended in SessionStop (EV requested to terminate the communication session).
+INFO    2026-12-29 03:18:01,240 - iso15118.shared.comm_session (410): terminated the data link
+INFO    2026-12-29 03:18:04,244 - iso15118.shared.comm_session (417): TCP connection closed to peer with address ('fe80::215:5dff:fe3f:d0c8', 49004, 0, 2)
+WARNING    2026-12-29 03:18:04,245 - iso15118.secc.transport.tcp_server (149): Closing TCP server
+INFO    2026-12-29 03:18:04,245 - iso15118.secc.transport.udp_server (209): UDP server has been resumed.
+INFO    2026-12-29 03:18:05,621 - iso15118.secc.comm_session_handler (437): SDPRequest received: [Security: NO_TLS, Protocol: TCP]
+INFO    2026-12-29 03:18:05,622 - iso15118.secc.transport.tcp_server (134): TCP server started at address fe80::215:5dff:fe3f:d0c8%eth0 and port 50005
+INFO    2026-12-29 03:18:05,633 - iso15118.secc.comm_session_handler (464): Sending SDPResponse: [ IP address: fe80::215:5dff:fe3f:d0c8, Port: 50005 , Security: NO_TLS , Transport: TCP ]
+INFO    2026-12-29 03:18:05,704 - iso15118.secc.transport.udp_server (201): UDP server has been paused.
+INFO    2026-12-29 03:18:05,704 - iso15118.secc.comm_session_handler (284): TCP client connected, client address is ('fe80::215:5dff:fe3f:d0c8', 36042, 0, 2).
+INFO    2026-12-29 03:18:05,704 - iso15118.shared.comm_session (344): Starting a new communication session
+INFO    2026-12-29 03:18:05,704 - iso15118.shared.states (139): Entered state SupportedAppProtocol
+INFO    2026-12-29 03:18:05,726 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2010:AppProtocol): {"supportedAppProtocolReq":{"AppProtocol":[{"ProtocolNamespace":"urn:iso:15118:2:2013:MsgDef","VersionNumberMajor":2,"VersionNumberMinor":0,"SchemaID":1,"Priority":1}]}}
+INFO    2026-12-29 03:18:05,727 - iso15118.shared.comm_session (235): supportedAppProtocolReq received
+INFO    2026-12-29 03:18:05,727 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2010:AppProtocol): {"supportedAppProtocolRes": {"ResponseCode": "OK_SuccessfulNegotiation", "SchemaID": 1}}
+INFO    2026-12-29 03:18:05,729 - iso15118.secc.states.sap_states (147): Chosen protocol: ISO_15118_2
+INFO    2026-12-29 03:18:05,730 - iso15118.shared.comm_session (431): Sent supportedAppProtocolRes
+INFO    2026-12-29 03:18:05,730 - iso15118.secc.controller.simulator (766): iso15118 state: SupportedAppProtocol
+INFO    2026-12-29 03:18:05,730 - iso15118.shared.states (139): Entered state SessionSetup
+INFO    2026-12-29 03:18:06,000 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"0000000000000000"},"Body":{"SessionSetupReq":{"EVCCID":"ABCDEF010203"}}}}
+INFO    2026-12-29 03:18:06,001 - iso15118.shared.comm_session (235): SessionSetupReq received
+WARNING    2026-12-29 03:18:06,001 - iso15118.secc.states.iso15118_2_states (198): EVCC's session ID 0000000000000000 does not match . New session ID 9F7949E9058FF5FD assigned
+INFO    2026-12-29 03:18:06,002 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "9F7949E9058FF5FD"}, "Body": {"SessionSetupRes": {"ResponseCode": "OK_NewSessionEstablished", "EVSEID": "UK123E1234", "EVSETimeStamp": 1798514286}}}}
+INFO    2026-12-29 03:18:06,113 - iso15118.shared.comm_session (431): Sent SessionSetupRes
+INFO    2026-12-29 03:18:06,113 - iso15118.secc.controller.simulator (766): iso15118 state: SessionSetup
+INFO    2026-12-29 03:18:06,113 - iso15118.shared.states (139): Entered state ServiceDiscovery
+INFO    2026-12-29 03:18:06,265 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"9F7949E9058FF5FD"},"Body":{"ServiceDiscoveryReq":{}}}}
+INFO    2026-12-29 03:18:06,265 - iso15118.shared.comm_session (235): ServiceDiscoveryReq received
+INFO    2026-12-29 03:18:06,266 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "9F7949E9058FF5FD"}, "Body": {"ServiceDiscoveryRes": {"ResponseCode": "OK", "PaymentOptionList": {"PaymentOption": ["ExternalPayment"]}, "ChargeService": {"ServiceID": 1, "ServiceName": "AC_DC_Charging", "ServiceCategory": "EVCharging", "FreeService": false, "SupportedEnergyTransferMode": {"EnergyTransferMode": ["DC_extended", "AC_three_phase_core"]}}}}}}
+INFO    2026-12-29 03:18:06,381 - iso15118.shared.comm_session (431): Sent ServiceDiscoveryRes
+INFO    2026-12-29 03:18:06,381 - iso15118.secc.controller.simulator (766): iso15118 state: ServiceDiscovery
+INFO    2026-12-29 03:18:06,531 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"9F7949E9058FF5FD"},"Body":{"PaymentServiceSelectionReq":{"SelectedPaymentOption":"ExternalPayment","SelectedServiceList":{"SelectedService":[{"ServiceID":1}]}}}}}
+INFO    2026-12-29 03:18:06,532 - iso15118.shared.comm_session (235): PaymentServiceSelectionReq received
+INFO    2026-12-29 03:18:06,532 - iso15118.shared.states (139): Entered state PaymentServiceSelection
+INFO    2026-12-29 03:18:06,532 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "9F7949E9058FF5FD"}, "Body": {"PaymentServiceSelectionRes": {"ResponseCode": "OK"}}}}
+INFO    2026-12-29 03:18:06,637 - iso15118.shared.comm_session (431): Sent PaymentServiceSelectionRes
+INFO    2026-12-29 03:18:06,637 - iso15118.secc.controller.simulator (766): iso15118 state: PaymentServiceSelection
+INFO    2026-12-29 03:18:06,829 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"9F7949E9058FF5FD"},"Body":{"AuthorizationReq":{}}}}
+INFO    2026-12-29 03:18:06,829 - iso15118.shared.comm_session (235): AuthorizationReq received
+INFO    2026-12-29 03:18:06,829 - iso15118.shared.states (139): Entered state Authorization
+INFO    2026-12-29 03:18:06,830 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "9F7949E9058FF5FD"}, "Body": {"AuthorizationRes": {"ResponseCode": "OK", "EVSEProcessing": "Finished"}}}}
+INFO    2026-12-29 03:18:06,922 - iso15118.shared.comm_session (431): Sent AuthorizationRes
+INFO    2026-12-29 03:18:06,922 - iso15118.secc.controller.simulator (766): iso15118 state: Authorization
+INFO    2026-12-29 03:18:06,922 - iso15118.shared.states (139): Entered state ChargeParameterDiscovery
+INFO    2026-12-29 03:18:07,017 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"9F7949E9058FF5FD"},"Body":{"ChargeParameterDiscoveryReq":{"RequestedEnergyTransferMode":"AC_three_phase_core","AC_EVChargeParameter":{"EAmount":{"Multiplier":0,"Unit":"Wh","Value":22000},"EVMaxVoltage":{"Multiplier":0,"Unit":"V","Value":400},"EVMaxCurrent":{"Multiplier":0,"Unit":"A","Value":32},"EVMinCurrent":{"Multiplier":0,"Unit":"A","Value":6}}}}}}
+INFO    2026-12-29 03:18:07,018 - iso15118.shared.comm_session (235): ChargeParameterDiscoveryReq received
+INFO    2026-12-29 03:18:07,018 - iso15118.secc.controller.simulator (1109): Send rated limits to CS.
+INFO    2026-12-29 03:18:07,019 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"SalesTariff": {"Id": "id1", "SalesTariffID": 10, "NumEPriceLevels": 1, "SalesTariffEntry": [{"EPriceLevel": 1, "RelativeTimeInterval": {"start": 0, "duration": 86400}}]}}
+INFO    2026-12-29 03:18:07,115 - iso15118.shared.exi_codec (248): Message to encode (ns=http://www.w3.org/2000/09/xmldsig#): {"SignedInfo": {"CanonicalizationMethod": {"Algorithm": "http://www.w3.org/TR/canonical-exi/"}, "SignatureMethod": {"Algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256"}, "Reference": [{"Transforms": {"Transform": [{"Algorithm": "http://www.w3.org/TR/canonical-exi/"}]}, "DigestMethod": {"Algorithm": "http://www.w3.org/2001/04/xmlenc#sha256"}, "DigestValue": "ralwRkiB/uBn2TU6Q/IQq1ey1MVxvmK8cm/Rg2YmXT0=", "URI": "#id1"}]}}
+INFO    2026-12-29 03:18:07,210 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "9F7949E9058FF5FD", "Signature": {"SignedInfo": {"CanonicalizationMethod": {"Algorithm": "http://www.w3.org/TR/canonical-exi/"}, "SignatureMethod": {"Algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256"}, "Reference": [{"Transforms": {"Transform": [{"Algorithm": "http://www.w3.org/TR/canonical-exi/"}]}, "DigestMethod": {"Algorithm": "http://www.w3.org/2001/04/xmlenc#sha256"}, "DigestValue": "ralwRkiB/uBn2TU6Q/IQq1ey1MVxvmK8cm/Rg2YmXT0=", "URI": "#id1"}]}, "SignatureValue": {"value": "sY7rEXmjM2gutqWiLmP93GWgiUXMDvrY/SFDefxLG93+ZzCnicQm00JHq26qcPNbTYZ0LZMkVPhT4G4ss3DCtg=="}}}, "Body": {"ChargeParameterDiscoveryRes": {"ResponseCode": "OK", "EVSEProcessing": "Finished", "SAScheduleList": {"SAScheduleTuple": [{"SAScheduleTupleID": 1, "PMaxSchedule": {"PMaxScheduleEntry": [{"PMax": {"Value": 11000, "Multiplier": 0, "Unit": "W"}, "RelativeTimeInterval": {"start": 0, "duration": 86400}}]}, "SalesTariff": {"Id": "id1", "SalesTariffID": 10, "NumEPriceLevels": 1, "SalesTariffEntry": [{"EPriceLevel": 1, "RelativeTimeInterval": {"start": 0, "duration": 86400}}]}}]}, "AC_EVSEChargeParameter": {"AC_EVSEStatus": {"NotificationMaxDelay": 0, "EVSENotification": "None", "RCD": false}, "EVSENominalVoltage": {"Value": 400, "Multiplier": 0, "Unit": "V"}, "EVSEMaxCurrent": {"Value": 32, "Multiplier": 0, "Unit": "A"}}}}}}
+INFO    2026-12-29 03:18:07,323 - iso15118.shared.comm_session (431): Sent ChargeParameterDiscoveryRes
+INFO    2026-12-29 03:18:07,323 - iso15118.secc.controller.simulator (766): iso15118 state: ChargeParameterDiscovery
+INFO    2026-12-29 03:18:07,323 - iso15118.shared.states (139): Entered state PowerDelivery
+INFO    2026-12-29 03:18:07,459 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"9F7949E9058FF5FD"},"Body":{"PowerDeliveryReq":{"ChargeProgress":"Start","SAScheduleTupleID":1,"ChargingProfile":{"ProfileEntry":[{"ChargingProfileEntryStart":0,"ChargingProfileEntryMaxPower":{"Multiplier":0,"Unit":"W","Value":11000}}]}}}}}
+INFO    2026-12-29 03:18:07,460 - iso15118.shared.comm_session (235): PowerDeliveryReq received
+INFO    2026-12-29 03:18:07,460 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "9F7949E9058FF5FD"}, "Body": {"PowerDeliveryRes": {"ResponseCode": "OK", "AC_EVSEStatus": {"NotificationMaxDelay": 0, "EVSENotification": "None", "RCD": false}}}}}
+INFO    2026-12-29 03:18:07,532 - iso15118.shared.comm_session (431): Sent PowerDeliveryRes
+INFO    2026-12-29 03:18:07,532 - iso15118.secc.controller.simulator (766): iso15118 state: PowerDelivery
+INFO    2026-12-29 03:18:07,532 - iso15118.shared.states (139): Entered state ChargingStatus
+INFO    2026-12-29 03:18:07,602 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"9F7949E9058FF5FD"},"Body":{"ChargingStatusReq":{}}}}
+INFO    2026-12-29 03:18:07,602 - iso15118.shared.comm_session (235): ChargingStatusReq received
+INFO    2026-12-29 03:18:07,603 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "9F7949E9058FF5FD"}, "Body": {"ChargingStatusRes": {"ResponseCode": "OK", "EVSEID": "UK123E1234", "SAScheduleTupleID": 1, "EVSEMaxCurrent": {"Value": 300, "Multiplier": 0, "Unit": "A"}, "ReceiptRequired": false, "AC_EVSEStatus": {"NotificationMaxDelay": 0, "EVSENotification": "None", "RCD": false}}}}}
+INFO    2026-12-29 03:18:07,699 - iso15118.shared.comm_session (431): Sent ChargingStatusRes
+INFO    2026-12-29 03:18:07,699 - iso15118.secc.controller.simulator (766): iso15118 state: ChargingStatus
+INFO    2026-12-29 03:18:07,904 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"9F7949E9058FF5FD"},"Body":{"ChargingStatusReq":{}}}}
+INFO    2026-12-29 03:18:07,904 - iso15118.shared.comm_session (235): ChargingStatusReq received
+INFO    2026-12-29 03:18:07,905 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "9F7949E9058FF5FD"}, "Body": {"ChargingStatusRes": {"ResponseCode": "OK", "EVSEID": "UK123E1234", "SAScheduleTupleID": 1, "EVSEMaxCurrent": {"Value": 300, "Multiplier": 0, "Unit": "A"}, "ReceiptRequired": false, "AC_EVSEStatus": {"NotificationMaxDelay": 0, "EVSENotification": "None", "RCD": false}}}}}
+INFO    2026-12-29 03:18:07,986 - iso15118.shared.comm_session (431): Sent ChargingStatusRes
+INFO    2026-12-29 03:18:07,986 - iso15118.secc.controller.simulator (766): iso15118 state: ChargingStatus
+INFO    2026-12-29 03:18:08,126 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"9F7949E9058FF5FD"},"Body":{"ChargingStatusReq":{}}}}
+INFO    2026-12-29 03:18:08,126 - iso15118.shared.comm_session (235): ChargingStatusReq received
+INFO    2026-12-29 03:18:08,127 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "9F7949E9058FF5FD"}, "Body": {"ChargingStatusRes": {"ResponseCode": "OK", "EVSEID": "UK123E1234", "SAScheduleTupleID": 1, "EVSEMaxCurrent": {"Value": 300, "Multiplier": 0, "Unit": "A"}, "ReceiptRequired": false, "AC_EVSEStatus": {"NotificationMaxDelay": 0, "EVSENotification": "None", "RCD": false}}}}}
+INFO    2026-12-29 03:18:08,240 - iso15118.shared.comm_session (431): Sent ChargingStatusRes
+INFO    2026-12-29 03:18:08,241 - iso15118.secc.controller.simulator (766): iso15118 state: ChargingStatus
+INFO    2026-12-29 03:18:08,378 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"9F7949E9058FF5FD"},"Body":{"PowerDeliveryReq":{"ChargeProgress":"Stop","SAScheduleTupleID":1}}}}
+INFO    2026-12-29 03:18:08,379 - iso15118.shared.comm_session (235): PowerDeliveryReq received
+INFO    2026-12-29 03:18:08,379 - iso15118.shared.states (139): Entered state PowerDelivery
+INFO    2026-12-29 03:18:08,379 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "9F7949E9058FF5FD"}, "Body": {"PowerDeliveryRes": {"ResponseCode": "OK", "AC_EVSEStatus": {"NotificationMaxDelay": 0, "EVSENotification": "None", "RCD": false}}}}}
+INFO    2026-12-29 03:18:08,738 - iso15118.shared.comm_session (431): Sent PowerDeliveryRes
+INFO    2026-12-29 03:18:08,738 - iso15118.secc.controller.simulator (766): iso15118 state: PowerDelivery
+INFO    2026-12-29 03:18:08,738 - iso15118.shared.states (139): Entered state SessionStop
+INFO    2026-12-29 03:18:08,847 - iso15118.shared.exi_codec (302): Decoded message (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message":{"Header":{"SessionID":"9F7949E9058FF5FD"},"Body":{"SessionStopReq":{"ChargingSession":"Terminate"}}}}
+INFO    2026-12-29 03:18:08,847 - iso15118.shared.comm_session (235): SessionStopReq received
+INFO    2026-12-29 03:18:08,848 - iso15118.shared.exi_codec (248): Message to encode (ns=urn:iso:15118:2:2013:MsgDef): {"V2G_Message": {"Header": {"SessionID": "9F7949E9058FF5FD"}, "Body": {"SessionStopRes": {"ResponseCode": "OK"}}}}
+INFO    2026-12-29 03:18:08,920 - iso15118.shared.comm_session (431): Sent SessionStopRes
+INFO    2026-12-29 03:18:08,920 - iso15118.secc.controller.simulator (766): iso15118 state: SessionStop
+INFO    2026-12-29 03:18:08,920 - iso15118.shared.comm_session (395): The data link will terminate in 2 seconds and the TCP connection will close in 5 seconds. 
+INFO    2026-12-29 03:18:08,920 - iso15118.shared.comm_session (399): Reason: EV requested to terminate the communication session
+INFO    2026-12-29 03:18:10,923 - iso15118.secc.controller.simulator (1097): Session ended in SessionStop (EV requested to terminate the communication session).
+INFO    2026-12-29 03:18:10,923 - iso15118.shared.comm_session (410): terminated the data link
+INFO    2026-12-29 03:18:13,926 - iso15118.shared.comm_session (417): TCP connection closed to peer with address ('fe80::215:5dff:fe3f:d0c8', 36042, 0, 2)
+WARNING    2026-12-29 03:18:13,926 - iso15118.secc.transport.tcp_server (149): Closing TCP server
+INFO    2026-12-29 03:18:13,926 - iso15118.secc.transport.udp_server (209): UDP server has been resumed.

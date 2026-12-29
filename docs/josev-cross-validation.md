@@ -135,17 +135,20 @@ only one with results in both directions across the whole message set. The `[Exp
   validation accepted; a Josev AC EVCC consumed the signed -20 `AbsolutePriceSchedule`; and — the surprise —
   Josev's SECC **MO-signs its own SalesTariff** (MO Sub-CA2, the actual spec role), which our EVCC
   **live-verified** (`digests OK, ECDSA OK, grammar=xmldsig-standalone`) — a genuine external oracle for the
-  -2 tariff-verification path. Honest residue: our own -2 tariff signature and the -20 price-schedule
-  signature have no external verifier (Josev's EVCC-side tariff check is a literal `# TODO`; nothing external
-  touches -20 price-schedule signatures) — CI-guarded by `Secc2TariffTests` + the tariff loopback E2Es.
+  -2 tariff-verification path. Honest residue: Josev's EVCC-side tariff check is a literal
+  `# TODO`, and nothing external touches -20 price-schedule signatures — CI-guarded by `Secc2TariffTests` +
+  the tariff loopback E2Es.
   Until 2026-12-28 our station signed both over the grammar of the message set; it now signs the
   standalone-xmldsig form, as Josev does and as [V2G2-1020] and [V2G20-1449] ask for. The runs of July
-  were made with the older form, and that nothing complained says only that nothing looked. One
+  were made with the older form, and that nothing complained says only that nothing looked. **Repeated
+  2026-12-29** with Josev's own `verify_signature` and codec called on what their EVCC received: the -2
+  signature holds, the -20 one after a repair of their codec's output
+  ([`2026-12-29-josev-station-signatures`](interop-runs/2026-12-29-josev-station-signatures/notes.md)). One
   more Josev quirk: its pydantic `Reference` model requires the schema-optional `Transforms` on *receive* in
   -2 too, so our tariff references include `Transforms`=[EXI C14N].
 - **Live -20 contract provisioning (CertificateInstallation):** our SECC announces the service, **verifies a
   real Josev EVCC's signed `CertificateInstallationReq` live** (OEM provisioning chain; digest + ECDSA over
-  the standalone-xmldsig grammar) and issues a **signed, Josev-validated** `CertificateInstallationRes` —
+  the standalone-xmldsig grammar) and issues a **signed** `CertificateInstallationRes` that Josev decodes (it never looks at the signature) —
   fresh P-521 dev contract, private scalar wrapped via secp521r1 ECDH → ConcatKDF-SHA512 → AES-256-GCM
   (`ContractProvisioning`; self-consistent-only crypto octets — no independent stack implements -20
   provisioning to diff against; corrected 2026-12-28, when the KDF turned out to lack its other info and
@@ -166,6 +169,13 @@ only one with results in both directions across the whole message set. The `[Exp
   ([`…-everest-oem-provisioning-chain`](interop-runs/2026-08-08-everest-oem-provisioning-chain/notes.md)).
   What stays self-checked in both is the key wrap: SwitchEV's provisioning leaf is P-256 and EVerest's
   is too, so neither car could unwrap a secp521r1-wrapped contract key even with the handler written.
+
+- **Live -2 contract provisioning, reverse — Josev's EVCC verifies all of it (2026-12-29):** unlike in -20, its
+  -2 EVCC has the whole exchange. It re-encodes and digests the four signed elements of our
+  `CertificateInstallationRes`, verifies the ECDSA over the standalone `SignedInfo`, follows the chain to its
+  V2G root, decrypts the contract key with its own ConcatKDF and charges on. A control in the form we signed
+  until 2026-12-28 is refused. It also found that our station's dev eMAID had 18 characters where 15 are
+  allowed. [`2026-12-29-josev-station-signatures`](interop-runs/2026-12-29-josev-station-signatures/notes.md).
 
 - **Live SDP discovery (no shim):** `secc --sdp --interface <nic>` now drives a real Josev EVCC end to end —
   the WWCP `SECC_SDPServer` binds `[::]:15118`, joins `FF02::1`, and answers the EVCC's `SDP_Request` with our

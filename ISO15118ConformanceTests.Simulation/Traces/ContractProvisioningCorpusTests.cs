@@ -162,8 +162,8 @@ public class ContractProvisioningCorpusTests
       + "e7418fa2c6d095b74e128fa03d76c5b192e8437ca605d29b4718fe30c6a2";
 
     /// <summary>The eMAID the -2 installation is issued under, and the one an update carries over.</summary>
-    private const string InstalledEmaid = "DE-VAN-C00000001-6";
-    private const string RenewedEmaid   = "DE-VAN-C00000009-7";
+    private const string InstalledEmaid = "DEVANC00000001";
+    private const string RenewedEmaid   = "DEVANC00000009";
 
     /// <summary>The common name of the -20 car's OEM certificate, and what the key is bound to.</summary>
     private const string Pcid      = "VANAHE1M000000001";

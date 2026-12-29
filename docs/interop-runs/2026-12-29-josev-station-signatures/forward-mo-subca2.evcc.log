@@ -1,0 +1,7 @@
+SDP: discovering the SECC on eth0...
+SDP: found SECC at [fe80::215:5dff:fe3f:d0c8%2]:50005 (TLS False).
+Tariff: verifying with DC=MO, C=UK, O=Switch, CN=PKI-Ext_CRT_MO_SUB2_VALID, 256-bit EC.
+  11 exchanges, 273 bytes on the wire (request side), auth: eim, metering receipts sent: 0, renegotiations: 0, session setup: OK_NewSessionEstablished.
+-2 Tariff: 1 tuple(s), signature present, digests OK, ECDSA OK (grammar=xmldsig-standalone); chose tuple 1, profile 1 entry.
+
+✓ Session complete in 5073 ms.
