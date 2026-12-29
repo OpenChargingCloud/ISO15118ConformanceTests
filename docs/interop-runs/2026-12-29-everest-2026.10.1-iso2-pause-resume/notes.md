@@ -79,20 +79,30 @@ makes the difference. `replug-v2g` has the same cause.
   `Evse15118D20` asks for EIM instead, but its `Auth` module turns the new token away
   (`NO_CONNECTOR_AVAILABLE`), since the transaction of the first session is still running.
 
-## Three gaps of ours
+## Three gaps of ours, fixed the same day
 
-None of them stopped a session here. They are not fixed in this run.
+None of them stopped a session in the runs above.
 
-- **Our station offers `Contract` and `ExternalPayment` on every resume.** `[V2G2-741]` allows only the option
+- **Our station offered `Contract` and `ExternalPayment` on every resume.** `[V2G2-741]` allows only the option
   chosen before. Seen in all three resumed reverse arms; both EVerest stations do this right.
-- **Our station offers 3600 s again** instead of what is left of them, `[V2G2-741]`.
-- **Our car takes `ExternalPayment` without looking whether it is on offer** when it has no contract
+- **Our station offered 3600 s again** instead of what is left of them, `[V2G2-741]`.
+- **Our car took `ExternalPayment` without looking whether it is on offer** when it has no contract
   (`Evcc2.cs`). Seen in `pnc-eim` and `next-v2g`: the station's refusal is right, the car should have stopped.
+
+Run again with the fixes, second session of each arm ([`after-fix/results.txt`](after-fix/results.txt)):
+
+| Arm | Offered on resume | Schedule | Result |
+|---|---|---|---|
+| `rev-ac`, `rev-dc` | `ExternalPayment` | 3571 s | ✅ charges, ends |
+| `rev-pnc`, TLS, 3 of 3 runs | `Contract` | 3568 to 3571 s | ✅ charges, ends |
+| `rev-forget` (control) | both, as to any new car | 3600 s | ✅ charges, ends |
+| `pnc-eim-d20` | `Contract` | — | ✅ our car stops after `ServiceDiscoveryRes` and says why |
+| `eim-pnc-d20` (control) | `ExternalPayment` | 86400 s, theirs | ✅ charges, ends |
 
 What our car does right on resume: same ID, same payment option, and in AC an `EAmount` reduced by what it has
 charged (22000 Wh, then 21000 Wh; `[V2G2-743]`).
 
-## Two faults of the rig, found on the way
+## Three faults of the rig, found on the way
 
 - **The B-C-B toggle belongs to the forward arms only.** In the reverse arms the pilot is that of EVerest's own
   idle charge point, which knows of no pause. It answered the toggle with state F, and their car then waited in
@@ -100,7 +110,13 @@ charged (22000 Wh, then 21000 Wh; `[V2G2-743]`).
 - **The same token twice ends a transaction.** The first run of `eim-pnc` sent it again on resume, and the
   station stopped charging in `CableCheck`, as it should. With `TOKEN=once` both stations complete.
 
-Both were repeated; the record holds the repeated runs.
+- **The pause of the reverse arms was too short.** EVerest's idle charge point gives up 18 s after the plug-in and
+  then holds the pilot in state F for about 4 s. With a pause of 8 s their car came back at that very moment, and
+  whenever F came first it waited in `CableCheck` until its 40 s limit. `rev-pnc` passed above by 0.3 s; repeated,
+  it failed 4 of 4 times with the fixed station and 2 of 3 times with the old one. With 20 s it passes 3 of 3.
+
+The arms affected were repeated. `sessions/` holds the repeated runs for the first two faults, and `after-fix/`
+those with the longer pause.
 
 ## Limits
 

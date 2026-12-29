@@ -20,6 +20,7 @@ using System.Net;
 using NUnit.Framework;
 
 using cloud.charging.open.protocols.ISO15118.Sap;
+using cloud.charging.open.protocols.ISO15118.Session;
 using cloud.charging.open.protocols.ISO15118.StateMachines;
 using cloud.charging.open.protocols.ISO15118.Transport;
 
@@ -43,18 +44,20 @@ public class Iso2PauseResumeTests
     {
 
         var first  = await RunAsync(pause: true,  resume: null, stationKeeps: null);
-        var second = await RunAsync(pause: false, resume: (first.Station.SessionId!, 1000), stationKeeps: first.Station.SessionId);
+        var second = await RunAsync(pause: false, resume: (first.Station.SessionId!, 1000), stationKeeps: first.Station.PausedSession);
 
         Assert.Multiple(() =>
         {
-            Assert.That(first.Station.Paused,         Is.True);
+            Assert.That(first.Station.PausedSession,  Is.Not.Null);
             Assert.That(first.Car.SessionSetupCode,   Is.EqualTo("OK_NewSessionEstablished"));
             Assert.That(first.Facts,                  Has.Member("SessionStopReq: Pause"));
 
             Assert.That(second.Car.SessionSetupCode,  Is.EqualTo("OK_OldSessionJoined"));
             Assert.That(second.Car.SessionId,         Is.EqualTo(first.Car.SessionId));
-            Assert.That(second.Station.Paused,        Is.False);
+            Assert.That(second.Station.PausedSession, Is.Null);
             Assert.That(second.Facts,                 Has.Member($"SessionSetupReq: id {first.Car.SessionId}"));
+            Assert.That(first.Facts,                  Has.Some.Contains("payment [Contract, ExternalPayment]"));
+            Assert.That(second.Facts,                 Has.Some.Contains("payment [ExternalPayment]"));
             Assert.That(first.Facts,                  Has.Some.Contains("EAmount 22000 Wh"));
             Assert.That(second.Facts,                 Has.Some.Contains("EAmount 21000 Wh"));
         });
@@ -97,7 +100,7 @@ public class Iso2PauseResumeTests
 
     private static async Task<(InteropSession.EvccOutcome Car, InteropSession.SeccOutcome Station, IReadOnlyList<String> Facts)>
 
-        RunAsync(Boolean pause, (Byte[], Double)? resume, Byte[]? stationKeeps)
+        RunAsync(Boolean pause, (Byte[], Double)? resume, ResumableSession? stationKeeps)
 
     {
 
@@ -109,7 +112,7 @@ public class Iso2PauseResumeTests
             using var socket = await listener.AcceptAsync(cts.Token);
             await SapHandshake.RunSeccSideAsync(socket, ProtocolVariant.Iso15118_2, cts.Token, PowerMode.Ac);
             return await InteropSession.RunSeccAsync(socket, ProtocolVariant.Iso15118_2, PowerMode.Ac, cts.Token,
-                                                     resumeSessionId: stationKeeps);
+                                                     resume: stationKeeps);
         }, cts.Token);
 
         using var car = await TcpV2GClient.ConnectAsync(IPAddress.Loopback.ToString(),

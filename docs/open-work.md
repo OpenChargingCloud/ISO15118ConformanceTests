@@ -459,12 +459,15 @@ backlog is that half of it turns out not to have been work.
 
 ## Ours to fix
 
-- **On a `-2` resume our station offers too much, and our car looks too little.** Found 2026-12-29 against EVerest
-  ([run](interop-runs/2026-12-29-everest-2026.10.1-iso2-pause-resume/notes.md#three-gaps-of-ours)). No session failed on the first two.
-  - `Secc2` offers `Contract` and `ExternalPayment` again. `[V2G2-741]` allows only the option chosen before.
-  - `Secc2` offers the schedule for its full 3600 s again. The same clause wants it shortened by the time that has
-    passed.
-  - `Evcc2` without a contract selects `ExternalPayment` even where the station offers only `Contract`.
+- ~~**On a `-2` resume our station offers too much, and our car looks too little.**~~ **Fixed 2026-12-29**, the day
+  it was found against EVerest
+  ([run](interop-runs/2026-12-29-everest-2026.10.1-iso2-pause-resume/notes.md#three-gaps-of-ours-fixed-the-same-day)).
+  - `Secc2` offered `Contract` and `ExternalPayment` again, and its schedule for the full 3600 s. It now offers what
+    `[V2G2-741]` asks for: the option chosen before, and what is left of the schedule. The station has to be handed
+    `PausedSession` for that; with the bare session id it does what it did.
+  - `Evcc2` without a contract selected `ExternalPayment` even where only `Contract` was on offer. It now ends the
+    session and names the offer. The Kotlin and Swift cars had the same line and follow; the Swift one is tested only
+    in CI, on macOS.
 - ~~**Our DC car discharges past empty, and counts what it never had.**~~ **Fixed 2026-11-28, two of
   three; the third was not ours.** Found the same day against EVerest's exporting station: a pack
   starting at 50 % of 60 kWh ended at `0.0 %`, `-38.86 kWh delivered`

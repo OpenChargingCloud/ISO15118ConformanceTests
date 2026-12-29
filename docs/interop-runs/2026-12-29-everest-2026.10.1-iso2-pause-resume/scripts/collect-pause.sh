@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copy flows, frame heads and both sides' logs of every arm into the run note, and write results.txt.
 set -u
-R=/home/ahzf/everest/run/26101-pause
+R=${RUNS:-/home/ahzf/everest/run/26101-pause}
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=${1:-$(cd "$HERE/.." && pwd)}
 rm -rf "$OUT/sessions"; mkdir -p "$OUT/sessions"

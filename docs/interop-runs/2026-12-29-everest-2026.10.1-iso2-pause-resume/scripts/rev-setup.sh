@@ -3,6 +3,8 @@
 #   rev-setup.sh        writes ~/everest/run/26101-pause-tls and ~/everest/configs-26101-pause
 # The car charges for six seconds, pauses, waits and starts again; then it stops for good. No B-C-B toggle:
 # the pilot is the one of their own idle charge point, which knows of no pause and answers a toggle with state F.
+# That charge point also gives up 18 s after the plug-in, for want of a session of its own, and sets state F for
+# 4 s. The pause has to outlast that: with 8 s it was a race, which rev-pnc mostly lost.
 # It is started with a departure in 3600 s and 20 kWh both times, as the simulation would do it.
 set -eu
 E=/home/ahzf/everest
@@ -26,7 +28,7 @@ chain() {  # <AC|DC>: one charge
 }
 car() {   # <out> <base> <AC|DC> [sed expression ...]
   local out=$1 base=$2 m=$3; shift 3
-  local cmds="sleep 3;iso_wait_slac_matched;$(chain $m);iso_pause_charging;iso_wait_v2g_session_stopped;sleep 8;$(chain $m);iso_stop_charging;iso_wait_v2g_session_stopped;sleep 2;unplug"
+  local cmds="sleep 3;iso_wait_slac_matched;$(chain $m);iso_pause_charging;iso_wait_v2g_session_stopped;sleep 20;$(chain $m);iso_stop_charging;iso_wait_v2g_session_stopped;sleep 2;unplug"
   sed "s|^\( *auto_exec_commands: \).*|\1$cmds|" "$SRC/$base" > "$C/$out"
   for e in "$@"; do sed -i "$e" "$C/$out"; done
 }

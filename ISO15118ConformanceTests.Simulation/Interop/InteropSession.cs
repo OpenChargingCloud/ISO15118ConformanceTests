@@ -20,6 +20,7 @@ using System.Security.Cryptography.X509Certificates;
 using NUnit.Framework;
 
 using cloud.charging.open.protocols.ISO15118.Simulation;
+using cloud.charging.open.protocols.ISO15118.Session;
 using cloud.charging.open.protocols.ISO15118.StateMachines;
 using cloud.charging.open.protocols.ISO15118.StateMachines.Iso2;
 using cloud.charging.open.protocols.ISO15118.StateMachines.Iso20;
@@ -136,8 +137,8 @@ internal static class InteropSession
     /// <param name="PlugAndChargeIso2">The `-2` twin of <paramref name="PlugAndCharge"/>: what
     /// <c>Secc2</c> made of a signed <c>AuthorizationReq</c> — challenge echo, reference digest, ECDSA
     /// signature, the <c>SignedInfo</c> grammar it verified under, and how the contract chain fared.</param>
-    /// <param name="Paused">-2 only: the car ended with <c>SessionStopReq(Pause)</c>, so
-    /// <paramref name="SessionId"/> is what it may come back with.</param>
+    /// <param name="PausedSession">-2 only: the car ended with <c>SessionStopReq(Pause)</c>, and this is what
+    /// it may come back to. Null when it ended for good.</param>
     /// <param name="MeteringReceipts">One verdict per signed `-2` <c>MeteringReceiptReq</c>. A PnC car
     /// owes these (<c>[V2G2-903]</c>) and our station verifies each; an empty list in a Contract session
     /// means none arrived, which is a different statement from "they did not verify".</param>
@@ -146,7 +147,7 @@ internal static class InteropSession
                                      Boolean? EvControlModeIsDynamic = null,
                                      Iso2PnCResult? PlugAndChargeIso2 = null,
                                      IReadOnlyList<Iso2ReceiptResult>? MeteringReceipts = null,
-                                     Boolean Paused = false,
+                                     ResumableSession? PausedSession = null,
                                      Byte[]? SessionId = null);
 
 
@@ -420,13 +421,13 @@ internal static class InteropSession
     /// artifacts — so the one live renegotiation session this project has against a foreign EV is a pair
     /// of console logs. This is the knob that makes such a run recordable.
     /// </para></param>
-    /// <param name="resumeSessionId">-2 only: the paused session our station offers to rejoin.</param>
+    /// <param name="resume">-2 only: the paused session our station offers to rejoin.</param>
     public static async Task<SeccOutcome> RunSeccAsync(Stream stream, ProtocolVariant protocol, PowerMode mode,
                                                        CancellationToken ct, Boolean preferDynamic = false,
                                                        Boolean offerPlugAndCharge = true, Boolean mcs = false,
                                                        Action<SeccOutcome>? observed = null,
                                                        Boolean requestRenegotiation = false,
-                                                       Byte[]? resumeSessionId = null)
+                                                       ResumableSession? resume = null)
     {
 
         if (mcs)
@@ -443,9 +444,9 @@ internal static class InteropSession
 
             secc.OfferCertificateService = signer is not null;
             secc.RequestRenegotiation    = requestRenegotiation;
-            secc.ResumeSessionId         = resumeSessionId;
             secc.ContractChainValidator  = InteropEnvironment.ContractRootsOrNull();
             secc.TariffSignKey           = InteropEnvironment.TariffSignKeyOrNull();
+            secc.OfferResume(resume);
 
             // `Secc2` verifies a Contract session's signed AuthorizationReq and every signed
             // MeteringReceiptReq, and until 2026-08-15 this branch reported neither — so a reverse `-2`
@@ -458,7 +459,7 @@ internal static class InteropSession
                                              MeteringReceipts:  secc.MeteringReceipts.Count > 0
                                                                     ? secc.MeteringReceipts
                                                                     : null,
-                                             Paused:            secc.Paused,
+                                             PausedSession:     secc.PausedSession,
                                              SessionId:         secc.SessionId);
             try
             {

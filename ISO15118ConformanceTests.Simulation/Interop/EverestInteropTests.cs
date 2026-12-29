@@ -21,6 +21,7 @@ using System.Net.Security;
 using NUnit.Framework;
 
 using cloud.charging.open.protocols.ISO15118.Sap;
+using cloud.charging.open.protocols.ISO15118.Session;
 using cloud.charging.open.protocols.ISO15118.StateMachines;
 using cloud.charging.open.protocols.ISO15118.StateMachines.Iso20;
 using cloud.charging.open.protocols.ISO15118.Transport;
@@ -334,7 +335,7 @@ public class EverestInteropTests
         TestContext.Out.WriteLine($"Waiting for their EV on [::]:{listenPort} " +
                                   $"({(serverTls is null ? "plain TCP" : "TLS")}) ...");
 
-        Byte[]? paused = null;
+        ResumableSession? paused = null;
 
         using var socket = await listener.AcceptAsync(cts.Token);
 
@@ -375,7 +376,7 @@ public class EverestInteropTests
 
             Assert.That(outcome.IsDone, Is.True, "our SECC drove their EV to the terminal session state");
 
-            paused = outcome.Paused ? outcome.SessionId : null;
+            paused = outcome.PausedSession;
 
             // The forward run has asserted its negotiated service since the first MCS session; this is the
             // same guard from the other end, and the direction that needs it more. Their EV is configured
@@ -442,13 +443,13 @@ public class EverestInteropTests
     /// <summary>The second connection of a paused -2 session. The same car, still plugged in, finds the same
     /// station by SDP again; what it says and what it is told is read off the frames.</summary>
     private static async Task TheirEvComesBackAsync(TcpV2GListener listener, ProtocolVariant protocol, PowerMode mode,
-                                                    Byte[] paused, Boolean offerPnc, String name, CancellationToken ct)
+                                                    ResumableSession paused, Boolean offerPnc, String name, CancellationToken ct)
     {
 
         var forget    = InteropEnvironment.ForgetPaused();
         var recording = InteropRecording.FromEnvironment(name);
 
-        TestContext.Out.WriteLine($"Paused session {Convert.ToHexString(paused)}; waiting for their EV to come back " +
+        TestContext.Out.WriteLine($"Paused session {Convert.ToHexString(paused.SessionId)}; waiting for their EV to come back " +
                                   (forget ? "to a station that has forgotten it ..." : "..."));
 
         using var socket = await listener.AcceptAsync(ct);
@@ -460,14 +461,14 @@ public class EverestInteropTests
             await SapHandshake.RunSeccSideAsync(stream, protocol, ct, mode, transport);
 
             var outcome = await InteropSession.RunSeccAsync(stream, protocol, mode, ct, offerPlugAndCharge: offerPnc,
-                                                            resumeSessionId: forget ? null : paused);
+                                                            resume: forget ? null : paused);
 
             ReportWhatOurStationSaw(outcome);
 
             Assert.That(outcome.IsDone, Is.True, "our SECC drove their returning EV to the terminal session state");
 
             // A car that opened a new session completes just as well, so the id is asserted.
-            Assert.That(outcome.SessionId, forget ? Is.Not.EqualTo(paused) : Is.EqualTo(paused),
+            Assert.That(outcome.SessionId, forget ? Is.Not.EqualTo(paused.SessionId) : Is.EqualTo(paused.SessionId),
                         forget ? "a station that forgot the session gives it a new id"
                                : "their EV came back, but not to the session it paused");
         }
