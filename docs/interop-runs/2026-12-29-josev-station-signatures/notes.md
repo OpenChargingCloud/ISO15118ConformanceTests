@@ -50,11 +50,12 @@ station to the length. The material of the update sessions had the same fault (`
 
 The codec still encodes and decodes strings of any length. That is as it was.
 
-## Finding 2 — their codec cannot carry a -20 signature (theirs, not reported)
+## Finding 2 — their codec cannot carry a -20 signature (theirs, [drafted](../../reports/josev-exicodec-signedinfo.md), not sent)
 
 `EXICodec.jar` writes `ecdsa-sha256` and `sha256` into a standalone `SignedInfo` whatever it is given.
 [`codec-algorithms.py`](scripts/codec-algorithms.py) shows it without a session
-([output](codec-algorithms.log)): SHA-512 and even `urn:a` / `urn:b` come out as SHA-256. Decoding is right.
+([output](codec-algorithms.log)): SHA-512 and even `urn:a` / `urn:b` come out as SHA-256. Decoding is right. A
+`SignedInfo` inside a whole message is not affected, only one encoded on its own.
 
 `-20` asks for SHA-512 with the P-521 key used here, so Josev's re-encoded `SignedInfo` differs from what was
 signed, and their `verify_signature` cannot accept it. With the two algorithm names put right in its output,
