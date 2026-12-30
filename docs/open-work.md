@@ -580,13 +580,21 @@ backlog is that half of it turns out not to have been work.
   Swift ports and the corpus. All three replay the same bytes, and Swift is green in macOS CI.
   The anchor is now the station's latest `TimeStamp` in µs, and the entries follow the offered schedule.
   After the fix 10 of 10 DC, MCS and IsoMux arms complete against the release.
-- **Our `-20` header `TimeStamp` is in seconds, and `[V2G20-1534]` wants microseconds.** Found 2026-12-30
-  ([run, finding 2](interop-runs/2026-12-30-everest-2026.10.1-iso20-cert-install/notes.md#finding-2--our--20-header-timestamp-is-in-seconds-and-belongs-in-microseconds-open)).
-  Both our roles send and read seconds, so consecutive messages often carry the same stamp (`[V2G20-1537]` wants it
-  to increase). Against EVerest 2026.10.x, which sends microseconds, our car's `TimeAnchor` from the item above
-  overflows 64 bits; their station lets it pass because the profile then overlaps no offered slot. To do: C#, the
-  Kotlin and Swift cars, whatever in the ports reads the stamp, `ClockComparison`, the session corpus, and a look
-  at what each counterparty sends (EVerest 2026.02 and eVDriveFlow: seconds).
+  <br>**That was only half of it.** The release sends microseconds and the car read seconds, so the anchor overflowed in
+  all 25 recorded sessions after the fix. It is in the present since 2026-12-30, with the next item.
+- ~~**Our `-20` header `TimeStamp` is in seconds, and `[V2G20-1534]` wants microseconds.**~~ Found 2026-12-30
+  ([run, finding 2](interop-runs/2026-12-30-everest-2026.10.1-iso20-cert-install/notes.md#finding-2--our--20-header-timestamp-is-in-seconds-and-belongs-in-microseconds-corrected)).
+  Both our roles sent and read seconds, so consecutive messages often carried the same stamp, our car's `TimeAnchor`
+  overflowed against a station that sends microseconds, and their car, which takes its clock from our station, went to 1970.
+  **Fixed 2026-12-30** in the C# car and station, the Kotlin and Swift cars and the 23 `-20` recordings: microseconds,
+  later with every message (`[V2G20-1537]`), and `MeterInfo.MeterTimestamp` with them. A station that still sends seconds
+  (EVerest up to 2026.02, Josev, eVDriveFlow) is recognised by its value (`SeccTime`). Live in both directions against
+  2026.10.1, and with our car at 2026.02.1
+  ([run](interop-runs/2026-12-30-everest-2026.10.1-iso20-microseconds/notes.md)).
+- **Our `-20` car stamps with its own clock, not with SECC time.** `[V2G20-1534]` wants SECC time in every header, and
+  that begins with the `TimeStamp` of the station's `SessionSetupRes` (`[V2G20-1536]`). Before it the car sends its best guess,
+  or zero if it has no clock (`[V2G20-1535]`). Ours sends its own clock throughout and never zero. Not visible while both
+  clocks are right; a station that counts from its own start (`[V2G20-1532]`) would see it. C#, Kotlin and Swift.
 - ~~**Our `-20` SECC offers its schedule at `TimeAnchor` 0 too**~~: `Secc20Base.ScheduleExchange`,
   3600 s at 100 W, anchored in 1970. It was the station-side half of the item above, and under
   `[V2G20-1811]` the corrected car could answer it only with a 0-W profile

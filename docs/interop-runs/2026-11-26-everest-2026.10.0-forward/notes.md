@@ -89,6 +89,11 @@ each capped at the lower of 10 kW and the slot. Time before the schedule gets a 
 past its end, and a schedule that has already ended leaves one zero entry. The same session corpus is
 replayed byte for byte by C# (136/136) and Kotlin (18/18). Swift is covered only by the macOS CI.
 
+> **Corrected 2026-12-30.** The anchor below never reached the present in this run. 2026.10.0 is the first station that
+> sends microseconds, and our car took them for seconds, so the anchor overflowed 64 bits in every arm "after the fix".
+> The station accepted it because such a profile overlaps no offered slot
+> ([run](../2026-12-30-everest-2026.10.1-iso20-microseconds/notes.md#finding-1--what-accepted-since-2026-11-27-was-worth)).
+
 **And after the fix**, every DC, MCS and IsoMux Scheduled arm completes, 10 of 10. Their log for the
 first of them, [`sessions/fix-d20.their-side.log`](sessions/fix-d20.their-side.log), shows
 `PowerDeliveryRes` going straight into the charge loop. The failed one before it,

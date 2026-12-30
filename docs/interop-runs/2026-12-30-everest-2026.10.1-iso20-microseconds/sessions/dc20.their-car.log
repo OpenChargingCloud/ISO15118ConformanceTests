@@ -1,0 +1,15 @@
+2026-12-30 15:51:22.632226 [INFO] iso15118_car:Ev  :: Module iso15118_car initialized [2548ms]
+2026-12-30 15:51:22.927180 [INFO] iso15118_car:Ev  :: Ev15118: using the EVCC MAC of interface eth0
+2026-12-30 15:51:22.977883 [INFO] iso15118_car:Ev  :: Ev15118: set_dc_params
+2026-12-30 15:51:29.985214 [INFO] iso15118_car:Ev  :: Ev15118: start_charging requested (DepartureTime 86400 s, EAmount 0 kWh)
+2026-12-30 15:51:30.005724 [INFO] iso15118_car:Ev  :: Ev15118: connected to SECC
+2026-12-30 15:51:30.052024 [INFO] iso15118_car:Ev  :: Ev15118: selected protocol ISO15118-20
+2026-12-30 15:51:30.101632 [INFO] iso15118_car:Ev  :: New session established by EVSE.
+2026-12-30 15:51:30.101705 [INFO] iso15118_car:Ev  :: Ev15118: EVSE id DE*ABC*E1
+2026-12-30 15:51:30.129971 [WARN] iso15118_car:Ev module::ev::ISO15118_evImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: EVSE supports certificate installation service, but this is not implemente
+2026-12-30 15:51:48.133737 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_ERROR.req
+2026-12-30 15:51:48.221925 [INFO] evse_manager:Ev  :: EVSE IEC D-LINK_ERROR with 5 percent PWM: X1, E/F for T_step_EF, then X1/nominal
+2026-12-30 15:51:49.030416 [INFO] iso15118_car:Ev  :: Ev15118: session stopped
+2026-12-30 15:51:51.592631 [INFO] manager          :: SIGTERM of child: iso15118_car (pid: 60514) succeeded.
+2026-12-30 15:51:51.626927 [INFO] manager          :: Module iso15118_car (pid 60514) shutdown [36ms] with status: signal=15
+2026-12-30 15:51:51.646438 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api_sink (signal=15) token_provider (signal=15) ev_m

@@ -11,12 +11,14 @@
 #        CAR=early    state C from the plug-in on, before the V2G session exists
 #        BACKEND=1    our contract service answers what the station publishes (mo-backend-bridge.sh)
 #                     and with it DELAY=<s>, STATUS=Failed or STATUS=silent for that bridge
+#        STATION=dist   another build of theirs, by its folder in ~/everest
+#        TOKEN=plugin   their config authorizes at the plug-in; a second token would take that back
 #        VALIDATOR="--status Accepted [...]"   contract-validator.py answers instead of their dummy
 set -u
 ARM=$1; CONF=$2; shift 2
 EXTRA=("$@")
 E=/home/ahzf/everest
-D=$E/dist-26101
+D=$E/${STATION:-dist-26101}
 REPO=$(cd "$(dirname "$0")/../../../.." && pwd)
 RUN=$E/run/26101-ci20/$ARM
 PROTO=${PROTO:-2}; MODE=${MODE:-dc}; SESSIONS=${SESSIONS:-1}; SDPSEC=${SDPSEC:-10}
@@ -33,7 +35,7 @@ ss -tln | grep -q ':1883 ' || { echo "FAIL: no broker on 1883"; exit 1; }
 rm -rf /tmp/everest-logs; mkdir -p /tmp/everest-logs
 
 echo "### arm $ARM  config $(basename "$CONF")  -$PROTO $MODE  sessions $SESSIONS  sdp $SDPSEC  car $CAR  validator '${VALIDATOR:-dummy}'"
-git -C $E/core-26101 log -1 --format='core-26101 at %h %ci'
+$D/bin/manager --version | grep -o "(everest-framework[^)]*)"
 date -Is
 
 cd "$D" || exit 1
@@ -84,7 +86,7 @@ for s in $(seq 1 "$SESSIONS"); do
 
   # the token comes when the car has chosen EIM, not at the plug-in
   pkill -f mqtt-authorize.sh 2>/dev/null
-  setsid sh $REPO/tools/interop-everest/mqtt-authorize.sh > "$RUN/authorize-$s.log" 2>&1 < /dev/null &
+  [ "${TOKEN:-}" = plugin ] || setsid sh $REPO/tools/interop-everest/mqtt-authorize.sh > "$RUN/authorize-$s.log" 2>&1 < /dev/null &
 
   if [ -n "${BACKEND:-}" ]; then
     # their build's own mosquitto tools where it has them, the system's otherwise
@@ -99,7 +101,7 @@ for s in $(seq 1 "$SESSIONS"); do
     export V2G_INTEROP_SECC="$EP" V2G_INTEROP_PROTOCOL=$PROTO V2G_INTEROP_MODE=$MODE V2G_INTEROP_RECORD=$RUN/rec-$s
     for kv in "${EXTRA[@]}"; do export "$kv"; done
     timeout 330 /usr/bin/dotnet test ISO15118ConformanceTests.Simulation/ISO15118ConformanceTests.Simulation.csproj -c Release \
-      --no-build --artifacts-path /home/ahzf/wsl-artifacts-ci20 -l "console;verbosity=detailed" \
+      --no-build -l "console;verbosity=detailed" \
       --filter "FullyQualifiedName~EverestInteropTests.OurEvcc" > "$RUN/our-evcc-$s.log" 2>&1 < /dev/null
     echo "dotnet test exit $?"
   )

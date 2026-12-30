@@ -16,6 +16,7 @@
  */
 
 using cloud.charging.open.protocols.ISO15118.EXI.Dispatch;
+using cloud.charging.open.protocols.ISO15118.Session;
 using cloud.charging.open.protocols.ISO15118.StateMachines.Iso20;
 using cloud.charging.open.protocols.ISO15118_20.CommonMessages;
 using cloud.charging.open.protocols.ISO15118_20.CommonMessages.Generated;
@@ -46,7 +47,7 @@ internal static class Iso20MoBackend
         var sessionId = request.Header.SessionID;
         var secc      = new Secc20Dc(TimeSpan.FromSeconds(60), TimeProvider.System) { FixedSessionId = sessionId };
 
-        MessageHeaderType Header() => new(sessionId, (UInt64) DateTimeOffset.UtcNow.ToUnixTimeSeconds(), null);
+        MessageHeaderType Header() => new(sessionId, SeccTime.Microseconds(DateTimeOffset.UtcNow), null);
 
         secc.Handle(MessageSet.Iso20CommonMessages, new SessionSetupReq(Header(), "EVCC01"));
         secc.Handle(MessageSet.Iso20CommonMessages, new AuthorizationSetupReq(Header()));

@@ -46,10 +46,10 @@ session goes on to authorization (`[V2G20-1580]`). Before, that would have been 
 
 The program `WWCP_ISO15118_EVCC` now says what the station answered, after how many requests.
 
-## Finding 2 — our `-20` header `TimeStamp` is in seconds and belongs in microseconds. Open
+## Finding 2 — our `-20` header `TimeStamp` is in seconds and belongs in microseconds. Corrected
 
 Table and `[V2G20-1534]` want the `TimeStamp` of every message header in microseconds of SECC time. EVerest has sent it
-that way since 2026.10.0 (2026.02 sent seconds). Our car and our station send and read **seconds**. This has two effects:
+that way since 2026.10.0 (2026.02 sent seconds). Our car and our station sent and read **seconds**. This had two effects:
 
 - **What we send.** All requests within one second carry the same stamp: the 551 requests of `silent` have 56
   different ones. `[V2G20-1537]` wants it to increase with every message. Their station does not complain.
@@ -59,12 +59,11 @@ that way since 2026.10.0 (2026.02 sent seconds). Our car and our station send an
   goes wrong as well: it counts every such stamp as unreadable.
 
 Their station accepts that profile. It compares each entry with the offered slots it overlaps, and this one overlaps
-none. So the "accepted since our car anchors in SECC time" of the
-[2026.10.0 run](../2026-11-26-everest-2026.10.0-forward/notes.md) needs a second look: the build is the first that
-stamps microseconds. That run was not re-examined here.
+none. The same is true of the [2026.10.0 run](../2026-11-26-everest-2026.10.0-forward/notes.md), whose build is the first
+that stamps microseconds.
 
-Not corrected here. It changes what is on the wire in every `-20` message, and with it the recorded corpus and
-all ports, so it is a piece of work of its own ([`open-work.md`](../../open-work.md)).
+Corrected the same day, after these arms, in all three cars, the station and the recorded corpus:
+[the run with microseconds](../2026-12-30-everest-2026.10.1-iso20-microseconds/notes.md).
 
 ## What their station needs to offer the installation
 
@@ -94,7 +93,7 @@ included, in `~/i15118-ci20`:
 
 ```bash
 cd ~/i15118-ci20
-dotnet build ISO15118ConformanceTests.Simulation -c Release --artifacts-path ~/wsl-artifacts-ci20
+dotnet build ISO15118ConformanceTests.Simulation -c Release
 scripts/setup.sh      # OEM hierarchy, the car's TLS certificate, station configs
 scripts/arms.sh       # all arms but install-before; under a minute each, silent a minute and a half
 python3 scripts/relay.py ~/everest/run/26101-ci20

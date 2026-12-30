@@ -1,0 +1,39 @@
+# now
+26101-ci20/eim/rec-1
+   car     67 messages; second one 1798641507248657, as microseconds 2026-12-30 14:38:27.248657; 65 of the 65 after it are later than the one before
+   station 67 messages; second one 1798641507249585, as microseconds 2026-12-30 14:38:27.249585; 65 of the 65 after it are later than the one before
+   anchor  1798641513000000 = 2026-12-30 14:38:33.000000, the station's last stamp in whole seconds
+26101-ci20/install/rec-1
+   car     75 messages; second one 1798641549678936, as microseconds 2026-12-30 14:39:09.678936; 73 of the 73 after it are later than the one before
+   station 75 messages; second one 1798641549679960, as microseconds 2026-12-30 14:39:09.679960; 72 of the 73 after it are later than the one before
+   anchor  1798641556000000 = 2026-12-30 14:39:16.000000, the station's last stamp in whole seconds
+26101-ci20/d20-2602/rec-1
+   car     66 messages; second one 1798642461207327, as microseconds 2026-12-30 14:54:21.207327; 64 of the 64 after it are later than the one before
+   station 66 messages; second one 1798642461, as microseconds 1970-01-01 00:29:58.642461; 6 of the 64 after it are later than the one before
+   anchor  1798642466000000 = 2026-12-30 14:54:26.000000, the station's last stamp in whole seconds
+26101-us/dc20/rec
+   car     709 messages; second one 1798642290087685, as microseconds 2026-12-30 14:51:30.087685; 707 of the 707 after it are later than the one before
+   station 709 messages; second one 1798642290128216, as microseconds 2026-12-30 14:51:30.128216; 707 of the 707 after it are later than the one before
+   anchor  1798642290641771 = 2026-12-30 14:51:30.641771, from the clock the car stamps with
+26101-us/ac20/rec
+   car     935 messages; second one 1798642332096781, as microseconds 2026-12-30 14:52:12.096781; 933 of the 933 after it are later than the one before
+   station 935 messages; second one 1798642332139465, as microseconds 2026-12-30 14:52:12.139465; 933 of the 933 after it are later than the one before
+   anchor  1798642332310849 = 2026-12-30 14:52:12.310849, from the clock the car stamps with
+
+# before: our car at 2026.10.0 after its correction of 2026-11-27, their car at our station the same night
+2610-fwd/fix-d20/rec-1
+   car     70 messages; second one 1795735181, as microseconds 1970-01-01 00:29:55.735181; 9 of the 68 after it are later than the one before
+   station 70 messages; second one 1795735181796890, as microseconds 2026-11-26 23:19:41.796890; 68 of the 68 after it are later than the one before
+   anchor  6401012725701493248, the last stamp x 10^6 cut to 64 bits
+2610-fwd/stop-ac20/rec-1
+   car     14 messages; second one 1795741529, as microseconds 1970-01-01 00:29:55.741529; 2 of the 12 after it are later than the one before
+   station 14 messages; second one 1795741529058285, as microseconds 2026-11-27 01:05:29.058285; 12 of the 12 after it are later than the one before
+   anchor  6407354487777493248, the last stamp x 10^6 cut to 64 bits
+2610/anchor-dc20-strict/rec
+   car     707 messages; second one 1795737955, as microseconds 1970-01-01 00:29:55.737955; 705 of the 705 after it are later than the one before
+   station 707 messages; second one 1795737937, as microseconds 1970-01-01 00:29:55.737937; 18 of the 705 after it are later than the one before
+   anchor  1796210062 = 1970-01-01 00:29:56.210062, from the clock the car stamps with
+2610/anchor-ac20-strict/rec
+   car     911 messages; second one 1795737897, as microseconds 1970-01-01 00:29:55.737897; 909 of the 909 after it are later than the one before
+   station 911 messages; second one 1795737884, as microseconds 1970-01-01 00:29:55.737884; 25 of the 909 after it are later than the one before
+   anchor  1795956508 = 1970-01-01 00:29:55.956508, from the clock the car stamps with
