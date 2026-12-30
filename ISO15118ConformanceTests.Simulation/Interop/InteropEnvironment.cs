@@ -548,6 +548,29 @@ internal static class InteropEnvironment
                : null;
 
     /// <summary>
+    /// <c>V2G_INTEROP_CAR_CLOCK=-86400</c> — our <c>-20</c> car's own clock is that many seconds off;
+    /// <c>unset</c> starts it at 1970, as in a car that was never told the time. Without it the car has this
+    /// machine's clock.
+    /// </summary>
+    /// <remarks>
+    /// Two right clocks cannot show whether a car stamps in its own time or in the station's
+    /// ([V2G20-1534]). Only the state machine gets this clock; TLS keeps the real one.
+    /// </remarks>
+    public static TimeProvider CarClock()
+        => Read("V2G_INTEROP_CAR_CLOCK") switch
+           {
+               null or ""                                    => TimeProvider.System,
+               "unset"                                       => new ShiftedClock(DateTimeOffset.UnixEpoch - DateTimeOffset.UtcNow),
+               var text when Int64.TryParse(text, out var s) => new ShiftedClock(TimeSpan.FromSeconds(s)),
+               var text                                      => throw new ArgumentException($"V2G_INTEROP_CAR_CLOCK={text}: seconds, or 'unset'.")
+           };
+
+    private sealed class ShiftedClock(TimeSpan by) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => base.GetUtcNow() + by;
+    }
+
+    /// <summary>
     /// How long the whole session may take, derived rather than guessed: a battery-driven charge loop runs
     /// until the car is done, and at a real <see cref="ChargeLoopInterval"/> that is minutes, not the
     /// 180 s an ordinary run gets.
@@ -749,7 +772,8 @@ internal static class InteropEnvironment
 
 
     /// <summary>
-    /// ISO 15118-2 contract provisioning for the EVCC side. <c>V2G_INTEROP_PROVISION</c> is
+    /// Contract provisioning for the EVCC side, in both protocols; -20 has no update.
+    /// <c>V2G_INTEROP_PROVISION</c> is
     /// <c>install</c> or <c>update</c>; <c>V2G_INTEROP_PROVISION_CERT</c> a PKCS#12 holding the
     /// credential that plays the part — the <b>OEM provisioning</b> certificate for an installation, the
     /// <b>expiring contract</b> for an update — with its private key, and
@@ -969,9 +993,10 @@ internal static class InteropEnvironment
                             ?? throw new InvalidOperationException(
                                    "V2G_INTEROP_PROVISION_CERT: the private key cannot do ECDH.");
 
-        if (signKey.KeySize != 256)
+        var transportKeySize = ProtocolAndMode().Protocol == ProtocolVariant.Iso15118_20 ? 521 : 256;
+        if (signKey.KeySize != transportKeySize)
             TestContext.Out.WriteLine(
-                $"WARNING: the provisioning key is {signKey.KeySize}-bit; -2 key transport is P-256 only, "
+                $"WARNING: the provisioning key is {signKey.KeySize}-bit; key transport in this protocol is P-{transportKeySize} only, "
               + "so the response will not be decryptable. Recording the run anyway — the refusal or the "
               + "failure is the measurement.");
 
@@ -982,6 +1007,13 @@ internal static class InteropEnvironment
         TestContext.Out.WriteLine(
             $"Provisioning: {which} with {leaf.Subject} (+{subCertificates.Length} sub-CA(s)), "
           + $"{signKey.KeySize}-bit EC.");
+
+        // For a station's check of the request's signature: the certificate stays, the key does not belong to it.
+        if (Read("V2G_INTEROP_PROVISION_WRONG_KEY") == "1")
+        {
+            signKey = ECDsa.Create(signKey.ExportParameters(false).Curve);
+            TestContext.Out.WriteLine("Provisioning: signing with a key the certificate does not belong to.");
+        }
 
         return new Iso2CertInstallOptions(
                    leaf.RawData, signKey, agreement, which,

@@ -945,6 +945,25 @@ The element is reachable from here since the same day (`Evcc20Base.SupportedServ
 `V2G_INTEROP_SERVICE_IDS`), and what our station made of one is recorded rather than acted on —
 `Secc20Base.SupportedServiceIdsRequestedByEv`, four tests in `Iso20ServiceFilterTests`.
 
+### The `-20` clock: whose time, in which unit, and who sets it
+
+- **`[V2G20-1534]`**: the `TimeStamp` of every message header is SECC time in **microseconds**. `MeterInfo.MeterTimestamp`
+  is microseconds as well, by its table. `-2` has seconds in `EVSETimeStamp` and `TMeter`, and so had we in `-20` until
+  2026-12-30.
+- **`[V2G20-1536]`**: the station's `SessionSetupRes` sets the reference. **`[V2G20-1535]`**: the `SessionSetupReq` before it
+  carries the car's best guess, or zero if it has none.
+- **`[V2G20-1537]`**: each side's stamps increase with every message. **`[V2G20-1538]`** exempts the car's first two, because
+  its clock may be set back in between.
+- **`[V2G20-1532]`**: SECC time need not be UTC. A station may count from its own start, so a small number is not an error
+  by itself. **`[V2G20-1533]`**: SECC time never decides whether a certificate has expired.
+- **`[V2G20-1529]`**: every other time and anchor is SECC time too, but each table has its own unit. `PowerSchedule` counts in
+  milliseconds, the price schedules and `EVPowerProfile` in microseconds, the entries' durations in seconds.
+
+What the field does: EVerest sends microseconds since 2026.10.0. EVerest 2026.02, Josev and eVDriveFlow send seconds.
+([run](interop-runs/2026-12-30-everest-2026.10.1-iso20-microseconds/notes.md)) A station may stamp a response well before it
+sends it, EVerest up to 100 ms. The car then runs behind SECC time by that much, for the whole session.
+([run](interop-runs/2026-12-30-everest-2026.10.1-iso20-secc-time/notes.md))
+
 ### The sign of the `-20` discharge limits
 
 Read on 2026-11-28 in the FDIS, because our cars and stations send `EVMaximumDischargePower` and its

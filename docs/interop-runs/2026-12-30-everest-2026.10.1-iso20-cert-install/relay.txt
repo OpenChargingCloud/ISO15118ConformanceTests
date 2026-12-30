@@ -1,0 +1,28 @@
+install: 8 request(s), 2 different; octets that change: [20]; answers of [264, 2037] octets, the last one 2037
+   request: service 2125, wire 2125, identical True
+   answer: service 2037, wire 2037, identical True
+   header TimeStamp: car (1798638409, 's')  station (1798638409227634, 'us')
+   anchor in our PowerDeliveryReq = station stamp x 10^6 mod 2^64: {9304241752650493248}
+slow: 56 request(s), 7 different; octets that change: [20]; answers of [264, 2036] octets, the last one 2036
+   request: service 2125, wire 2125, identical True
+   answer: service 2036, wire 2036, identical True
+   header TimeStamp: car (1798638455, 's')  station (1798638455593632, 'us')
+   anchor in our PowerDeliveryReq = station stamp x 10^6 mod 2^64: {9304292178864493248}
+refused: 10 request(s), 2 different; octets that change: [20]; answers of [264] octets, the last one 264
+   request: service 2125, wire 2125, identical True
+   answer: service 2040, wire 264, identical False
+   header TimeStamp: car (1798638508, 's')  station (1798638508081515, 'us')
+   anchor in our PowerDeliveryReq = station stamp x 10^6 mod 2^64: {9304340938056493248}
+silent: 551 request(s), 56 different; octets that change: [19, 20, 21]; answers of [264] octets, the last one 264
+   request: nothing at the service
+   answer: nothing at the service
+   header TimeStamp: car (1798638556, 's')  station (1798638556685695, 'us')
+   anchor in our PowerDeliveryReq = station stamp x 10^6 mod 2^64: {9304442525020493248}
+wrong-key: 1 request(s), 1 different; octets that change: []; answers of [264] octets, the last one 264
+   request: nothing at the service
+   answer: nothing at the service
+   header TimeStamp: car (1798638911, 's')  station (1798638911881632, 'us')
+install-before: 1 request(s), 1 different; octets that change: []; answers of [264] octets, the last one 264
+   request: service 2125, wire 2125, identical True
+   answer: service 2038, wire 264, identical False
+   header TimeStamp: car (1798637953, 's')  station (1798637953220051, 'us')

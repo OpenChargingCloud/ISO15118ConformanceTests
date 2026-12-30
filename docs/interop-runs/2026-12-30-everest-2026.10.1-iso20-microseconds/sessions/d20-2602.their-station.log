@@ -1,0 +1,67 @@
+2026-12-30 15:53:59.616428 [INFO] iso15118_charge  :: Module iso15118_charger initialized [2463ms]
+2026-12-30 15:54:00.462573 [WARN] auth:Auth       void module::ReservationHandler::load_reservations() :: Can not load reservations because no storage was configured.
+2026-12-30 15:54:01.009727 [INFO] iso15118_charge  :: Using ethernet interface: eth0
+2026-12-30 15:54:01.009839 [INFO] iso15118_charge  :: Starting SDP server with address: ::
+2026-12-30 15:54:13.821546 [INFO] evse_manager:Ev  :: EVSE ISO SLAC MATCHED
+2026-12-30 15:54:13.821624 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_READY (true)
+2026-12-30 15:54:14.761950 [INFO] iso15118_charge  :: Got SDP request from fe80::215:5dff:fe9a:e660%eth0
+2026-12-30 15:54:14.762501 [INFO] iso15118_charge  :: Created logfile at: /home/ahzf/everest/dist/./261230_14-54-14.yaml
+2026-12-30 15:54:21.052737 [INFO] iso15118_charge  :: Incoming connection from [fe80::215:5dff:fe9a:e660%eth0]:34830
+2026-12-30 15:54:21.086761 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SupportedAppProtocolReq
+2026-12-30 15:54:21.148964 [INFO] iso15118_charge  :: Received session setup with evccid: EVCC01
+2026-12-30 15:54:21.149350 [INFO] evse_manager:Ev  :: EVSE ISO V2G SupportedAppProtocolRes
+2026-12-30 15:54:21.149610 [INFO] iso15118_charge  :: New session created with session_id: 0xA4, 0x9C, 0x39, 0xAA, 0xAE, 0x6A, 0xF6, 0x5A
+2026-12-30 15:54:21.149739 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SessionSetupReq
+2026-12-30 15:54:21.193391 [INFO] evse_manager:Ev  :: EVSE ISO V2G SessionSetupRes
+2026-12-30 15:54:21.208162 [INFO] iso15118_charge  :: Timestamp: 351955743
+2026-12-30 15:54:21.209229 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationSetupReq
+2026-12-30 15:54:21.297397 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationSetupRes
+2026-12-30 15:54:21.297721 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-30 15:54:21.425507 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-30 15:54:21.426104 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G ServiceDiscoveryReq
+2026-12-30 15:54:21.487856 [INFO] evse_manager:Ev  :: EVSE ISO V2G ServiceDiscoveryRes
+2026-12-30 15:54:21.491867 [INFO] iso15118_charge  :: Requested info about ServiceID: 2
+2026-12-30 15:54:21.492918 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G ServiceDetailReq
+2026-12-30 15:54:21.587977 [INFO] evse_manager:Ev  :: EVSE ISO V2G ServiceDetailRes
+2026-12-30 15:54:21.591661 [INFO] iso15118_charge  :: Selected DC service parameters: control mode: Scheduled, mobility needs mode: ProvidedByEvcc
+2026-12-30 15:54:21.592628 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G ServiceSelectionReq
+2026-12-30 15:54:21.633644 [INFO] evse_manager:Ev  ::                                     CAR ISO EV selected service: DC
+2026-12-30 15:54:21.687833 [INFO] evse_manager:Ev  :: EVSE ISO V2G ServiceSelectionRes
+2026-12-30 15:54:21.692024 [INFO] iso15118_charge  :: Max charge current 200.000000A
+2026-12-30 15:54:21.693057 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcChargeParameterDiscoveryReq
+2026-12-30 15:54:21.829507 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcChargeParameterDiscoveryRes
+2026-12-30 15:54:21.829848 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G ScheduleExchangeReq
+2026-12-30 15:54:21.888267 [INFO] evse_manager:Ev  :: EVSE ISO V2G ScheduleExchangeRes
+2026-12-30 15:54:21.937381 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcCableCheckReq
+2026-12-30 15:54:21.937588 [INFO] evse_manager:Ev  :: EVSE ISO Start cable check...
+2026-12-30 15:54:21.937791 [INFO] evse_manager:Ev  ::                                     CAR ISO DC HLC Close contactor (in CableCheck)
+2026-12-30 15:54:21.988389 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcCableCheckRes
+2026-12-30 15:54:22.043742 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcCableCheckReq
+2026-12-30 15:54:22.088366 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcCableCheckRes
+2026-12-30 15:54:22.149307 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcCableCheckReq
+2026-12-30 15:54:22.188517 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcCableCheckRes
+2026-12-30 15:54:23.498749 [INFO] evse_manager:Ev  :: EVSE ISO Change HLC Limits: 22080W/200A, target_voltage 0, actual_voltage 500, bpt_active false
+2026-12-30 15:54:23.589452 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcCableCheckReq
+2026-12-30 15:54:23.589863 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcCableCheckRes
+2026-12-30 15:54:23.643480 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcCableCheckReq
+2026-12-30 15:54:23.690026 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcCableCheckRes
+2026-12-30 15:54:23.777502 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcCableCheckReq
+2026-12-30 15:54:26.894334 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcPreChargeReq
+2026-12-30 15:54:27.009587 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcPreChargeRes
+2026-12-30 15:54:27.009985 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G PowerDeliveryReq
+2026-12-30 15:54:27.093825 [INFO] evse_manager:Ev  :: EVSE ISO V2G PowerDeliveryRes
+2026-12-30 15:54:27.100027 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcChargeLoopReq
+2026-12-30 15:54:27.201287 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcChargeLoopRes
+2026-12-30 15:54:27.246348 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcChargeLoopReq
+2026-12-30 15:54:27.301673 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcChargeLoopRes
+2026-12-30 15:54:27.349478 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcChargeLoopReq
+2026-12-30 15:54:27.393280 [WARN] evse_manager:Ev void module::EvseManager::process_dc_ev_target_voltage_current(const types::iso15118::DcEvseMaximumLimits&) :: EV ignores new EVSE max limits. Setting target current to n
+2026-12-30 15:54:27.393681 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcChargeLoopRes
+2026-12-30 15:54:27.481479 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G PowerDeliveryReq
+2026-12-30 15:54:27.525428 [INFO] evse_manager:Ev  :: EVSE ISO V2G PowerDeliveryRes
+2026-12-30 15:54:27.525694 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcWeldingDetectionReq
+2026-12-30 15:54:27.617456 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcWeldingDetectionRes
+2026-12-30 15:54:27.617822 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SessionStopReq
+2026-12-30 15:54:27.694337 [INFO] evse_manager:Ev  :: EVSE ISO V2G SessionStopRes
+2026-12-30 15:54:27.786952 [INFO] evse_manager:Ev  :: EVSE ISO Change HLC Limits: 22080W/55.2A, target_voltage 400, actual_voltage 0, bpt_active false
+2026-12-30 15:54:32.693536 [INFO] iso15118_charge  :: Closing TCP connection

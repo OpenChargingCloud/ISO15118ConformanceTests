@@ -1,0 +1,105 @@
+2026-12-30 14:46:27.264097 [INFO] iso15118_charge  :: Module iso15118_charger initialized [2541ms]
+2026-12-30 14:46:27.666490 [INFO] iso15118_charge  :: SECC leaf certificate /home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem (prime256v1) is presented on TLS 1.2 (ISO 15118-2)
+2026-12-30 14:46:27.709801 [WARN] iso15118_charge std::vector<iso15118::config::ChainConfig> module::charger::map_valid_chains(const types::evse_security::GetCertificateFullInfoResult&) :: get_all_valid_certificates_info returned non-Accepted status: NotFoundValid
+2026-12-30 14:46:28.150239 [INFO] iso15118_charge  :: debug_mode enabled: publishing v2g_messages (message id plus the raw V2GTP frame as hex and base64) and ev_app_protocol
+2026-12-30 14:46:28.635533 [INFO] iso15118_charge  :: SECC leaf certificate /home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem (prime256v1) is presented on TLS 1.2 (ISO 15118-2)
+2026-12-30 14:46:28.680900 [WARN] iso15118_charge std::vector<iso15118::config::ChainConfig> module::charger::map_valid_chains(const types::evse_security::GetCertificateFullInfoResult&) :: get_all_valid_certificates_info returned non-Accepted status: NotFoundValid
+2026-12-30 14:46:28.680994 [INFO] iso15118_charge  :: SSL config refresh: applying SSL config with 1 chain(s)
+2026-12-30 14:46:28.681631 [INFO] iso15118_charge  :: Network device eth0 appeared
+2026-12-30 14:46:28.730717 [INFO] iso15118_charge  :: Starting SDP server with address: ::
+2026-12-30 14:46:28.730868 [INFO] iso15118_charge  :: Using ethernet interface: eth0
+2026-12-30 14:46:42.719854 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_READY (true)
+2026-12-30 14:46:42.792636 [INFO] iso15118_charge  :: V2G communication setup timeout started (18000 ms)
+2026-12-30 14:46:43.320975 [INFO] iso15118_charge  :: Got SDP request from fe80::215:5dff:fe9a:e660%eth0
+2026-12-30 14:46:43.321252 [INFO] iso15118_charge  :: Start TLS server [fe80::215:5dff:fe9a:e660%eth0]:50000
+2026-12-30 14:46:48.786999 [INFO] iso15118_charge  :: Incoming connection from [fe80::215:5dff:fe9a:e660%eth0]:59626
+2026-12-30 14:46:48.787147 [INFO] iso15118_charge  :: Accepted connection on port 50000
+2026-12-30 14:46:48.787461 [INFO] iso15118_charge  :: V2G communication setup timeout anchored at TCP/TLS establishment
+2026-12-30 14:46:48.938013 [INFO] iso15118_charge  :: Client supports TLS1.3: Change verify mode to SSL_VERIFY_PEER and SSL_VERIFY_FAIL_IF_NO_PEER_CERT
+2026-12-30 14:46:48.938551 [ERRO] iso15118_charge module::charger::ISO15118_chargerImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: OcspCache::lookup: not in cache: c88bbd7d29d418d4a935d1b6f5ffce310fafdeca
+2026-12-30 14:46:48.981648 [INFO] iso15118_charge  :: Handshake complete!
+2026-12-30 14:46:48.981793 [INFO] iso15118_charge  :: Vehicle Cert is available
+2026-12-30 14:46:49.019347 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SupportedAppProtocolReq
+2026-12-30 14:46:49.119548 [INFO] evse_manager:Ev  :: EVSE ISO V2G SupportedAppProtocolRes
+2026-12-30 14:46:49.189164 [INFO] iso15118_charge  :: Received session setup with evccid: EVCC01
+2026-12-30 14:46:49.189620 [INFO] iso15118_charge  :: New session created with session_id: 0x72, 0x9E, 0x8E, 0x84, 0x62, 0xDD, 0x09, 0xDA
+2026-12-30 14:46:49.189746 [INFO] iso15118_charge  :: V2G session established (SessionSetupReq received); communication setup timeout cancelled
+2026-12-30 14:46:49.190641 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SessionSetupReq
+2026-12-30 14:46:49.233845 [INFO] evse_manager:Ev  :: EVSE ISO V2G SessionSetupRes
+2026-12-30 14:46:49.234233 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationSetupReq
+2026-12-30 14:46:49.350807 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationSetupRes
+2026-12-30 14:46:49.446487 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CertificateInstallationReq
+2026-12-30 14:46:49.496802 [INFO] evse_manager:Ev  :: EVSE ISO V2G CertificateInstallationRes
+2026-12-30 14:46:49.497054 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CertificateInstallationReq
+2026-12-30 14:46:49.541971 [INFO] evse_manager:Ev  :: EVSE ISO V2G CertificateInstallationRes
+    ... 8 more lines of the same exchange ...
+2026-12-30 14:46:49.998318 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CertificateInstallationReq
+2026-12-30 14:46:50.041826 [INFO] evse_manager:Ev  :: EVSE ISO V2G CertificateInstallationRes
+2026-12-30 14:46:50.086535 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CertificateInstallationReq
+2026-12-30 14:46:50.130297 [INFO] evse_manager:Ev  :: EVSE ISO V2G CertificateInstallationRes
+2026-12-30 14:46:50.289491 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-30 14:46:50.289820 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-30 14:46:50.394024 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-30 14:46:50.394361 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+    ... 1 more lines of the same exchange ...
+2026-12-30 14:46:50.490542 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-30 14:46:50.544105 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-30 14:46:50.593778 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-30 14:46:50.682190 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-30 14:46:50.682546 [INFO] evse_manager:Ev  :: EVSE IEC EIM Authorization received
+2026-12-30 14:46:50.726400 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-30 14:46:50.769947 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-30 14:46:50.814478 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-30 14:46:50.814784 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G ServiceDiscoveryReq
+2026-12-30 14:46:50.894052 [INFO] iso15118_charge  :: Requested info about ServiceID: 2
+2026-12-30 14:46:50.945744 [INFO] evse_manager:Ev  :: EVSE ISO V2G ServiceDiscoveryRes
+2026-12-30 14:46:50.946025 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G ServiceDetailReq
+2026-12-30 14:46:50.990942 [INFO] evse_manager:Ev  :: EVSE ISO V2G ServiceDetailRes
+2026-12-30 14:46:50.993826 [INFO] iso15118_charge  :: Selected DC service parameters: control mode: Scheduled, mobility needs mode: ProvidedByEvcc
+2026-12-30 14:46:51.077791 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G ServiceSelectionReq
+2026-12-30 14:46:51.094299 [INFO] iso15118_charge  :: Max charge current 200.000000A
+2026-12-30 14:46:51.121851 [INFO] evse_manager:Ev  :: EVSE ISO V2G ServiceSelectionRes
+2026-12-30 14:46:51.122153 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcChargeParameterDiscoveryReq
+2026-12-30 14:46:51.210020 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcChargeParameterDiscoveryRes
+2026-12-30 14:46:51.210395 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G ScheduleExchangeReq
+2026-12-30 14:46:51.291761 [INFO] evse_manager:Ev  :: EVSE ISO V2G ScheduleExchangeRes
+2026-12-30 14:46:51.310013 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcCableCheckReq
+2026-12-30 14:46:51.310437 [INFO] evse_manager:Ev  ::                                     CAR ISO DC HLC Close contactor (in CableCheck)
+2026-12-30 14:46:51.453771 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcCableCheckRes
+2026-12-30 14:46:51.454430 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcCableCheckReq
+2026-12-30 14:46:51.498179 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcCableCheckRes
+2026-12-30 14:46:51.545694 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcCableCheckReq
+    ... 103 more lines of the same exchange ...
+2026-12-30 14:46:56.758061 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcCableCheckReq
+2026-12-30 14:46:56.802547 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcCableCheckRes
+2026-12-30 14:46:56.934399 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcCableCheckReq
+2026-12-30 14:46:56.934737 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcCableCheckRes
+2026-12-30 14:46:56.934893 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcPreChargeReq
+2026-12-30 14:46:57.022176 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcPreChargeRes
+2026-12-30 14:46:57.022521 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G PowerDeliveryReq
+2026-12-30 14:46:57.121675 [INFO] evse_manager:Ev  :: EVSE ISO V2G PowerDeliveryRes
+2026-12-30 14:46:57.122269 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcChargeLoopReq
+2026-12-30 14:46:57.210202 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcChargeLoopRes
+2026-12-30 14:46:57.301859 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcChargeLoopReq
+2026-12-30 14:46:57.302217 [INFO] evse_manager:Ev  :: ConnSetup | HLC_PWM_5%_ON: 747 ms | D-LINK_READY: 1787 ms | Auth EIM Done: 7916 ms | Total: 11036 ms
+2026-12-30 14:46:57.315577 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcChargeLoopRes
+2026-12-30 14:46:57.358512 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcChargeLoopReq
+2026-12-30 14:46:57.446326 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcChargeLoopRes
+2026-12-30 14:46:57.490289 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G PowerDeliveryReq
+2026-12-30 14:46:57.581865 [INFO] evse_manager:Ev  ::                                     CAR ISO DC HLC Open contactor
+2026-12-30 14:46:58.884747 [WARN] iso15118_charge module::charger::ISO15118_chargerImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: Power path not reported off within 1400ms, sending PowerDeliveryRes anyway
+2026-12-30 14:46:58.922187 [INFO] evse_manager:Ev  :: EVSE ISO V2G PowerDeliveryRes
+2026-12-30 14:46:58.922521 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G DcWeldingDetectionReq
+2026-12-30 14:46:59.898416 [INFO] evse_manager:Ev  :: EVSE ISO V2G DcWeldingDetectionRes
+2026-12-30 14:46:59.942040 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SessionStopReq
+2026-12-30 14:46:59.990271 [INFO] evse_manager:Ev  :: EVSE ISO V2G SessionStopRes
+2026-12-30 14:47:00.048095 [ERRO] iso15118_charge module::charger::ISO15118_chargerImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: SSL_read: 0 1 error:0A000126:SSL routines::unexpected eof while reading
+2026-12-30 14:47:00.048193 [INFO] iso15118_charge  :: TCP connection closed by the peer
+2026-12-30 14:47:00.048212 [INFO] iso15118_charge  :: Closing TLS connection
+2026-12-30 14:47:00.048400 [INFO] iso15118_charge  :: TLS connection closed
+2026-12-30 14:47:00.048425 [INFO] iso15118_charge  :: Connection is closed
+2026-12-30 14:47:00.050325 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_TERMINATE.req
+2026-12-30 14:47:00.143829 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_READY (false)
+2026-12-30 14:47:05.473924 [INFO] manager          :: SIGTERM of child: iso15118_charger (pid: 16874) succeeded.
+2026-12-30 14:47:05.478227 [INFO] manager          :: Module iso15118_charger (pid 16874) shutdown [7ms] with status: signal=15
+2026-12-30 14:47:05.489454 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) api_sink (signal=15) auth (signal=15) energy_manager (signal=15) error_history (signal=15) ev_api (signal=15) ev_manager (signal=15) evse_security (signal=15) grid_connection_point (signal=15) ovm (signal=15) imd (signal=15) iso15118_car (signal=15) slac (signal=15) yeti_driver (signal=15) iso15118_charger (signal=15) powersupply_dc (signal=15) token_provider (signal=15) evse_manager (signal=15) token_validator (signal=15)

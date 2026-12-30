@@ -1,0 +1,16 @@
+2026-12-30 15:52:04.613692 [INFO] iso15118_car:Ev  :: Module iso15118_car initialized [2382ms]
+2026-12-30 15:52:04.757653 [INFO] iso15118_car:Ev  :: Ev15118: using the EVCC MAC of interface eth0
+2026-12-30 15:52:04.760301 [INFO] iso15118_car:Ev  :: Ev15118: set_dc_params
+2026-12-30 15:52:12.002168 [INFO] iso15118_car:Ev  :: Ev15118: start_charging requested (DepartureTime 86400 s, EAmount 0 kWh)
+2026-12-30 15:52:12.025244 [INFO] iso15118_car:Ev  :: Ev15118: connected to SECC
+2026-12-30 15:52:12.062748 [INFO] iso15118_car:Ev  :: Ev15118: selected protocol ISO15118-20
+2026-12-30 15:52:12.112496 [INFO] iso15118_car:Ev  :: New session established by EVSE.
+2026-12-30 15:52:12.112633 [INFO] iso15118_car:Ev  :: Ev15118: EVSE id DE*ABC*E1
+2026-12-30 15:52:12.141673 [WARN] iso15118_car:Ev module::ev::ISO15118_evImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: EVSE supports certificate installation service, but this is not implemente
+2026-12-30 15:52:12.230945 [WARN] iso15118_car:Ev module::ev::ISO15118_evImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: No Scheduled parameter set offers the preferred ThreePhase connector; sele
+2026-12-30 15:52:12.292161 [INFO] iso15118_car:Ev  :: Ev15118: AC EVSE limits: max charge power 22000 W, min charge power 0 W
+2026-12-30 15:52:29.961478 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_ERROR.req
+2026-12-30 15:52:36.725224 [INFO] iso15118_car:Ev  :: Ev15118: session stopped
+2026-12-30 15:52:38.987199 [INFO] manager          :: SIGTERM of child: iso15118_car (pid: 62487) succeeded.
+2026-12-30 15:52:38.993588 [INFO] manager          :: Module iso15118_car (pid 62487) shutdown [9ms] with status: signal=15
+2026-12-30 15:52:38.995770 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) api_sink (signal=15) auth (signal=15

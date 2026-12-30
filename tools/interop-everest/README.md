@@ -565,6 +565,18 @@ and their station is conformant and the session still fails, which is a fact abo
 either implementation
 ([`…-iso2-cert-install`](../../docs/interop-runs/2026-08-11-everest-iso2-cert-install/notes.md)).
 
+**The same in `-20`** goes with `V2G_INTEROP_PROTOCOL=20`, against `Evse15118D20` of 2026.10.x over mutual TLS. The
+OEM certificate has to be P-521, there is no `update`, and the station keeps the car waiting about 55 s for the
+backend. Two switches in their config are not enough: a session their dummy token provider has authorized at the
+plug-in is offered no installation, so point its `connector_id` elsewhere and let `mqtt-authorize.sh` answer when
+the station asks. `mo-backend-bridge.sh` knows `DELAY=<s>`, `STATUS=Failed` and `STATUS=silent`, and
+`V2G_INTEROP_PROVISION_WRONG_KEY=1` signs with a foreign key
+([`…-iso20-cert-install`](../../docs/interop-runs/2026-12-30-everest-2026.10.1-iso20-cert-install/notes.md)).
+
+**`V2G_INTEROP_CAR_CLOCK=<seconds>`** puts our `-20` car's own clock off by that much, `unset` starts it in 1970. Two right
+clocks cannot show in whose time a car stamps
+([`…-iso20-secc-time`](../../docs/interop-runs/2026-12-30-everest-2026.10.1-iso20-secc-time/notes.md)).
+
 **`update` needs one more variable, and the reason is worth reading before using it.** Their
 advertisement offers parameter-set-ID **1** only — Update is an explicit `TODO` — so a car pairing
 *Update → set 2*, which is what a conformant one does and what ours does by default, is answered

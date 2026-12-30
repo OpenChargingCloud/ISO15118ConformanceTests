@@ -116,13 +116,13 @@ public class EverestInteropTests
         using var cts = new CancellationTokenSource(sessionBudget);
 
         // Stand in as the certificate-provisioning backend their station publishes to, if the run asks
-        // for it. Started *before* the session, because the window it has to answer in is 4,5 s wide and
-        // opens the moment our CertificateInstallationReq arrives. Same process as the car on purpose:
+        // for it. Started *before* the session, because the window it has to answer in is 4,5 s wide in -2
+        // and opens the moment our CertificateInstallationReq arrives. Same process as the car on purpose:
         // two dotnet test runs racing a 4,5 s window is a coordination problem this does not need.
         var backendDirectory = InteropEnvironment.Read("V2G_INTEROP_PROVISION_BACKEND");
         var backend = String.IsNullOrEmpty(backendDirectory)
                           ? null
-                          : Iso2MoBackend.RunOnceAsync(backendDirectory, cts.Token);
+                          : Iso2MoBackend.RunOnceAsync(backendDirectory, cts.Token, protocol);
 
         if (backend is not null)
             TestContext.Out.WriteLine($"MO backend: waiting for a forwarded request in {backendDirectory}");
@@ -198,7 +198,19 @@ public class EverestInteropTests
                                           : "never saw a forwarded request — their station published nothing, "
                                           + "or the bridge did not carry it"));
 
-            if (outcome.Provisioning is { } p)
+            if (outcome.Provisioning is { Requests: { } requests } p20)
+                TestContext.Out.WriteLine(
+                    "Contract provisioning (-20): "
+                  + (requests == 0
+                         ? "the station did not offer the installation in its AuthorizationSetupRes, so nothing was asked"
+                         : $"{requests} request(s), last answer {p20.ResponseCode}; "
+                         + (p20.ContractSubject is null
+                                ? "no contract"
+                                : $"issued {p20.ContractSubject}, "
+                                + $"response signature {(p20.SignatureOk ? "verified" : "NOT verified")} ([V2G20-1078]), "
+                                + $"contract key {(p20.KeyRecovered ? "recovered and matched" : "NOT recovered")}")));
+
+            else if (outcome.Provisioning is { } p)
                 TestContext.Out.WriteLine(
                     $"Contract provisioning ({p.Action}): "
                   + (p.Offered

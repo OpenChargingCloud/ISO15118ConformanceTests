@@ -1,0 +1,23 @@
+Test run for /home/ahzf/wsl-artifacts-ci20/bin/ISO15118ConformanceTests.Simulation/release/ISO15118ConformanceTests.Simulation.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+/home/ahzf/wsl-artifacts-ci20/bin/ISO15118ConformanceTests.Simulation/release/ISO15118ConformanceTests.Simulation.dll
+NUnit Adapter 6.3.1.0: Test execution started
+Running selected tests in /home/ahzf/wsl-artifacts-ci20/bin/ISO15118ConformanceTests.Simulation/release/ISO15118ConformanceTests.Simulation.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Explicit run
+MO backend: waiting for a forwarded request in /home/ahzf/everest/run/26101-ci20/slow/backend
+Connecting to their SECC at [fe80::215:5dff:fe9a:e660%2]:50000 ...
+TLS: Tls13, TLS_AES_256_GCM_SHA384, their station DC=CPO, C=DE, O=EVerest, CN=SECCCert, we presented DC=OEM, C=DE, O=Pionix, CN=WMIV1234567890ABCDEX (mutual)
+Provisioning: Install with CN=WMIV1234567890ABCDEX (+2 sub-CA(s)), 521-bit EC.
+MO backend: issued a -20 contract to CN=WMIV1234567890ABCDEX; the car's own signature verified, answer wrapped for its key: yes; 2036 EXI bytes back
+Authorization: eim
+MO backend: issued a -20 contract to CN=WMIV1234567890ABCDEX; the car's own signature verified, answer wrapped for its key: yes; 2036 EXI bytes back
+Contract provisioning (-20): 56 request(s), last answer OK; issued CN=DE*VAN*C*000001, O=Vanaheimr (dev), response signature verified ([V2G20-1078]), contract key recovered and matched
+Energy transfer service: 2 (DC).
+Recorded:
+  /home/ahzf/everest/run/26101-ci20/slow/rec-1/everest-iso15118-20-dc-forward.ev-to-station.bin
+  /home/ahzf/everest/run/26101-ci20/slow/rec-1/everest-iso15118-20-dc-forward.station-to-ev.bin
+  /home/ahzf/everest/run/26101-ci20/slow/rec-1/everest-iso15118-20-dc-forward.frames.log
+  /home/ahzf/everest/run/26101-ci20/slow/rec-1/everest-iso15118-20-dc-forward.flow.md
+  /home/ahzf/everest/run/26101-ci20/slow/rec-1/everest-iso15118-20-dc-forward.trace-not-built.txt
+
+  Passed OurEvcc_AgainstTheirEvseV2G_RunsToCompletion [15 s]
