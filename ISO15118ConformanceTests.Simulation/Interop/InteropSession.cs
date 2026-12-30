@@ -349,9 +349,9 @@ internal static class InteropSession
 
         Evcc20Base evcc20 = (mode, mcs) switch
         {
-            (PowerMode.Dc, true ) => new Evcc20Mcs(stream, TimeProvider.System, new TaskAsyncDelay(), PerMessageTimeout),
-            (PowerMode.Dc, false) => new Evcc20Dc (stream, TimeProvider.System, new TaskAsyncDelay(), PerMessageTimeout),
-            _                     => new Evcc20Ac (stream, TimeProvider.System, new TaskAsyncDelay(), PerMessageTimeout),
+            (PowerMode.Dc, true ) => new Evcc20Mcs(stream, InteropEnvironment.CarClock(), new TaskAsyncDelay(), PerMessageTimeout),
+            (PowerMode.Dc, false) => new Evcc20Dc (stream, InteropEnvironment.CarClock(), new TaskAsyncDelay(), PerMessageTimeout),
+            _                     => new Evcc20Ac (stream, InteropEnvironment.CarClock(), new TaskAsyncDelay(), PerMessageTimeout),
         };
 
         evcc20.PreferDynamicControlMode  = preferDynamic;

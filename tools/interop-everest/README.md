@@ -573,6 +573,10 @@ the station asks. `mo-backend-bridge.sh` knows `DELAY=<s>`, `STATUS=Failed` and 
 `V2G_INTEROP_PROVISION_WRONG_KEY=1` signs with a foreign key
 ([`…-iso20-cert-install`](../../docs/interop-runs/2026-12-30-everest-2026.10.1-iso20-cert-install/notes.md)).
 
+**`V2G_INTEROP_CAR_CLOCK=<seconds>`** puts our `-20` car's own clock off by that much, `unset` starts it in 1970. Two right
+clocks cannot show in whose time a car stamps
+([`…-iso20-secc-time`](../../docs/interop-runs/2026-12-30-everest-2026.10.1-iso20-secc-time/notes.md)).
+
 **`update` needs one more variable, and the reason is worth reading before using it.** Their
 advertisement offers parameter-set-ID **1** only — Update is an explicit `TODO` — so a car pairing
 *Update → set 2*, which is what a conformant one does and what ours does by default, is answered

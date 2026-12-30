@@ -960,7 +960,9 @@ The element is reachable from here since the same day (`Evcc20Base.SupportedServ
   milliseconds, the price schedules and `EVPowerProfile` in microseconds, the entries' durations in seconds.
 
 What the field does: EVerest sends microseconds since 2026.10.0. EVerest 2026.02, Josev and eVDriveFlow send seconds.
-([run](interop-runs/2026-12-30-everest-2026.10.1-iso20-microseconds/notes.md))
+([run](interop-runs/2026-12-30-everest-2026.10.1-iso20-microseconds/notes.md)) A station may stamp a response well before it
+sends it, EVerest up to 100 ms. The car then runs behind SECC time by that much, for the whole session.
+([run](interop-runs/2026-12-30-everest-2026.10.1-iso20-secc-time/notes.md))
 
 ### The sign of the `-20` discharge limits
 

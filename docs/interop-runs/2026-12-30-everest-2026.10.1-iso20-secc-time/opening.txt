@@ -1,0 +1,20 @@
+clock-right
+   car, SessionSetupReq      1798647515436802 2026-12-30 16:18:35.436802
+   station, SessionSetupRes  1798647515439420 2026-12-30 16:18:35.439420
+   car, its next message     1798647515442618 2026-12-30 16:18:35.442618
+   69 later messages of the car: each -86.5 to 1339.4 ms after the station's last stamp; increasing True
+clock-ahead
+   car, SessionSetupReq      1798733955555724 2026-12-31 16:19:15.555724
+   station, SessionSetupRes  1798647555558255 2026-12-30 16:19:15.558255
+   car, its next message     1798647555560543 2026-12-30 16:19:15.560543
+   77 later messages of the car: each -85.5 to 1339.9 ms after the station's last stamp; increasing True
+clock-behind
+   car, SessionSetupReq      1767111596403636 2025-12-30 16:19:56.403636
+   station, SessionSetupRes  1798647596405861 2026-12-30 16:19:56.405861
+   car, its next message     1798647596409079 2026-12-30 16:19:56.409079
+   70 later messages of the car: each -88.5 to 1336.9 ms after the station's last stamp; increasing True
+clock-unset
+   car, SessionSetupReq      0 
+   station, SessionSetupRes  1798647635294521 2026-12-30 16:20:35.294521
+   car, its next message     1798647635297240 2026-12-30 16:20:35.297240
+   66 later messages of the car: each -86.4 to 1338.4 ms after the station's last stamp; increasing True

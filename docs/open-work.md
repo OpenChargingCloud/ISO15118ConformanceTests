@@ -591,10 +591,11 @@ backlog is that half of it turns out not to have been work.
   (EVerest up to 2026.02, Josev, eVDriveFlow) is recognised by its value (`SeccTime`). Live in both directions against
   2026.10.1, and with our car at 2026.02.1
   ([run](interop-runs/2026-12-30-everest-2026.10.1-iso20-microseconds/notes.md)).
-- **Our `-20` car stamps with its own clock, not with SECC time.** `[V2G20-1534]` wants SECC time in every header, and
-  that begins with the `TimeStamp` of the station's `SessionSetupRes` (`[V2G20-1536]`). Before it the car sends its best guess,
-  or zero if it has no clock (`[V2G20-1535]`). Ours sends its own clock throughout and never zero. Not visible while both
-  clocks are right; a station that counts from its own start (`[V2G20-1532]`) would see it. C#, Kotlin and Swift.
+- ~~**Our `-20` car stamps with its own clock, not with SECC time.**~~ `[V2G20-1534]` wants SECC time in every header, and
+  that begins with the station's `SessionSetupRes` (`[V2G20-1536]`). **Fixed 2026-12-30** in C#, Kotlin and Swift, branch
+  `iso20-secc-time`: a best guess first, or zero if the clock was never set (`[V2G20-1535]`), and from the second message on
+  the station's time, across a pause as well. Live at EVerest 2026.10.1 with a car a day ahead, a year behind and in 1970
+  ([run](interop-runs/2026-12-30-everest-2026.10.1-iso20-secc-time/notes.md)).
 - ~~**Our `-20` SECC offers its schedule at `TimeAnchor` 0 too**~~: `Secc20Base.ScheduleExchange`,
   3600 s at 100 W, anchored in 1970. It was the station-side half of the item above, and under
   `[V2G20-1811]` the corrected car could answer it only with a 0-W profile

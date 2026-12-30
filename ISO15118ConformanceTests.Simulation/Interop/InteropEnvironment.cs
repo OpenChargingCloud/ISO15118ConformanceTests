@@ -548,6 +548,29 @@ internal static class InteropEnvironment
                : null;
 
     /// <summary>
+    /// <c>V2G_INTEROP_CAR_CLOCK=-86400</c> — our <c>-20</c> car's own clock is that many seconds off;
+    /// <c>unset</c> starts it at 1970, as in a car that was never told the time. Without it the car has this
+    /// machine's clock.
+    /// </summary>
+    /// <remarks>
+    /// Two right clocks cannot show whether a car stamps in its own time or in the station's
+    /// ([V2G20-1534]). Only the state machine gets this clock; TLS keeps the real one.
+    /// </remarks>
+    public static TimeProvider CarClock()
+        => Read("V2G_INTEROP_CAR_CLOCK") switch
+           {
+               null or ""                                    => TimeProvider.System,
+               "unset"                                       => new ShiftedClock(DateTimeOffset.UnixEpoch - DateTimeOffset.UtcNow),
+               var text when Int64.TryParse(text, out var s) => new ShiftedClock(TimeSpan.FromSeconds(s)),
+               var text                                      => throw new ArgumentException($"V2G_INTEROP_CAR_CLOCK={text}: seconds, or 'unset'.")
+           };
+
+    private sealed class ShiftedClock(TimeSpan by) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => base.GetUtcNow() + by;
+    }
+
+    /// <summary>
     /// How long the whole session may take, derived rather than guessed: a battery-driven charge loop runs
     /// until the car is done, and at a real <see cref="ChargeLoopInterval"/> that is minutes, not the
     /// 180 s an ordinary run gets.

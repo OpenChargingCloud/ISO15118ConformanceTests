@@ -50,7 +50,8 @@ their `TimeStamp` has to expect this from a `-20` installation that goes through
 
 Our car stamps with its own clock for the whole session. `[V2G20-1534]` wants SECC time, which begins with the
 station's `SessionSetupRes`. With both clocks right the difference is not visible, and it was not here. A station that
-counts from its own start (`[V2G20-1532]`) would see it. In [`open-work.md`](../../open-work.md).
+counts from its own start (`[V2G20-1532]`) would see it. **Corrected the same day**
+([run](../2026-12-30-everest-2026.10.1-iso20-secc-time/notes.md)).
 
 ## Running it again
 
