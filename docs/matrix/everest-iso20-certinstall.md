@@ -17,3 +17,14 @@ signature still verifies. That field is the car saying which roots it can check,
 for it. The wall after that is Josev's, in this fork as in SwitchEV's, and the contract key we wrap
 stays self-checked: their P-256 OEM leaf cannot join `-20`'s secp521r1 ECDH
 ([`2026-08-08-everest-oem-provisioning-chain`](docs/interop-runs/2026-08-08-everest-oem-provisioning-chain/notes.md)).
+
+## The other direction: our car, their station, our contract service (2026-12-30)
+
+`Evse15118D20` of 2026.10.1 takes our car's signed request, verifies it, hands it to a backend over MQTT, and
+answers `Ongoing` until the contract is there. With our own service as that backend the car gets its contract
+over mutual TLS 1.3, at once or after five seconds, and goes on without one when the service refuses or stays silent.
+A request signed with a foreign key is refused with `FAILED_SignatureError`.
+
+Both messages pass unchanged, and the station does not look into the answer. So the wrapped key is still made and
+opened by our code alone
+([`2026-12-30-everest-2026.10.1-iso20-cert-install`](../interop-runs/2026-12-30-everest-2026.10.1-iso20-cert-install/notes.md)).

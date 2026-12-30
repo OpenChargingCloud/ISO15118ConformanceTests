@@ -15,6 +15,12 @@
 # Run it before plugging the car in:
 #   bash mo-backend-bridge.sh /mnt/c/…/scratchpad/mo-backend
 #
+# Evse15118D20 publishes the same way for ISO 15118-20 and waits up to 55 s, answering the car with
+# "Ongoing" meanwhile. Three knobs for that:
+#   DELAY=<s>          hold the answer back this long before publishing it
+#   STATUS=Failed      tell the station the backend has no contract (no EXI goes with it)
+#   STATUS=silent      take the request and never answer
+#
 # Bash, not dash: the JSON handling below uses process substitution.
 
 set -u
@@ -22,6 +28,8 @@ set -u
 DIR="${1:?usage: mo-backend-bridge.sh <exchange-directory> [module-id]}"
 MODULE="${2:-iso15118_charger}"
 DIST="${DIST:-$HOME/everest/dist}"
+DELAY="${DELAY:-0}"
+STATUS="${STATUS:-Accepted}"
 
 VAR_TOPIC="everest/modules/${MODULE}/impl/extensions/var/iso15118_certificate_request"
 CMD_TOPIC="everest/modules/${MODULE}/impl/extensions/cmd/set_get_certificate_response"
@@ -39,6 +47,8 @@ ACTION="$(printf '%s' "$PAYLOAD" | python3 -c 'import sys,json; print(json.load(
 EXI="$(printf '%s' "$PAYLOAD" | python3 -c 'import sys,json; print(json.load(sys.stdin)["data"]["data"]["exi_request"])')"
 
 echo "bridge: $ACTION, $(printf '%s' "$EXI" | wc -c) base64 chars in"
+
+if [ "$STATUS" = silent ]; then echo "bridge: taking the request and staying silent"; exit 0; fi
 
 # Write-then-move, so the watcher never reads half a file inside a 4,5 s window.
 printf '%s' "$EXI" > "$DIR/request.b64.tmp"
@@ -58,18 +68,19 @@ if [ ! -f "$DIR/response.b64" ]; then
 fi
 
 RESPONSE="$(cat "$DIR/response.b64")"
-echo "bridge: publishing $(printf '%s' "$RESPONSE" | wc -c) base64 chars back"
+[ "$DELAY" = 0 ] || { echo "bridge: holding the answer back for $DELAY s"; sleep "$DELAY"; }
+echo "bridge: publishing $STATUS, $(printf '%s' "$RESPONSE" | wc -c) base64 chars back"
 
 # The command envelope EVerest's MQTT layer expects: args by name, plus an id it echoes on the
 # response topic. The member names are types/iso15118.yaml's ResponseExiStreamStatus — `status`,
 # `certificate_action` (required, and it has to match the request's) and `exi_response`. Read, not
 # guessed: an argument name that is close but wrong is silently dropped and looks like a timeout.
-"$DIST/bin/mosquitto_pub" -t "$CMD_TOPIC" -m "$(python3 - "$RESPONSE" "$ACTION" <<'PY'
+"$DIST/bin/mosquitto_pub" -t "$CMD_TOPIC" -m "$(python3 - "$RESPONSE" "$ACTION" "$STATUS" <<'PY'
 import json, sys
-print(json.dumps({"data": {"args": {"certificate_response":
-                                    {"status": "Accepted",
-                                     "certificate_action": sys.argv[2],
-                                     "exi_response": sys.argv[1]}},
+answer = {"status": sys.argv[3], "certificate_action": sys.argv[2]}
+if sys.argv[3] == "Accepted":
+    answer["exi_response"] = sys.argv[1]
+print(json.dumps({"data": {"args": {"certificate_response": answer},
                            "id": "mo-backend-0001",
                            "origin": "mo_backend"},
                   "msg_type": "Cmd"}))

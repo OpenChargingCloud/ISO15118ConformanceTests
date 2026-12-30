@@ -80,7 +80,8 @@ the first time on 2026-12-29, against 2026.10.1: AC, DC, TLS 1.2 and Plug & Char
 
 - ~~**Certificate installation and update with our MO backend** behind this module.~~ **Done the same day**, both
   relayed byte for byte ([run](interop-runs/2026-12-29-everest-2026.10.1-station-signatures/notes.md)). Left of it: the `-20` installation, which the
-  module relays too. Our backend answers `-2` only.
+  module relays too: ~~our backend answers `-2` only~~ **done 2026-12-30** ([run](interop-runs/2026-12-30-everest-2026.10.1-iso20-cert-install/notes.md)). It found our car taking the
+  station's "not yet" for the contract, corrected in C#, Kotlin and Swift.
 - ~~**Pause and resume in `-2`**, untried against either module.~~ **Done the same day**, both directions, 32 arms
   ([run](interop-runs/2026-12-29-everest-2026.10.1-iso2-pause-resume/notes.md)). This module resumes with EIM and with Plug & Charge. `EvseV2G` never
   authorizes a resumed Plug & Charge session, and a contract car that pauses and leaves locks out the next EIM car;
@@ -579,6 +580,13 @@ backlog is that half of it turns out not to have been work.
   Swift ports and the corpus. All three replay the same bytes, and Swift is green in macOS CI.
   The anchor is now the station's latest `TimeStamp` in µs, and the entries follow the offered schedule.
   After the fix 10 of 10 DC, MCS and IsoMux arms complete against the release.
+- **Our `-20` header `TimeStamp` is in seconds, and `[V2G20-1534]` wants microseconds.** Found 2026-12-30
+  ([run, finding 2](interop-runs/2026-12-30-everest-2026.10.1-iso20-cert-install/notes.md#finding-2--our--20-header-timestamp-is-in-seconds-and-belongs-in-microseconds-open)).
+  Both our roles send and read seconds, so consecutive messages often carry the same stamp (`[V2G20-1537]` wants it
+  to increase). Against EVerest 2026.10.x, which sends microseconds, our car's `TimeAnchor` from the item above
+  overflows 64 bits; their station lets it pass because the profile then overlaps no offered slot. To do: C#, the
+  Kotlin and Swift cars, whatever in the ports reads the stamp, `ClockComparison`, the session corpus, and a look
+  at what each counterparty sends (EVerest 2026.02 and eVDriveFlow: seconds).
 - ~~**Our `-20` SECC offers its schedule at `TimeAnchor` 0 too**~~: `Secc20Base.ScheduleExchange`,
   3600 s at 100 W, anchored in 1970. It was the station-side half of the item above, and under
   `[V2G20-1811]` the corrected car could answer it only with a 0-W profile
@@ -1140,7 +1148,10 @@ open from the 2026-08-08 EVerest run until the requirement text settled it, and 
   root, above). The wrap itself — ephemeral secp521r1 ECDH → ConcatKDF-SHA512 → AES-256-GCM — is
   round-trip-tested by us and by nobody else, and cannot become otherwise here: both Josev forks send the
   request and neither implements the response, and their provisioning leaves are P-256, which cannot join
-  the key agreement even if they did. Needs a stack that implements `-20` provisioning; none does.
+  the key agreement even if they did. Needs a car that finishes a `-20` installation, or another contract
+  service; none is known. EVerest's station does relay it since 2026.10.0 and was run on 2026-12-30
+  ([run](interop-runs/2026-12-30-everest-2026.10.1-iso20-cert-install/notes.md)): it verifies our car's request, and carries
+  the answer without looking inside. That is a witness for the request, not for the wrap.
   <br>**What that costs was seen on 2026-12-28.** The KDF had no other info ([V2G20-2535]) and GCM no
   additional data ([V2G20-2492]), and three languages agreed on it for months. The `-2` wrap was wrong as
   well. A round trip through one's own code finds neither. `WWCP_ISO15118` now has values calculated with

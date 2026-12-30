@@ -873,6 +873,9 @@ Each of these is structural rather than a missing run:
   session dies on our answer. Their P-256 OEM leaf could not have unwrapped the contract key anyway.
   Two independent stacks have now sent the request and neither can consume the reply, which makes the
   wrap itself structurally uncheckable rather than merely untested.
+  <br>**The other direction runs since 2026-12-30**: our car gets a `-20` contract through their 2026.10.1 station,
+  with our own service behind it ([run](interop-runs/2026-12-30-everest-2026.10.1-iso20-cert-install/notes.md)).
+  Their station verifies the request. The wrap stays ours on both ends.
 - **A byte-level codec diff.** At HEAD both station modules are cbV2G, which is our own oracle. The
   independent-codec evidence from this counterparty is the 2023 image's OpenV2G, and it is a working
   decoder in both directions rather than an octet comparison.

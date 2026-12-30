@@ -1,0 +1,43 @@
+2026-12-30 14:38:52.513738 [INFO] iso15118_charge  :: Module iso15118_charger initialized [2411ms]
+2026-12-30 14:38:52.926508 [INFO] iso15118_charge  :: SECC leaf certificate /home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem (prime256v1) is presented on TLS 1.2 (ISO 15118-2)
+2026-12-30 14:38:52.970628 [WARN] iso15118_charge std::vector<iso15118::config::ChainConfig> module::charger::map_valid_chains(const types::evse_security::GetCertificateFullInfoResult&) :: get_all_valid_certificates_info returned non-Accepted status: NotFoundValid
+2026-12-30 14:38:53.458256 [INFO] iso15118_charge  :: debug_mode enabled: publishing v2g_messages (message id plus the raw V2GTP frame as hex and base64) and ev_app_protocol
+2026-12-30 14:38:53.794195 [INFO] iso15118_charge  :: SECC leaf certificate /home/ahzf/everest/dist-26101/etc/everest/certs/client/cso/CPO_CERT_CHAIN.pem (prime256v1) is presented on TLS 1.2 (ISO 15118-2)
+2026-12-30 14:38:53.838092 [WARN] iso15118_charge std::vector<iso15118::config::ChainConfig> module::charger::map_valid_chains(const types::evse_security::GetCertificateFullInfoResult&) :: get_all_valid_certificates_info returned non-Accepted status: NotFoundValid
+2026-12-30 14:38:53.838186 [INFO] iso15118_charge  :: SSL config refresh: applying SSL config with 1 chain(s)
+2026-12-30 14:38:53.838864 [INFO] iso15118_charge  :: Network device eth0 appeared
+2026-12-30 14:38:53.887999 [INFO] iso15118_charge  :: Starting SDP server with address: ::
+2026-12-30 14:38:53.888156 [INFO] iso15118_charge  :: Using ethernet interface: eth0
+2026-12-30 14:39:07.674652 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_READY (true)
+2026-12-30 14:39:07.703492 [INFO] iso15118_charge  :: V2G communication setup timeout started (18000 ms)
+2026-12-30 14:39:08.529586 [INFO] iso15118_charge  :: Got SDP request from fe80::215:5dff:fe9a:e660%eth0
+2026-12-30 14:39:08.529802 [INFO] iso15118_charge  :: Start TLS server [fe80::215:5dff:fe9a:e660%eth0]:50000
+2026-12-30 14:39:12.897324 [INFO] iso15118_charge  :: Incoming connection from [fe80::215:5dff:fe9a:e660%eth0]:53570
+2026-12-30 14:39:12.897454 [INFO] iso15118_charge  :: Accepted connection on port 50000
+2026-12-30 14:39:12.897778 [INFO] iso15118_charge  :: V2G communication setup timeout anchored at TCP/TLS establishment
+2026-12-30 14:39:12.983403 [INFO] iso15118_charge  :: Client supports TLS1.3: Change verify mode to SSL_VERIFY_PEER and SSL_VERIFY_FAIL_IF_NO_PEER_CERT
+2026-12-30 14:39:12.983853 [ERRO] iso15118_charge module::charger::ISO15118_chargerImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: OcspCache::lookup: not in cache: c88bbd7d29d418d4a935d1b6f5ffce310fafdeca
+2026-12-30 14:39:12.996746 [INFO] iso15118_charge  :: Handshake complete!
+2026-12-30 14:39:12.996865 [INFO] iso15118_charge  :: Vehicle Cert is available
+2026-12-30 14:39:13.011293 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SupportedAppProtocolReq
+2026-12-30 14:39:13.136181 [INFO] iso15118_charge  :: Received session setup with evccid: EVCC01
+2026-12-30 14:39:13.136679 [INFO] iso15118_charge  :: New session created with session_id: 0x38, 0x6E, 0x8F, 0xAA, 0x36, 0x3F, 0x79, 0xD7
+2026-12-30 14:39:13.136805 [INFO] iso15118_charge  :: V2G session established (SessionSetupReq received); communication setup timeout cancelled
+2026-12-30 14:39:13.137865 [INFO] evse_manager:Ev  :: EVSE ISO V2G SupportedAppProtocolRes
+2026-12-30 14:39:13.138265 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SessionSetupReq
+2026-12-30 14:39:13.211791 [INFO] evse_manager:Ev  :: EVSE ISO V2G SessionSetupRes
+2026-12-30 14:39:13.258242 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationSetupReq
+2026-12-30 14:39:13.311692 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationSetupRes
+2026-12-30 14:39:13.354197 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CertificateInstallationReq
+2026-12-30 14:39:13.412064 [INFO] evse_manager:Ev  :: EVSE ISO V2G CertificateInstallationRes
+2026-12-30 14:39:13.427530 [ERRO] iso15118_charge module::charger::ISO15118_chargerImpl::init()::<lambda(const iso15118::LogLevel&, const std::string&)> :: SSL_read: 0 1 error:0A000126:SSL routines::unexpected eof while reading
+2026-12-30 14:39:13.427628 [INFO] iso15118_charge  :: TCP connection closed by the peer
+2026-12-30 14:39:13.427640 [INFO] iso15118_charge  :: Closing TLS connection
+2026-12-30 14:39:13.427820 [INFO] iso15118_charge  :: TLS connection closed
+2026-12-30 14:39:13.427839 [INFO] iso15118_charge  :: Connection is closed
+2026-12-30 14:39:13.462020 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_ERROR.req
+2026-12-30 14:39:13.509527 [INFO] evse_manager:Ev  :: EVSE IEC D-LINK_ERROR with 5 percent PWM: X1, E/F for T_step_EF, then X1/nominal
+2026-12-30 14:39:13.558134 [INFO] evse_manager:Ev  :: EVSE ISO D-LINK_READY (false)
+2026-12-30 14:39:19.333166 [INFO] manager          :: SIGTERM of child: iso15118_charger (pid: 11010) succeeded.
+2026-12-30 14:39:19.337041 [INFO] manager          :: Module iso15118_charger (pid 11010) shutdown [6ms] with status: signal=15
+2026-12-30 14:39:19.339394 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) api_sink (signal=15) auth (signal=15) energy_manager (signal=15) error_history (signal=15) ev_api (signal=15) ev_manager (signal=15) grid_connection_point (signal=15) imd (signal=15) ovm (signal=15) evse_security (signal=15) slac (signal=15) token_provider (signal=15) iso15118_charger (signal=15) iso15118_car (signal=15) evse_manager (signal=15) powersupply_dc (signal=15) token_validator (signal=15) yeti_driver (signal=15)

@@ -68,7 +68,7 @@ internal static class InteropSession
     /// <c>MeterInfo</c> element. Reported separately from <paramref name="MeteringReceiptsSent"/>, which
     /// is the -2 mechanism: a run that asked under `[V2G20-1081]` and got nothing back is a finding about
     /// the station, and it is invisible in an exchange count.</param>
-    /// <param name="Provisioning">-2 only, and null unless the run asked for a contract: what the
+    /// <param name="Provisioning">Null unless the run asked for a contract: what the
     /// station's <c>CertificateInstallationRes</c>/<c>CertificateUpdateRes</c> actually delivered.
     /// Separate from <paramref name="AuthorizationMode"/> for the reason that field exists — a
     /// provisioning run whose station never offered the certificate service completes as an ordinary
@@ -90,7 +90,7 @@ internal static class InteropSession
 
 
     /// <summary>
-    /// What an ISO 15118-2 contract-provisioning exchange produced.
+    /// What a contract-provisioning exchange produced.
     /// </summary>
     /// <remarks>
     /// Every field is <b>reported and none asserted</b>, deliberately: this run exists to find out what a
@@ -99,8 +99,13 @@ internal static class InteropSession
     /// that decides whether the rest means anything — a station that never advertised the service in its
     /// <c>ServiceList</c> was never asked.
     /// </remarks>
+    /// <param name="Requests">-20 only: how many requests it took, since a station answers <c>Ongoing</c>
+    /// until its backend has delivered. Zero when it did not offer the installation.</param>
+    /// <param name="ResponseCode">-20 only: the code of the last answer. A <c>WARNING_*</c> is a station
+    /// that has no contract for this car.</param>
     public sealed record ProvisioningOutcome(String Action, Boolean Offered, Boolean SignatureOk,
-                                             String? Emaid, String? ContractSubject, Boolean KeyRecovered);
+                                             String? Emaid, String? ContractSubject, Boolean KeyRecovered,
+                                             Int32? Requests = null, String? ResponseCode = null);
 
 
     /// <summary>
@@ -352,6 +357,7 @@ internal static class InteropSession
         evcc20.PreferDynamicControlMode  = preferDynamic;
         evcc20.PreferBidirectionalService = bptFirst;
         evcc20.Pnc                       = pnc;
+        evcc20.CertInstallRequest        = Iso20Provisioning(certificateProvisioning);
         evcc20.RequestMeterInfo          = requestMeterInfo;
         evcc20.GoSilentInChargeLoop      = silentInChargeLoop;
         evcc20.SendSessionId             = sendSessionId;
@@ -371,13 +377,51 @@ internal static class InteropSession
         if (evcc20.Battery is { } pack20)
             TestContext.Out.WriteLine(pack20.Describe(evcc20.BatteryStop ?? ChargeStop.Running));
 
+        ProvisioningOutcome? provisioning20 = null;
+        if (certificateProvisioning is not null)
+        {
+            String? subject = null;
+            if (evcc20.InstalledContractCertificate is { } der)
+            {
+                using var contract = X509CertificateLoader.LoadCertificate(der);
+                subject = contract.Subject;
+            }
+
+            // -20 has no eMAID field in the answer; the contract's own subject names it.
+            provisioning20 = new ProvisioningOutcome(
+                                 "Install",
+                                 Offered:         evcc20.CertInstallRequests > 0,
+                                 SignatureOk:     evcc20.InstalledContractSignatureOk,
+                                 Emaid:           null,
+                                 ContractSubject: subject,
+                                 KeyRecovered:    evcc20.InstalledContractKey is not null,
+                                 Requests:        evcc20.CertInstallRequests,
+                                 ResponseCode:    evcc20.CertInstallResponseCode?.ToString());
+        }
+
         return new EvccOutcome(evcc20.Exchanges, evcc20.AuthorizationMode, MeteringReceiptsSent: 0,
                                evcc20.SelectedEnergyServiceId, evcc20.MeterInfoResponses,
                                evcc20.SilenceEndedAfter,
+                               Provisioning: provisioning20,
                                BatteryStop: evcc20.BatteryStop,
                                DeliveredWh: evcc20.Battery?.DeliveredWh);
 
     }
+
+
+    /// <summary>The run's provisioning credentials in the shape the -20 car takes them. Refused rather than
+    /// dropped when they ask for an update, which -20 does not have.</summary>
+    private static CertInstallEvccOptions? Iso20Provisioning(Iso2CertInstallOptions? options)
+        => options switch
+           {
+               null                                     => null,
+               { Action: Iso2CertificateAction.Update } => throw new ArgumentException(
+                                                               "A certificate update was asked of an ISO 15118-20 session; "
+                                                             + "-20 has only the installation.", nameof(options)),
+               _                                        => new CertInstallEvccOptions(
+                                                               options.Certificate, options.SubCertificates ?? [],
+                                                               options.SignKey, options.KeyAgreement),
+           };
 
 
     /// <summary>The ISO 15118-20 energy-transfer service ids (Table 204), so a run's own output names the

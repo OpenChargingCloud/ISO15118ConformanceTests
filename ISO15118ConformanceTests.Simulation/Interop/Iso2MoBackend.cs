@@ -64,7 +64,11 @@ internal static class Iso2MoBackend
     /// Waits for one request to appear in <paramref name="directory"/>, answers it, and returns a
     /// one-line description of what was issued — or null if none arrived before cancellation.
     /// </summary>
-    public static async Task<String?> RunOnceAsync(String directory, CancellationToken ct)
+    /// <param name="protocol">Which protocol the forwarded request is in. The station says so beside the
+    /// EXI (<c>iso15118_schema_version</c>), but the bridge carries only the EXI, and the two are not told
+    /// apart by their first bytes.</param>
+    public static async Task<String?> RunOnceAsync(String directory, CancellationToken ct,
+                                                   ProtocolVariant protocol = ProtocolVariant.Iso15118_2)
     {
 
         Directory.CreateDirectory(directory);
@@ -94,10 +98,15 @@ internal static class Iso2MoBackend
         if (exi is null)
             return null;
 
-        var (responseExi, description) = Answer(exi);
+        var (responseExi, description) = protocol == ProtocolVariant.Iso15118_20
+                                             ? Iso20MoBackend.Answer(exi)
+                                             : Answer(exi);
+
+        // Printed here and not with the outcome: a session that fails on the answer never gets that far.
+        TestContext.Out.WriteLine($"MO backend: {description}");
 
         // Written to a temporary name and moved, for the same reason the bridge does: the reader must
-        // never see half a file, and the window is 4,5 s wide.
+        // never see half a file, and the window is 4,5 s wide in -2.
         var temporary = responsePath + ".tmp";
         await File.WriteAllTextAsync(temporary, Convert.ToBase64String(responseExi), ct);
         File.Move(temporary, responsePath, overwrite: true);
@@ -174,8 +183,6 @@ internal static class Iso2MoBackend
             $"the car's own signature {(verdict?.SignatureOk == true ? "verified" : "did NOT verify")}, " +
             $"answer wrapped for its key: {(verdict?.EncryptedForReceiver == true ? "yes" : "NO")}; " +
             $"{length} EXI bytes back";
-
-        TestContext.Out.WriteLine($"MO backend: {description}");
 
         return (buffer.AsSpan(0, length).ToArray(), description);
 
