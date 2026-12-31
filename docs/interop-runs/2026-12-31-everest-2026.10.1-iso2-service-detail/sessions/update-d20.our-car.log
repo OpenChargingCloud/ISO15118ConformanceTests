@@ -1,0 +1,59 @@
+Test run for /home/ahzf/i15118-ci20/ISO15118ConformanceTests.Simulation/bin/Release/net11.0/ISO15118ConformanceTests.Simulation.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+/home/ahzf/i15118-ci20/ISO15118ConformanceTests.Simulation/bin/Release/net11.0/ISO15118ConformanceTests.Simulation.dll
+NUnit Adapter 6.3.1.0: Test execution started
+Running selected tests in /home/ahzf/i15118-ci20/ISO15118ConformanceTests.Simulation/bin/Release/net11.0/ISO15118ConformanceTests.Simulation.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Explicit run
+MO backend: waiting for a forwarded request in /home/ahzf/everest/run/26101-i2/sd-update-d20/backend
+Connecting to their SECC at [fe80::215:5dff:fe9a:e660%2]:50000 ...
+TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, their station DC=CPO, C=DE, O=EVerest, CN=SECCCert
+PnC: contract DC=MO, C=DE, O=EVerest, CN=UKSWI123456791A (+2 sub-CA(s)), 256-bit EC, -20 signatures as Iso20.
+Provisioning: Update with DC=MO, C=DE, O=EVerest, CN=UKSWI123456791A (+2 sub-CA(s)), 256-bit EC.
+MO backend: renewed UKSWI123456791A to DC=MO, C=DE, O=EVerest, CN=UKSWI123456791A; the car's own signature verified, answer wrapped for its key: yes; 2826 EXI bytes back
+SessionSetup: OK_NewSessionEstablished, session 92759F139236C622.
+Authorization: pnc-signed
+Contract provisioning (Update): issued CN=UKSWI123456791A, O=Vanaheimr (dev) as UKSWI123456791A; response signature verified ([V2G2-891]), contract key recovered and matched; parameter set(s) offered: 1, 2
+[-2] SessionSetupReq: id 0000000000000000
+[-2] PaymentServiceSelectionReq: Contract
+[-2] ChargeParameterDiscoveryReq: DC_extended, DepartureTime absent, EVEnergyRequest absent, SOC 50 %
+[-2] PowerDeliveryReq: Start, SAScheduleTupleID 1
+[-2] PowerDeliveryReq: Stop, SAScheduleTupleID 1
+[-2] SessionStopReq: Terminate
+[-2] SessionSetupRes: OK_NewSessionEstablished, id 92759F139236C622
+[-2] ServiceDiscoveryRes: OK, payment [ExternalPayment, Contract], energy [DC_extended]
+[-2] ChargeParameterDiscoveryRes: OK, tuple 1: 150000 W from 0 s for 86400 s
+[-2] SessionStopRes: OK
+Recorded:
+  /home/ahzf/everest/run/26101-i2/sd-update-d20/rec-1/everest-iso15118-2-dc-forward.ev-to-station.bin
+  /home/ahzf/everest/run/26101-i2/sd-update-d20/rec-1/everest-iso15118-2-dc-forward.station-to-ev.bin
+  /home/ahzf/everest/run/26101-i2/sd-update-d20/rec-1/everest-iso15118-2-dc-forward.frames.log
+  /home/ahzf/everest/run/26101-i2/sd-update-d20/rec-1/everest-iso15118-2-dc-forward.flow.md
+  /home/ahzf/everest/run/26101-i2/sd-update-d20/rec-1/everest-iso15118-2-dc-forward.trace-not-built.txt
+
+  Passed OurEvcc_AgainstTheirEvseV2G_RunsToCompletion [13 s]
+  Standard Output Messages:
+ Connecting to their SECC at [fe80::215:5dff:fe9a:e660%2]:50000 ...
+ TLS: Tls12, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, their station DC=CPO, C=DE, O=EVerest, CN=SECCCert
+ PnC: contract DC=MO, C=DE, O=EVerest, CN=UKSWI123456791A (+2 sub-CA(s)), 256-bit EC, -20 signatures as Iso20.
+ SessionSetup: OK_NewSessionEstablished, session 92759F139236C622.
+ [-2] SessionSetupReq: id 0000000000000000
+ [-2] PaymentServiceSelectionReq: Contract
+ [-2] ChargeParameterDiscoveryReq: DC_extended, DepartureTime absent, EVEnergyRequest absent, SOC 50 %
+ [-2] PowerDeliveryReq: Start, SAScheduleTupleID 1
+ [-2] PowerDeliveryReq: Stop, SAScheduleTupleID 1
+ [-2] SessionStopReq: Terminate
+ [-2] SessionSetupRes: OK_NewSessionEstablished, id 92759F139236C622
+ [-2] ServiceDiscoveryRes: OK, payment [ExternalPayment, Contract], energy [DC_extended]
+ [-2] ChargeParameterDiscoveryRes: OK, tuple 1: 150000 W from 0 s for 86400 s
+ [-2] SessionStopRes: OK
+ Recorded:
+   /home/ahzf/everest/run/26101-i2/sd-update-d20/rec-1/everest-iso15118-2-dc-forward.ev-to-station.bin
+   /home/ahzf/everest/run/26101-i2/sd-update-d20/rec-1/everest-iso15118-2-dc-forward.station-to-ev.bin
+   /home/ahzf/everest/run/26101-i2/sd-update-d20/rec-1/everest-iso15118-2-dc-forward.frames.log
+   /home/ahzf/everest/run/26101-i2/sd-update-d20/rec-1/everest-iso15118-2-dc-forward.flow.md
+   /home/ahzf/everest/run/26101-i2/sd-update-d20/rec-1/everest-iso15118-2-dc-forward.trace-not-built.txt
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 14.5487 Seconds
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

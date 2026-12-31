@@ -72,7 +72,7 @@ public class Iso2MoBackendTests
                 PresentedSubCertificates = details.ContractSignatureCertChain.SubCertificates?.Certificate.Count() ?? 0;
 
             var own = base.Handle(request);
-            if (request.Body.BodyElement is not CertificateInstallationReqType)
+            if (request.Body.BodyElement is not (CertificateInstallationReqType or CertificateUpdateReqType))
                 return own;
 
             var buffer = new Byte[8192];
@@ -93,7 +93,7 @@ public class Iso2MoBackendTests
     }
 
     [Test]
-    public async Task ACarPaysWithTheContractTheServiceIssued([Values] Boolean UnderAnOperatorsCA)
+    public async Task ACarPaysWithTheContractTheServiceIssued([Values] Boolean UnderAnOperatorsCA, [Values] Iso2CertificateAction Action)
     {
 
         using var caKey   = ECDsa.Create(ECCurve.NamedCurves.nistP256);
@@ -105,7 +105,8 @@ public class Iso2MoBackendTests
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         using var key     = ECDsa.Create(ECCurve.NamedCurves.nistP256);
         using var opening = ECDiffieHellman.Create(key.ExportParameters(true));
-        using var oem     = new CertificateRequest("CN=WMIV1234567890ABCDEX", key, HashAlgorithmName.SHA256).
+        var renewal       = Action == Iso2CertificateAction.Update;
+        using var own     = new CertificateRequest(renewal ? "CN=DEVANC00000009" : "CN=WMIV1234567890ABCDEX", key, HashAlgorithmName.SHA256).
                                 CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-1), DateTimeOffset.UtcNow.AddYears(1));
 
         var service = Iso2MoBackend.RunOnceAsync(directory, timeout.Token, issuer: UnderAnOperatorsCA ? [ca] : null);
@@ -121,7 +122,7 @@ public class Iso2MoBackendTests
                                    IPAddress.Loopback.ToString(), IPPort.Parse(listener.LocalEndpoint.Port), ct: timeout.Token);
         var vehicle = new Evcc2(vehicleEnd, PowerMode.Dc, TimeProvider.System, new ImmediateAsyncDelay(), LoopbackTimeouts.PerMessage)
                       {
-                          CertInstallRequest = new Iso2CertInstallOptions(oem.RawData, key, opening)
+                          CertInstallRequest = new Iso2CertInstallOptions(own.RawData, key, opening, Action, renewal ? "DEVANC00000009" : null)
                       };
 
         await vehicle.RunAsync(timeout.Token);
@@ -136,6 +137,7 @@ public class Iso2MoBackendTests
             Assert.That(station.PresentedSubCertificates,   Is.EqualTo(UnderAnOperatorsCA ? 1 : 0), "and the car passes on what came with it");
             Assert.That(issued,                             Does.Contain("signature verified").And.Contain("wrapped for its key: yes"));
             Assert.That(vehicle.InstalledContractSignatureOk, Is.True);
+            Assert.That(vehicle.InstalledEmaid,             Is.EqualTo(renewal ? "DEVANC00000009" : "DEVANC00000001"));
             Assert.That(vehicle.AuthorizationMode,          Is.EqualTo("pnc-signed"));
             Assert.That(station.PnCAuth?.SignatureOk,       Is.True, "signed with the key of the contract the service issued");
         });

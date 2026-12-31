@@ -467,14 +467,16 @@ backlog is that half of it turns out not to have been work.
   with the certificate service, and pays with the contract it was just issued. The station lists the service only beside
   Contract, and refuses the request in any other session. Live at EVerest 2026.10.1, both station modules
   ([run](interop-runs/2026-12-31-everest-2026.10.1-iso2-install-by-contract/notes.md)).
-- **Three gaps beside it, found while reading, not changed.**
-  - `[V2G2-422]`, `[V2G2-496]`: before a car uses a service other than charging, it asks for its details with
-    `ServiceDetailReq`. None of our three `-2` cars does before it selects the certificate service. EVerest's car
-    does. No station has objected to ours. Changing it moves both recordings again.
-  - `[V2G2-632]` to `[V2G2-637]`: contract payment and the certificate service belong to TLS sessions, on both sides.
-    `Evcc2` and `Secc2` do not know their transport and do not enforce it.
-  - Our station takes the request only if the car also selected the certificate service. `[V2G2-551]` has no such
-    condition.
+- **Three gaps beside it, found while reading. Two fixed the same day, one open.**
+  - ~~`[V2G2-422]`, `[V2G2-496]`: none of our three `-2` cars sent `ServiceDetailReq` before it selected the certificate
+    service.~~ They do, and take the parameter set from the answer. If the station does not name the one they need, they
+    pay with the contract they have, or externally. That matters at `EvseV2G`, which only installs: a car that wanted to
+    renew was refused there and could not charge
+    ([run](interop-runs/2026-12-31-everest-2026.10.1-iso2-service-detail/notes.md)).
+  - ~~Our station took the request only if the car also selected the certificate service.~~ `[V2G2-551]` has no such
+    condition, and our station has none any more, as long as it issues contracts.
+  - **Open:** `[V2G2-632]` to `[V2G2-637]`: contract payment and the certificate service belong to TLS sessions, on both
+    sides. `Evcc2` and `Secc2` do not know their transport and do not enforce it.
 - ~~**On a `-2` resume our station offers too much, and our car looks too little.**~~ **Fixed 2026-12-29**, the day
   it was found against EVerest
   ([run](interop-runs/2026-12-29-everest-2026.10.1-iso2-pause-resume/notes.md#three-gaps-of-ours-fixed-the-same-day)).

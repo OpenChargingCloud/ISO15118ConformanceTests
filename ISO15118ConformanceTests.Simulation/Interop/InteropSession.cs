@@ -103,9 +103,12 @@ internal static class InteropSession
     /// until its backend has delivered. Zero when it did not offer the installation.</param>
     /// <param name="ResponseCode">-20 only: the code of the last answer. A <c>WARNING_*</c> is a station
     /// that has no contract for this car.</param>
+    /// <param name="ParameterSets">-2 only: what the station named in its <c>ServiceDetailRes</c>, 1 to install
+    /// and 2 to update. Null if it was not asked.</param>
     public sealed record ProvisioningOutcome(String Action, Boolean Offered, Boolean SignatureOk,
                                              String? Emaid, String? ContractSubject, Boolean KeyRecovered,
-                                             Int32? Requests = null, String? ResponseCode = null);
+                                             Int32? Requests = null, String? ResponseCode = null,
+                                             IReadOnlyList<Int16>? ParameterSets = null);
 
 
     /// <summary>
@@ -331,7 +334,8 @@ internal static class InteropSession
                                    SignatureOk:     evcc.InstalledContractSignatureOk,
                                    Emaid:           evcc.InstalledEmaid,
                                    ContractSubject: subject,
-                                   KeyRecovered:    evcc.InstalledContractKey is not null);
+                                   KeyRecovered:    evcc.InstalledContractKey is not null,
+                                   ParameterSets:   evcc.CertificateParameterSetsOffered);
             }
 
             return new EvccOutcome(evcc.Exchanges, evcc.AuthorizationMode, evcc.MeteringReceiptsSent,

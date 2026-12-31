@@ -962,11 +962,25 @@ A car without a contract is the one that needs one, and it does not need EIM to 
 pays with what it was given. `-20` is different: there the installation comes before the choice of payment, so a car may
 install and pay externally.
 
-`[V2G2-551]` does not make the request depend on the certificate service having been selected. EVerest's `Evse15118D20`
-reads it that way too, and its source names the ISO 15118-4 test case that expects it. Our station still asks for the
-selection ([open work](open-work.md)).
+**Before it selects the service, the car asks what it does.**
 
-([run](interop-runs/2026-12-31-everest-2026.10.1-iso2-install-by-contract/notes.md))
+- **`[V2G2-422]`, `[V2G2-489]`**: a car that intends to use a service of the `ServiceList` sends `ServiceDetailReq` first.
+- **`[V2G2-428]`**: for the certificate service the answer names parameter set 1, installation, and 2, update.
+- **`[V2G2-432]`, `[V2G2-433]`**: the car selects a pair of service and parameter set it was given before; any other the
+  station refuses with `FAILED_ServiceSelectionInvalid`.
+- **`[V2G2-496]`, `[V2G2-497]`**: the request follows if the answer says that this station installs, or updates.
+
+So the set comes from the answer. Our cars took 1 and 2 for granted until 2026-12-31. If the set they need is not named,
+they now leave the service alone and pay with the contract they have, or externally.
+
+**The station does not hold the car to it.** `[V2G2-551]` lets the request follow any selection of Contract, whether the
+certificate service was selected or not. EVerest's `Evse15118D20` reads it that way too, and its source names the
+ISO 15118-4 test case that expects it. Our station does the same since 2026-12-31, if it issues contracts at all.
+It still accepts a selection without a previous `ServiceDetailReq`, against the letter of `[V2G2-433]`. Our own cars sent
+none until that day, and refusing them would gain nobody anything.
+
+([paying by contract](interop-runs/2026-12-31-everest-2026.10.1-iso2-install-by-contract/notes.md),
+[asking first](interop-runs/2026-12-31-everest-2026.10.1-iso2-service-detail/notes.md))
 
 ### The `-20` clock: whose time, in which unit, and who sets it
 

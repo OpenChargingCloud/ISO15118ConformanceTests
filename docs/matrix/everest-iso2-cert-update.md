@@ -11,10 +11,14 @@ Back to the [interop matrix](../../README.md).
 > ([run](../interop-runs/2026-12-29-everest-2026.10.1-d20-iso2/notes.md)).
 > With our MO backend behind it the update completes: the station offers parameter set 2, relays both messages
 > unchanged, and our car opens the renewed contract's key ([run](../interop-runs/2026-12-29-everest-2026.10.1-station-signatures/notes.md)).
+> Since 2026-12-31 our car also pays with it in the same session. At `EvseV2G`, which still names set 1 alone, it now sees
+> that in the `ServiceDetailRes`, does without the renewal and pays with the contract it has
+> ([run](../interop-runs/2026-12-31-everest-2026.10.1-iso2-service-detail/notes.md)).
 
 **On the wire 2026-08-16, and the gate turned out to be ours.** Their station's certificate service
-advertises **parameter-set-ID 1 only** — `Update` is an explicit `TODO` — so a conformant car, which pairs
-*Update → set 2*, is answered `FAILED_ServiceSelectionInvalid` and never reaches the handler. Ours was one.
+advertises **parameter-set-ID 1 only** — `Update` is an explicit `TODO` — so a car that pairs
+*Update → set 2* without asking first is answered `FAILED_ServiceSelectionInvalid` and never reaches the handler. Ours was
+one.
 
 Their **state table does not pair them**: the state after a Contract selection is
 `WAIT_FOR_PAYMENTDETAILS_CERTINST_CERTUPD` and admits `CertificateUpdateReq` whatever set was named.

@@ -213,9 +213,33 @@ internal static class Iso2MoBackend
             if (authority is null)
                 return (response, signature);
 
+            var (chain, signer, signed) = UnderTheCA(authority, response.ContractSignatureCertChain, signature);
+
+            return (response with { ContractSignatureCertChain = chain, SAProvisioningCertificateChain = signer }, signed);
+
+        }
+
+        protected override (CertificateUpdateResType Response, SignatureType Signature) RenewContract(
+            CertificateUpdateReqType request, X509Certificate2? receiverCertificate)
+        {
+
+            var (response, signature) = base.RenewContract(request, receiverCertificate);
+            if (authority is null)
+                return (response, signature);
+
+            var (chain, signer, signed) = UnderTheCA(authority, response.ContractSignatureCertChain, signature);
+
+            return (response with { ContractSignatureCertChain = chain, SAProvisioningCertificateChain = signer }, signed);
+
+        }
+
+        private static (CertificateChainType Contract, CertificateChainType Signer, SignatureType Signature) UnderTheCA(
+            X509Certificate2Collection authority, CertificateChainType selfSigned, SignatureType signature)
+        {
+
             var ca            = authority.First(certificate => certificate.HasPrivateKey);
             using var caKey   = ca.GetECDsaPrivateKey() ?? throw new InvalidOperationException("the issuing key is not ECDSA.");
-            using var own     = X509CertificateLoader.LoadCertificate(response.ContractSignatureCertChain.Certificate);
+            using var own     = X509CertificateLoader.LoadCertificate(selfSigned.Certificate);
 
             var contract      = new CertificateRequest(own.SubjectName, own.PublicKey, HashAlgorithmName.SHA256);
             contract.CertificateExtensions.Add(new X509BasicConstraintsExtension(false, false, 0, critical: true));
@@ -226,7 +250,7 @@ internal static class Iso2MoBackend
                                                 DateTimeOffset.UtcNow.AddMinutes(-5), DateTimeOffset.UtcNow.AddDays(30),
                                                 RandomNumberGenerator.GetBytes(12));
 
-            var chain         = new CertificateChainType(response.ContractSignatureCertChain.Id, issued.RawData,
+            var chain         = new CertificateChainType(selfSigned.Id, issued.RawData,
                                     new SubCertificatesType([ca.RawData, .. authority.Where (certificate => !certificate.HasPrivateKey).
                                                                                        Select(certificate => certificate.RawData)]));
 
@@ -243,8 +267,7 @@ internal static class Iso2MoBackend
             using var signer  = new CertificateRequest("CN=Contract service (this run)", signKey, HashAlgorithmName.SHA256).
                                     CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5), DateTimeOffset.UtcNow.AddDays(30));
 
-            return (response with { ContractSignatureCertChain     = chain,
-                                    SAProvisioningCertificateChain = new CertificateChainType(null, signer.RawData, null) },
+            return (chain, new CertificateChainType(null, signer.RawData, null),
                     XmlDsigInterop2.Sign(V2GSignature.BuildSignedInfo(digests, includeExiTransform: true), signKey));
 
         }
