@@ -16,6 +16,7 @@
  */
 
 using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
 
 using cloud.charging.open.protocols.ISO15118.StateMachines.Iso2;
 using cloud.charging.open.protocols.ISO15118.StateMachines.Iso20;
@@ -425,6 +426,54 @@ internal static class SignedFrame
                      "Add it here rather than letting the comparison skip it.");
         }
     }
+
+    // ── the contract a -2 session installs ────────────────────────────────
+    //
+    // In -2 the car pays with the contract it was issued two messages earlier, so such a session has two
+    // signers: the identity the car was built with, and the contract. The second is minted anew with every
+    // recording and is in no material file. It is read from the station's answer, never from what the car
+    // sent. The recorded message name decides what is decoded at all: the opening handshake shares its
+    // payload type with -2 and is no -2 document.
+
+    /// <summary>The contract certificate (DER) a -2 station issues in this frame, or <c>null</c>.</summary>
+    public static byte[]? IssuedContract(TraceFrame frame) => frame.Message switch
+    {
+        "CertificateInstallationResType" => ((I2.CertificateInstallationResType) Body2(frame.Bytes)).ContractSignatureCertChain.Certificate,
+        "CertificateUpdateResType"       => ((I2.CertificateUpdateResType)       Body2(frame.Bytes)).ContractSignatureCertChain.Certificate,
+        _                                => null,
+    };
+
+    /// <summary>The public key of that contract, which verifies what the car signs from here on.</summary>
+    public static ECDsa? IssuedContractKey(TraceFrame frame)
+    {
+        if (IssuedContract(frame) is not { } der)
+            return null;
+        using var certificate = X509CertificateLoader.LoadCertificate(der);
+        return certificate.GetECDsaPublicKey();
+    }
+
+    /// <summary>The contract certificate (DER) a -2 car pays with in this frame, or <c>null</c>.</summary>
+    public static byte[]? PresentedContract(TraceFrame frame) => frame.Message is "PaymentDetailsReqType"
+        ? ((I2.PaymentDetailsReqType) Body2(frame.Bytes)).ContractSignatureCertChain.Certificate
+        : null;
+
+    /// <summary>Re-encodes a <c>PaymentDetailsReq</c> with another contract certificate in it.</summary>
+    public static byte[] WithPresentedContract(byte[] frame, byte[] certificate)
+    {
+        var (payloadType, set, decoded) = DecodeWithSet(frame);
+        var message = (I2.V2G_Message) decoded;
+        var details = (I2.PaymentDetailsReqType) message.Body.BodyElement!;
+        return Encode(payloadType, set, message with
+        {
+            Body = new I2.BodyType(details with
+            {
+                ContractSignatureCertChain = details.ContractSignatureCertChain with { Certificate = certificate },
+            }),
+        });
+    }
+
+    private static I2.BodyBaseType Body2(byte[] frame) => ((I2.V2G_Message) Decode(frame)).Body.BodyElement!;
+
 
     private static byte[] Encode(ushort payloadType, MessageSet set, object message)
     {

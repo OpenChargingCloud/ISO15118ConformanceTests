@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+
 using NUnit.Framework;
 
 using cloud.charging.open.protocols.ISO15118.StateMachines;
@@ -67,8 +70,11 @@ internal static class Iso2MoBackend
     /// <param name="protocol">Which protocol the forwarded request is in. The station says so beside the
     /// EXI (<c>iso15118_schema_version</c>), but the bridge carries only the EXI, and the two are not told
     /// apart by their first bytes.</param>
+    /// <param name="issuer">-2 only: the mobility operator's CA the contracts are issued under, with its key,
+    /// and the CAs above it. Null: self-signed, which a station that judges the chain refuses.</param>
     public static async Task<String?> RunOnceAsync(String directory, CancellationToken ct,
-                                                   ProtocolVariant protocol = ProtocolVariant.Iso15118_2)
+                                                   ProtocolVariant protocol = ProtocolVariant.Iso15118_2,
+                                                   X509Certificate2Collection? issuer = null)
     {
 
         Directory.CreateDirectory(directory);
@@ -100,7 +106,7 @@ internal static class Iso2MoBackend
 
         var (responseExi, description) = protocol == ProtocolVariant.Iso15118_20
                                              ? Iso20MoBackend.Answer(exi)
-                                             : Answer(exi);
+                                             : Answer(exi, issuer);
 
         // Printed here and not with the outcome: a session that fails on the answer never gets that far.
         TestContext.Out.WriteLine($"MO backend: {description}");
@@ -118,7 +124,7 @@ internal static class Iso2MoBackend
 
     /// <summary>Issues the contract: decodes the request, drives a station to the provisioning phase and
     /// returns its answer, encoded.</summary>
-    private static (Byte[] Exi, String Description) Answer(Byte[] requestExi)
+    private static (Byte[] Exi, String Description) Answer(Byte[] requestExi, X509Certificate2Collection? issuer)
     {
 
         var request = (V2G_Message) Iso2Codec.DecodeAny(requestExi, out _);
@@ -137,7 +143,7 @@ internal static class Iso2MoBackend
         // session at all.
         var sessionId = request.Header.SessionID;
 
-        var secc = new Secc2(PowerMode.Dc, TimeSpan.FromSeconds(60), TimeProvider.System)
+        var secc = new Issuer(issuer)
         {
             FixedSessionId         = sessionId,
             OfferCertificateService = true,
@@ -148,11 +154,12 @@ internal static class Iso2MoBackend
 
         // Three messages to reach the phase in which a provisioning request is expected. They are
         // synthesized rather than replayed: their station already ran this part of the session with the
-        // real car, and this station exists only to issue the contract.
+        // real car, and this station exists only to issue the contract. Paid by contract, because a
+        // station takes a provisioning request in no other session ([V2G2-551]) — ours included.
         secc.Handle(Wrap(new SessionSetupReqType(new Byte[] { 1 })));
         secc.Handle(Wrap(new ServiceDiscoveryReqType(null, null)));
         secc.Handle(Wrap(new PaymentServiceSelectionReqType(
-                             PaymentOption.ExternalPayment,
+                             PaymentOption.Contract,
                              new SelectedServiceListType(new[]
                              {
                                  new SelectedServiceType(1, null),
@@ -185,6 +192,85 @@ internal static class Iso2MoBackend
             $"{length} EXI bytes back";
 
         return (buffer.AsSpan(0, length).ToArray(), description);
+
+    }
+
+
+    /// <summary>Our station, with the contracts under a mobility operator's CA if there is one.</summary>
+    /// <remarks>
+    /// The contract key and its wrapping stay <see cref="Secc2"/>'s own. The certificate over that key is
+    /// issued again by the CA, and with it change one of the four digests and the signature.
+    /// </remarks>
+    private sealed class Issuer(X509Certificate2Collection? authority)
+        : Secc2(PowerMode.Dc, TimeSpan.FromSeconds(60), TimeProvider.System)
+    {
+
+        protected override (CertificateInstallationResType Response, SignatureType Signature) IssueContract(
+            CertificateInstallationReqType request, X509Certificate2? receiverCertificate)
+        {
+
+            var (response, signature) = base.IssueContract(request, receiverCertificate);
+            if (authority is null)
+                return (response, signature);
+
+            var (chain, signer, signed) = UnderTheCA(authority, response.ContractSignatureCertChain, signature);
+
+            return (response with { ContractSignatureCertChain = chain, SAProvisioningCertificateChain = signer }, signed);
+
+        }
+
+        protected override (CertificateUpdateResType Response, SignatureType Signature) RenewContract(
+            CertificateUpdateReqType request, X509Certificate2? receiverCertificate)
+        {
+
+            var (response, signature) = base.RenewContract(request, receiverCertificate);
+            if (authority is null)
+                return (response, signature);
+
+            var (chain, signer, signed) = UnderTheCA(authority, response.ContractSignatureCertChain, signature);
+
+            return (response with { ContractSignatureCertChain = chain, SAProvisioningCertificateChain = signer }, signed);
+
+        }
+
+        private static (CertificateChainType Contract, CertificateChainType Signer, SignatureType Signature) UnderTheCA(
+            X509Certificate2Collection authority, CertificateChainType selfSigned, SignatureType signature)
+        {
+
+            var ca            = authority.First(certificate => certificate.HasPrivateKey);
+            using var caKey   = ca.GetECDsaPrivateKey() ?? throw new InvalidOperationException("the issuing key is not ECDSA.");
+            using var own     = X509CertificateLoader.LoadCertificate(selfSigned.Certificate);
+
+            var contract      = new CertificateRequest(own.SubjectName, own.PublicKey, HashAlgorithmName.SHA256);
+            contract.CertificateExtensions.Add(new X509BasicConstraintsExtension(false, false, 0, critical: true));
+            contract.CertificateExtensions.Add(new X509KeyUsageExtension(X509KeyUsageFlags.DigitalSignature | X509KeyUsageFlags.KeyAgreement, critical: true));
+            contract.CertificateExtensions.Add(X509AuthorityKeyIdentifierExtension.CreateFromCertificate(ca, true, false));
+
+            using var issued  = contract.Create(ca.SubjectName, X509SignatureGenerator.CreateForECDsa(caKey),
+                                                DateTimeOffset.UtcNow.AddMinutes(-5), DateTimeOffset.UtcNow.AddDays(30),
+                                                RandomNumberGenerator.GetBytes(12));
+
+            var chain         = new CertificateChainType(selfSigned.Id, issued.RawData,
+                                    new SubCertificatesType([ca.RawData, .. authority.Where (certificate => !certificate.HasPrivateKey).
+                                                                                       Select(certificate => certificate.RawData)]));
+
+            var buffer        = new Byte[8192];
+            if (!Iso2Codec.EncodeFragment_ContractSignatureCertChain(chain, buffer, out var length))
+                throw new InvalidOperationException("the contract chain did not encode.");
+
+            var digests       = signature.SignedInfo.Reference.Select(reference => {
+                                    var id = reference.URI![1..];
+                                    return (id, id == chain.Id ? V2GSignature.Digest(buffer.AsSpan(0, length)) : reference.DigestValue);
+                                }).ToList();
+
+            using var signKey = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+            using var signer  = new CertificateRequest("CN=Contract service (this run)", signKey, HashAlgorithmName.SHA256).
+                                    CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5), DateTimeOffset.UtcNow.AddDays(30));
+
+            return (chain, new CertificateChainType(null, signer.RawData, null),
+                    XmlDsigInterop2.Sign(V2GSignature.BuildSignedInfo(digests, includeExiTransform: true), signKey));
+
+        }
 
     }
 

@@ -555,7 +555,13 @@ V2G_INTEROP_PROVISION_CERT=<p12>         # the credential that plays the part, w
 V2G_INTEROP_PROVISION_PASS=<password>
 V2G_INTEROP_PROVISION_EMAID=<emaid>      # `update` only — the message carries it
 V2G_INTEROP_PROVISION_BACKEND=<dir>      # stand in as the MO backend, see below
+V2G_INTEROP_PROVISION_ISSUER=<p12>[:pw]  # the operator's CA with its key, which that backend issues under
 ```
+
+The car needs no `V2G_INTEROP_CONTRACT_CERT` to install: it selects Contract and pays with the contract it was issued.
+`Evse15118D20` judges that contract's chain, so give the backend a CA below an MO root the station has. Without one its
+contracts are self-signed and the station ends the session at `PaymentDetailsReq`
+([`…-iso2-install-by-contract`](../../docs/interop-runs/2026-12-31-everest-2026.10.1-iso2-install-by-contract/notes.md)).
 
 **`…_BACKEND` is what makes the run complete rather than time out.** Their station has no issuer of its
 own: it publishes our EXI over its MQTT interface and waits **4,5 s**. Point this at the directory their
@@ -577,10 +583,10 @@ the station asks. `mo-backend-bridge.sh` knows `DELAY=<s>`, `STATUS=Failed` and 
 clocks cannot show in whose time a car stamps
 ([`…-iso20-secc-time`](../../docs/interop-runs/2026-12-30-everest-2026.10.1-iso20-secc-time/notes.md)).
 
-**`update` needs one more variable, and the reason is worth reading before using it.** Their
-advertisement offers parameter-set-ID **1** only — Update is an explicit `TODO` — so a car pairing
-*Update → set 2*, which is what a conformant one does and what ours does by default, is answered
-`FAILED_ServiceSelectionInvalid` and never reaches their handler. But their **state table does not pair
+**`update` at `EvseV2G` needs one more variable, and the reason is worth reading before using it.** Their
+advertisement offers parameter-set-ID **1** only — Update is an explicit `TODO`. Our car asks for the sets first
+since 2026-12-31, finds no 2, and does without the renewal; before that it selected 2 and was answered
+`FAILED_ServiceSelectionInvalid`. Either way it never reaches their handler. But their **state table does not pair
 them**: the state after a Contract selection is `WAIT_FOR_PAYMENTDETAILS_CERTINST_CERTUPD` and admits
 `CertificateUpdateReq` whatever set was selected.
 

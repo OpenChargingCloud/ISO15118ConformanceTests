@@ -122,7 +122,7 @@ public class EverestInteropTests
         var backendDirectory = InteropEnvironment.Read("V2G_INTEROP_PROVISION_BACKEND");
         var backend = String.IsNullOrEmpty(backendDirectory)
                           ? null
-                          : Iso2MoBackend.RunOnceAsync(backendDirectory, cts.Token, protocol);
+                          : Iso2MoBackend.RunOnceAsync(backendDirectory, cts.Token, protocol, InteropEnvironment.ContractIssuerOrNull());
 
         if (backend is not null)
             TestContext.Out.WriteLine($"MO backend: waiting for a forwarded request in {backendDirectory}");
@@ -217,7 +217,11 @@ public class EverestInteropTests
                          ? $"issued {p.ContractSubject} as {p.Emaid ?? "(no eMAID)"}; "
                          + $"response signature {(p.SignatureOk ? "verified" : "NOT verified")} ([V2G2-891]), "
                          + $"contract key {(p.KeyRecovered ? "recovered and matched" : "NOT recovered")}"
-                         : "the station advertised no certificate service in its ServiceList, so nothing was asked"));
+                         : p.ParameterSets is null
+                               ? "the station offers no certificate service with payment by contract, so nothing was asked"
+                               : $"the station names parameter set(s) {(p.ParameterSets.Count == 0 ? "none" : String.Join(", ", p.ParameterSets))} "
+                               + "for its certificate service and not the one this needs, so nothing was asked")
+                  + (p is { Offered: true, ParameterSets: { } sets } ? $"; parameter set(s) offered: {String.Join(", ", sets)}" : ""));
 
             // Reported, never asserted. A station that answers nothing is the finding rather than a broken
             // run, so this line has to survive into the transcript instead of failing the test — the same
