@@ -71,6 +71,9 @@ namespace ISO15118ConformanceTests.Simulation.Interop;
 ///         provisioning service (see <see cref="ProvisioningSignerOrNull"/>). <c>dev</c> leaves it the
 ///         self-signed identity it makes up. <c>V2G_INTEROP_SIGN_OLDER=1</c> signs in the form used until
 ///         2026-12-28.</description></item>
+///   <item><term><c>V2G_INTEROP_PROVISION_ISSUER</c></term><description><c>&lt;pfx&gt;[:password]</c> — the
+///         mobility operator's CA our -2 contract service issues contracts under, see
+///         <see cref="ContractIssuerOrNull"/>.</description></item>
 ///   <item><term><c>V2G_INTEROP_TARIFF_SIGNER</c></term><description><c>&lt;pfx&gt;[:password]</c> — our
 ///         station signs its tariffs with this key: P-256 for -2, P-521 for -20.</description></item>
 ///   <item><term><c>V2G_INTEROP_NO_PNC</c></term><description><c>1</c> to advertise EIM only (-20).</description></item>
@@ -909,6 +912,21 @@ internal static class InteropEnvironment
                "dev"       => [],
                var spec    => LoadIdentity(spec, "V2G_INTEROP_PROVISION_SIGNER"),
            };
+
+
+    /// <summary>
+    /// The mobility operator's CA under which our -2 contract service (<see cref="Iso2MoBackend"/>) issues:
+    /// <c>V2G_INTEROP_PROVISION_ISSUER=&lt;pfx&gt;[:password]</c>, the CA with its key plus the CAs above it.
+    /// Null: its contracts are self-signed.
+    /// </summary>
+    /// <remarks>
+    /// Since 2026-12-31 our car pays with the contract it was issued in the same session. A station that
+    /// judges the contract chain, as EVerest's <c>Evse15118D20</c> does, has to refuse a self-signed one.
+    /// </remarks>
+    public static X509Certificate2Collection? ContractIssuerOrNull()
+        => Read("V2G_INTEROP_PROVISION_ISSUER") is { Length: > 0 } spec
+               ? LoadIdentity(spec, "V2G_INTEROP_PROVISION_ISSUER")
+               : null;
 
 
     /// <summary>-2 only: our station signs an issued contract as it did until 2026-12-28, over the grammar of

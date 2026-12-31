@@ -122,7 +122,7 @@ public class EverestInteropTests
         var backendDirectory = InteropEnvironment.Read("V2G_INTEROP_PROVISION_BACKEND");
         var backend = String.IsNullOrEmpty(backendDirectory)
                           ? null
-                          : Iso2MoBackend.RunOnceAsync(backendDirectory, cts.Token, protocol);
+                          : Iso2MoBackend.RunOnceAsync(backendDirectory, cts.Token, protocol, InteropEnvironment.ContractIssuerOrNull());
 
         if (backend is not null)
             TestContext.Out.WriteLine($"MO backend: waiting for a forwarded request in {backendDirectory}");

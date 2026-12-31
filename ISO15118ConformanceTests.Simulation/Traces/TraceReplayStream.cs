@@ -59,7 +59,9 @@ public sealed class TraceReplayStream(SessionTrace trace) : Stream
     private ECDsa? signingKey;
 
     /// <summary>The corpus public key, built once. Verification needs a key from outside the frame —
-    /// taking one from the message itself would accept anything a port cared to sign with.</summary>
+    /// taking one from the message itself would accept anything a port cared to sign with. A -2 session that
+    /// installs a contract changes it halfway: from then on the car signs with what the recorded station
+    /// issued, see <see cref="SignedFrame.IssuedContractKey"/>.</summary>
     private ECDsa SigningKey()
     {
         if (signingKey is not null)
@@ -140,6 +142,9 @@ public sealed class TraceReplayStream(SessionTrace trace) : Stream
                      "is substituted, but the signature it actually produced does not verify against the " +
                      "corpus key. The message is right and the signing is not — a wrong key, wrong octets, " +
                      "or a wrong signature encoding.");
+
+            if (SignedFrame.IssuedContractKey(exchange.Response) is { } issued)
+                signingKey = issued;
 
             foreach (var b in exchange.Response.Bytes)
                 readable.Enqueue(b);

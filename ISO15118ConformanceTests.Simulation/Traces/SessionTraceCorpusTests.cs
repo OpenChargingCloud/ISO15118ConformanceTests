@@ -139,6 +139,10 @@ public class SessionTraceCorpusTests
         /// the readability of a re-record's diff for three files, which is why the names are listed
         /// here one by one rather than the whole scenario being waved through.
         /// </para>
+        /// <para>
+        /// In -2 the car presents what it was issued in its PaymentDetailsReq, so that one request differs
+        /// as well. There the recorded contract is put in place of the fresh one, and the rest compared.
+        /// </para>
         /// </remarks>
         IReadOnlyList<string>?                            FreshlyIssuedResponses = null)
     {
@@ -1002,13 +1006,18 @@ public class SessionTraceCorpusTests
         // finds the certificate service in the ServiceList and selects it by id before PaymentDetails,
         // and -20 asks before its first AuthorizationReq. A port that put either in the wrong place
         // would still pass every corpus case.
+        //
+        // The two of -2 pay by contract, and were called iso2-ac-eim-* until 2026-12-31. The car then paid
+        // externally and installed a contract all the same, for which [V2G2-551] has no room. Now it pays
+        // with the contract it gets, so these are also the only sessions here with two signers.
 
-        new("iso2-ac-eim-certinstall", "iso15118-2", "ac",
-            "AC, external payment, and a car carrying only the certificate its manufacturer built it " +
-            "with. It finds the contract-certificate service in the station's ServiceList, selects it " +
-            "by id alongside the charge service, and sends a signed CertificateInstallationReq before " +
-            "PaymentDetails. The answer carries four separately signed elements and a contract private " +
-            "key ECDH-wrapped for the OEM key (§7.9.2.4).",
+        new("iso2-ac-pnc-certinstall", "iso15118-2", "ac",
+            "AC, and a car carrying only the certificate its manufacturer built it with. It finds the " +
+            "contract-certificate service in the station's ServiceList, selects payment by contract and " +
+            "the service by id alongside the charge service, and sends a signed " +
+            "CertificateInstallationReq before PaymentDetails. The answer carries four separately signed " +
+            "elements and a contract private key ECDH-wrapped for the OEM key (§7.9.2.4). The car " +
+            "presents that contract in the next message and signs with its key from there on.",
             async (stream, clock, ct) =>
             {
                 await SapHandshake.RunEvccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
@@ -1033,12 +1042,12 @@ public class SessionTraceCorpusTests
             SignedBy: OemMaterial.Iso2SignKey,
             FreshlyIssuedResponses: ["CertificateInstallationResType"]),
 
-        new("iso2-ac-eim-certupdate", "iso15118-2", "ac",
+        new("iso2-ac-pnc-certupdate", "iso15118-2", "ac",
             "The renewal. Same shape as the installation and a different credential throughout: the " +
             "car presents the contract that is running out, selects parameter set 2 rather than 1, " +
             "and the answer is wrapped for the expiring contract's own key — which is what makes an " +
             "update need no other proof of who is asking. The eMAID comes back unchanged: a renewal " +
-            "renews a contract, it does not issue a different one.",
+            "renews a contract, it does not issue a different one. The car pays with the new one at once.",
             async (stream, clock, ct) =>
             {
                 await SapHandshake.RunEvccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
@@ -1608,11 +1617,28 @@ public class SessionTraceCorpusTests
                     continue;
                 }
 
+                var restored = Restore(fresh, old);
+
+                // The contract that was issued a moment ago, presented. Each side has to present its own.
+                if (scenario.FreshlyIssuedResponses is not null && SignedFrame.PresentedContract(old) is { } oldContract)
+                {
+                    Assert.Multiple(() =>
+                    {
+                        Assert.That(SignedFrame.PresentedContract(fresh),
+                                    Is.EqualTo(SignedFrame.IssuedContract(recorded.Exchanges[i - 1].Response)),
+                                    $"exchange {i}: the car presents another contract than the one it was just issued");
+                        Assert.That(oldContract,
+                                    Is.EqualTo(SignedFrame.IssuedContract(onDisk.Exchanges[i - 1].Response)),
+                                    $"exchange {i}: the recorded car presents another contract than the one it was just issued");
+                    });
+                    restored = SignedFrame.WithPresentedContract(restored, oldContract);
+                }
+
                 // Substitute the recorded random parts back in, then require everything — payload
                 // type, message name, and every other byte — to be identical.
                 var comparable = fresh with
                 {
-                    Frame          = Convert.ToHexString(Restore(fresh, old)).ToLowerInvariant(),
+                    Frame          = Convert.ToHexString(restored).ToLowerInvariant(),
                     Signature      = old.Signature,
                     MeterSignature = old.MeterSignature,
                 };
@@ -2832,7 +2858,7 @@ public class SessionTraceCorpusTests
     [Test]
     public void TheSignatureAwareComparisonActuallyBites(
         [Values("iso2-ac-pnc", "iso20-dc-pnc", "iso20-dc-pnc-meterconfirm",
-                "iso2-ac-eim-certinstall", "iso2-ac-eim-certupdate", "iso20-dc-eim-certinstall")] string name)
+                "iso2-ac-pnc-certinstall", "iso2-ac-pnc-certupdate", "iso20-dc-eim-certinstall")] string name)
     {
 
         var trace  = SessionTrace.ReadFrom(TracePath(name));

@@ -945,6 +945,29 @@ The element is reachable from here since the same day (`Evcc20Base.SupportedServ
 `V2G_INTEROP_SERVICE_IDS`), and what our station made of one is recorded rather than acted on —
 `Secc20Base.SupportedServiceIdsRequestedByEv`, four tests in `Iso20ServiceFilterTests`.
 
+### When a `-2` car may ask for a contract — only when it pays by contract
+
+Read on 2026-12-31. The [run of 2026-08-11](interop-runs/2026-08-11-everest-iso2-cert-install/notes.md) had left it open:
+EVerest's station refused our car's `CertificateInstallationReq` with `FAILED_SequenceError` after the car had selected
+external payment. **They were right, and our car and our station were both wrong.**
+
+- **`[V2G2-551]`**: what may follow `PaymentServiceSelectionRes` depends on the option. Plug and Charge:
+  `PaymentDetailsReq`, `CertificateInstallationReq` or `CertificateUpdateReq`. EIM: `AuthorizationReq`, nothing else.
+- **`[V2G2-500]`, `[V2G2-501]`** for the car and **`[V2G2-554]`, `[V2G2-557]`** for the station: after the installation or
+  the update comes `PaymentDetailsReq`. So the new contract is presented in the same session.
+- **`[V2G2-538]`, `[V2G2-539]`**: any other request is answered `FAILED_SequenceError`, and the session ends.
+- **`[V2G2-891]`, `[V2G2-896]`**: a car discards an issued contract whose signature does not hold.
+
+A car without a contract is the one that needs one, and it does not need EIM to get it. It selects Contract, installs, and
+pays with what it was given. `-20` is different: there the installation comes before the choice of payment, so a car may
+install and pay externally.
+
+`[V2G2-551]` does not make the request depend on the certificate service having been selected. EVerest's `Evse15118D20`
+reads it that way too, and its source names the ISO 15118-4 test case that expects it. Our station still asks for the
+selection ([open work](open-work.md)).
+
+([run](interop-runs/2026-12-31-everest-2026.10.1-iso2-install-by-contract/notes.md))
+
 ### The `-20` clock: whose time, in which unit, and who sets it
 
 - **`[V2G20-1534]`**: the `TimeStamp` of every message header is SECC time in **microseconds**. `MeterInfo.MeterTimestamp`

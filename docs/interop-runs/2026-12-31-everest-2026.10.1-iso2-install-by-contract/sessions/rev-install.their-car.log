@@ -1,0 +1,15 @@
+2026-12-31 02:32:27.998465 [INFO] iso15118_car:Ev  :: Module iso15118_car initialized [2435ms]
+2026-12-31 02:32:28.086797 [INFO] iso15118_car:Ev  :: Ev15118: using the EVCC MAC of interface eth0
+2026-12-31 02:32:28.130308 [INFO] iso15118_car:Ev  :: Ev15118: set_dc_params
+2026-12-31 02:32:35.054311 [INFO] iso15118_car:Ev  :: Ev15118: start_charging requested (DepartureTime 86400 s, EAmount 0 kWh)
+2026-12-31 02:32:35.055003 [INFO] iso15118_car:Ev  :: Ev15118: no Plug&Charge contract stored in /home/ahzf/everest/run/26101-i2/store yet; this session uses the configured contract material
+2026-12-31 02:32:35.069152 [INFO] iso15118_car:Ev  :: Ev15118: connected to SECC
+2026-12-31 02:32:35.255157 [INFO] iso15118_car:Ev  :: Ev15118: selected protocol ISO15118-2-2013
+2026-12-31 02:32:35.255357 [INFO] iso15118_car:Ev  :: EV switched to the ISO15118-2-2013 engine
+2026-12-31 02:32:35.385396 [INFO] iso15118_car:Ev  :: Ev15118: EVSE id DE*ABC*E1
+2026-12-31 02:32:35.385492 [INFO] iso15118_car:Ev  :: ISO 15118-2 session established, EVSEID DE*ABC*E1
+2026-12-31 02:32:36.088329 [INFO] iso15118_car:Ev  :: Ev15118: Plug&Charge contract installed for eMAID DEVANC00000001, stored in /home/ahzf/everest/run/26101-i2/store
+2026-12-31 02:32:55.272122 [INFO] iso15118_car:Ev  :: Ev15118: session stopped
+2026-12-31 02:32:57.521584 [INFO] manager          :: SIGTERM of child: iso15118_car (pid: 315405) succeeded.
+2026-12-31 02:32:57.530862 [INFO] manager          :: Module iso15118_car (pid 315405) shutdown [12ms] with status: signal=15
+2026-12-31 02:32:57.531243 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) api_sink (signal=15) auth (signal=15) energy_manager (signal=15) ev_api (signal=15) ev_manager (signal=15) evse_security (signal=15) grid_connection_point (signal=15) slac (signal=15) powersupply_dc (signal=15) token_validator (signal=15) evse_manager (signal=15) yeti_driver (signal=15) imd (signal=15) error_history (signal=15) iso15118_charger (signal=15) token_provider (signal=15) iso15118_car (signal=15)

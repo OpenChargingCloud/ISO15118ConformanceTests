@@ -1,0 +1,5 @@
+bridge: subscribing to everest/modules/iso15118_charger/impl/extensions/var/iso15118_certificate_request
+bridge: exchange directory /home/ahzf/everest/run/26101-i2/install-v2g/backend
+bridge: Install, 1068 base64 chars in
+bridge: publishing Accepted, 3768 base64 chars back
+bridge: done

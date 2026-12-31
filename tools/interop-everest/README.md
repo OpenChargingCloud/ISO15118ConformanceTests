@@ -555,7 +555,13 @@ V2G_INTEROP_PROVISION_CERT=<p12>         # the credential that plays the part, w
 V2G_INTEROP_PROVISION_PASS=<password>
 V2G_INTEROP_PROVISION_EMAID=<emaid>      # `update` only — the message carries it
 V2G_INTEROP_PROVISION_BACKEND=<dir>      # stand in as the MO backend, see below
+V2G_INTEROP_PROVISION_ISSUER=<p12>[:pw]  # the operator's CA with its key, which that backend issues under
 ```
+
+The car needs no `V2G_INTEROP_CONTRACT_CERT` for this: it selects Contract and pays with the contract it was issued.
+`Evse15118D20` judges that contract's chain, so give the backend a CA below an MO root the station has. Without one its
+contracts are self-signed and the station ends the session at `PaymentDetailsReq`
+([`…-iso2-install-by-contract`](../../docs/interop-runs/2026-12-31-everest-2026.10.1-iso2-install-by-contract/notes.md)).
 
 **`…_BACKEND` is what makes the run complete rather than time out.** Their station has no issuer of its
 own: it publishes our EXI over its MQTT interface and waits **4,5 s**. Point this at the directory their
