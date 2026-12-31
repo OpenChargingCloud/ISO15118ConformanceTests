@@ -21,6 +21,7 @@ using System.Security.Cryptography.X509Certificates;
 
 using NUnit.Framework;
 
+using cloud.charging.open.protocols.ISO15118.Sap;
 using cloud.charging.open.protocols.ISO15118.StateMachines;
 using cloud.charging.open.protocols.ISO15118.StateMachines.Iso2;
 using cloud.charging.open.protocols.ISO15118.Transport;
@@ -110,7 +111,8 @@ public class Iso2MoBackendTests
                                 CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-1), DateTimeOffset.UtcNow.AddYears(1));
 
         var service = Iso2MoBackend.RunOnceAsync(directory, timeout.Token, issuer: UnderAnOperatorsCA ? [ca] : null);
-        var station = new RelayingStation(directory) { OfferCertificateService = true };
+        // stands for TLS: -2 pays by contract over nothing else ([V2G2-632], [V2G2-633])
+        var station = new RelayingStation(directory) { Transport = TransportSecurity.Tls12OrLower, OfferCertificateService = true };
 
         using var listener = new TcpV2GListener(new IPEndPoint(IPAddress.Loopback, 0));
         var running = Task.Run(async () => {
@@ -122,6 +124,7 @@ public class Iso2MoBackendTests
                                    IPAddress.Loopback.ToString(), IPPort.Parse(listener.LocalEndpoint.Port), ct: timeout.Token);
         var vehicle = new Evcc2(vehicleEnd, PowerMode.Dc, TimeProvider.System, new ImmediateAsyncDelay(), LoopbackTimeouts.PerMessage)
                       {
+                          Transport          = TransportSecurity.Tls12OrLower,
                           CertInstallRequest = new Iso2CertInstallOptions(own.RawData, key, opening, Action, renewal ? "DEVANC00000009" : null)
                       };
 

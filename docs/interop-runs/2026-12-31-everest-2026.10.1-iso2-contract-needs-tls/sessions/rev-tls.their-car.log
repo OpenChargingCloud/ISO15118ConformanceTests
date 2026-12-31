@@ -1,0 +1,14 @@
+2026-12-31 13:28:41.752486 [INFO] iso15118_car:Ev  :: Module iso15118_car initialized [2313ms]
+2026-12-31 13:28:41.858663 [INFO] iso15118_car:Ev  :: Ev15118: using the EVCC MAC of interface eth0
+2026-12-31 13:28:41.906303 [INFO] iso15118_car:Ev  :: Ev15118: set_dc_params
+2026-12-31 13:28:48.761877 [INFO] iso15118_car:Ev  :: Ev15118: start_charging requested (DepartureTime 86400 s, EAmount 0 kWh)
+2026-12-31 13:28:48.762906 [INFO] iso15118_car:Ev  :: Ev15118: this session presents the Plug&Charge contract for eMAID DEVANC00000001 stored in /home/ahzf/everest/run/26101-i2/store
+2026-12-31 13:28:48.771807 [INFO] iso15118_car:Ev  :: Ev15118: connected to SECC
+2026-12-31 13:28:48.877076 [INFO] iso15118_car:Ev  :: Ev15118: selected protocol ISO15118-2-2013
+2026-12-31 13:28:48.877187 [INFO] iso15118_car:Ev  :: EV switched to the ISO15118-2-2013 engine
+2026-12-31 13:28:48.987791 [INFO] iso15118_car:Ev  :: Ev15118: EVSE id DE*ABC*E1
+2026-12-31 13:28:48.987859 [INFO] iso15118_car:Ev  :: ISO 15118-2 session established, EVSEID DE*ABC*E1
+2026-12-31 13:29:08.253540 [INFO] iso15118_car:Ev  :: Ev15118: session stopped
+2026-12-31 13:29:10.664106 [INFO] manager          :: SIGTERM of child: iso15118_car (pid: 497285) succeeded.
+2026-12-31 13:29:10.683065 [INFO] manager          :: Module iso15118_car (pid 497285) shutdown [21ms] with status: signal=15
+2026-12-31 13:29:10.699588 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api (signal=15) api_sink (signal=15) auth (signal=15) energy_manager (signal=15) error_history (signal=15) ev_manager (signal=15) iso15118_car (signal=15) slac (signal=15) iso15118_charger (signal=15) evse_manager (signal=15) evse_security (signal=15) imd (signal=15) grid_connection_point (signal=15) ev_api (signal=15) token_validator (signal=15) yeti_driver (signal=15) token_provider (signal=15) powersupply_dc (signal=15)

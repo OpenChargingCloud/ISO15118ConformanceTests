@@ -467,7 +467,7 @@ backlog is that half of it turns out not to have been work.
   with the certificate service, and pays with the contract it was just issued. The station lists the service only beside
   Contract, and refuses the request in any other session. Live at EVerest 2026.10.1, both station modules
   ([run](interop-runs/2026-12-31-everest-2026.10.1-iso2-install-by-contract/notes.md)).
-- **Three gaps beside it, found while reading. Two fixed the same day, one open.**
+- ~~**Three gaps beside it, found while reading.**~~ All fixed the same day.
   - ~~`[V2G2-422]`, `[V2G2-496]`: none of our three `-2` cars sent `ServiceDetailReq` before it selected the certificate
     service.~~ They do, and take the parameter set from the answer. If the station does not name the one they need, they
     pay with the contract they have, or externally. That matters at `EvseV2G`, which only installs: a car that wanted to
@@ -475,8 +475,11 @@ backlog is that half of it turns out not to have been work.
     ([run](interop-runs/2026-12-31-everest-2026.10.1-iso2-service-detail/notes.md)).
   - ~~Our station took the request only if the car also selected the certificate service.~~ `[V2G2-551]` has no such
     condition, and our station has none any more, as long as it issues contracts.
-  - **Open:** `[V2G2-632]` to `[V2G2-637]`: contract payment and the certificate service belong to TLS sessions, on both
-    sides. `Evcc2` and `Secc2` do not know their transport and do not enforce it.
+  - ~~`[V2G2-632]` to `[V2G2-637]`: contract payment and the certificate service belong to TLS sessions, on both sides, and
+    ours did not enforce it.~~ They do, in C#, Kotlin and Swift
+    ([the clauses](normative-basis.md#a--2-contract-needs-tls--on-both-sides-whatever-the-other-one-does),
+    [run](interop-runs/2026-12-31-everest-2026.10.1-iso2-contract-needs-tls/notes.md)). One case is left: a session paid
+    externally that is paused over TLS can be rejoined over plain TCP at our station (`[V2G2-640]`).
 - ~~**On a `-2` resume our station offers too much, and our car looks too little.**~~ **Fixed 2026-12-29**, the day
   it was found against EVerest
   ([run](interop-runs/2026-12-29-everest-2026.10.1-iso2-pause-resume/notes.md#three-gaps-of-ours-fixed-the-same-day)).

@@ -112,7 +112,9 @@ public class Iso2PauseResumeTests
             using var socket = await listener.AcceptAsync(cts.Token);
             await SapHandshake.RunSeccSideAsync(socket, ProtocolVariant.Iso15118_2, cts.Token, PowerMode.Ac);
             return await InteropSession.RunSeccAsync(socket, ProtocolVariant.Iso15118_2, PowerMode.Ac, cts.Token,
-                                                     resume: stationKeeps);
+                                                     resume: stationKeeps,
+                                                     // both options are on offer over TLS only ([V2G2-632])
+                                                     transport: TransportSecurity.Tls12OrLower);
         }, cts.Token);
 
         using var car = await TcpV2GClient.ConnectAsync(IPAddress.Loopback.ToString(),

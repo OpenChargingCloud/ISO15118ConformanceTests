@@ -94,6 +94,11 @@ public class SessionTraceCorpusTests
 
     private static readonly TimeSpan SeccSequenceTimeout = TimeSpan.FromSeconds(60);
 
+    /// <summary>What the -2 stations are told they run over. The recording takes the frames off a plain socket,
+    /// and what they hold is a session over TLS: both payment options on offer, which [V2G2-632] allows there
+    /// and nowhere else. The car needs no telling, it sees only the recorder.</summary>
+    private const TransportSecurity RecordedTransport = TransportSecurity.Tls12OrLower;
+
 
     /// <summary>One recordable session. Both sides are spelled out as delegates because the recorder needs
     /// to drive the EVCC over a stream of its choosing — a socket when recording, a file when replaying —
@@ -217,6 +222,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
                 await new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
                           { FixedSessionId    = RecordedSessionId,
+                            Transport         = RecordedTransport,
                             FixedGenChallenge = RecordedGenChallenge,
                             Backend           = backend }.RunAsync(stream, ct);
             }),
@@ -235,6 +241,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Dc);
                 await new Secc2(PowerMode.Dc, SeccSequenceTimeout, clock)
                           { FixedSessionId    = RecordedSessionId,
+                            Transport         = RecordedTransport,
                             FixedGenChallenge = RecordedGenChallenge,
                             Backend           = backend }.RunAsync(stream, ct);
             }),
@@ -261,6 +268,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Dc);
                 await new Secc2(PowerMode.Dc, SeccSequenceTimeout, clock)
                           { FixedSessionId    = RecordedSessionId,
+                            Transport         = RecordedTransport,
                             FixedGenChallenge = RecordedGenChallenge,
                             Backend           = backend }.RunAsync(stream, ct);
             }),
@@ -281,6 +289,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Dc);
                 await new Secc2(PowerMode.Dc, SeccSequenceTimeout, clock)
                           { FixedSessionId    = RecordedSessionId,
+                            Transport         = RecordedTransport,
                             FixedGenChallenge = RecordedGenChallenge,
                             Backend           = backend }.RunAsync(stream, ct);
             }),
@@ -640,6 +649,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
                 await new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
                           { FixedSessionId    = RecordedSessionId,
+                            Transport         = RecordedTransport,
                             FixedGenChallenge = RecordedGenChallenge,
                             Backend           = backend }.RunAsync(stream, ct);
             }),
@@ -698,6 +708,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
                 await new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
                           { FixedSessionId    = RecordedSessionId,
+                            Transport         = RecordedTransport,
                             FixedGenChallenge = RecordedGenChallenge,
                             InstalledMeter    = Meter(clock),
                             Backend           = backend }.RunAsync(stream, ct);
@@ -733,6 +744,7 @@ public class SessionTraceCorpusTests
                 using var signKey = TariffSignatureCorpusTests.TariffKey();
                 await new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
                           { FixedSessionId    = RecordedSessionId,
+                            Transport         = RecordedTransport,
                             FixedGenChallenge = RecordedGenChallenge,
                             TariffSignKey     = signKey,
                             Backend           = backend }.RunAsync(stream, ct);
@@ -819,6 +831,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
                 await new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
                           { FixedSessionId    = RecordedSessionId,
+                            Transport         = RecordedTransport,
                             FixedGenChallenge = RecordedGenChallenge,
                             Backend           = backend }.RunAsync(stream, ct);
             },
@@ -852,6 +865,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
                 await new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
                           { FixedSessionId    = RecordedSessionId,
+                            Transport         = RecordedTransport,
                             FixedGenChallenge = RecordedGenChallenge,
                             InstalledMeter    = Meter(clock),
                             Backend           = backend }.RunAsync(stream, ct);
@@ -889,6 +903,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
                 await new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
                           { FixedSessionId                = RecordedSessionId,
+                            Transport                     = RecordedTransport,
                             FixedGenChallenge             = RecordedGenChallenge,
                             DemandReceiptWithoutMeterInfo = true,
                             Backend                       = backend }.RunAsync(stream, ct);
@@ -920,6 +935,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
                 await new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
                           { FixedSessionId                = RecordedSessionId,
+                            Transport                     = RecordedTransport,
                             FixedGenChallenge             = RecordedGenChallenge,
                             InstalledMeter                = Meter(clock),
                             DemandReceiptWithoutMeterInfo = true,
@@ -1035,6 +1051,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
                 await new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
                           { FixedSessionId          = RecordedSessionId,
+                            Transport               = RecordedTransport,
                             FixedGenChallenge       = RecordedGenChallenge,
                             OfferCertificateService = true,
                             Backend                 = backend }.RunAsync(stream, ct);
@@ -1067,6 +1084,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
                 await new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
                           { FixedSessionId          = RecordedSessionId,
+                            Transport               = RecordedTransport,
                             FixedGenChallenge       = RecordedGenChallenge,
                             OfferCertificateService = true,
                             Backend                 = backend }.RunAsync(stream, ct);
@@ -1139,6 +1157,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
                 await new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
                           { FixedSessionId    = RecordedSessionId,
+                            Transport         = RecordedTransport,
                             FixedGenChallenge = RecordedGenChallenge,
                             Backend           = backend }.RunAsync(stream, ct);
             }),
@@ -1166,6 +1185,7 @@ public class SessionTraceCorpusTests
                 await SapHandshake.RunSeccSideAsync(stream, ProtocolVariant.Iso15118_2, ct, PowerMode.Ac);
                 var secc = new Secc2(PowerMode.Ac, SeccSequenceTimeout, clock)
                            { FixedSessionId    = RecordedSessionId,
+                             Transport         = RecordedTransport,
                              FixedGenChallenge = RecordedGenChallenge,
                              Backend           = backend };
                 secc.OfferResume(new ResumableSession(RecordedSessionId, Binding: null, EnergyServiceId: 0,

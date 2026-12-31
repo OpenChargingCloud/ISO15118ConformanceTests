@@ -1,0 +1,15 @@
+2026-12-31 13:28:03.362682 [INFO] iso15118_car:Ev  :: Module iso15118_car initialized [2359ms]
+2026-12-31 13:28:03.450125 [INFO] iso15118_car:Ev  :: Ev15118: using the EVCC MAC of interface eth0
+2026-12-31 13:28:03.474057 [INFO] iso15118_car:Ev  :: Ev15118: set_dc_params
+2026-12-31 13:28:10.309790 [INFO] iso15118_car:Ev  :: Ev15118: start_charging requested (DepartureTime 86400 s, EAmount 0 kWh)
+2026-12-31 13:28:10.310286 [INFO] iso15118_car:Ev  :: Ev15118: no Plug&Charge contract stored in /home/ahzf/everest/run/26101-i2/store yet; this session uses the configured contract material
+2026-12-31 13:28:10.322920 [INFO] iso15118_car:Ev  :: Ev15118: connected to SECC
+2026-12-31 13:28:10.500360 [INFO] iso15118_car:Ev  :: Ev15118: selected protocol ISO15118-2-2013
+2026-12-31 13:28:10.500498 [INFO] iso15118_car:Ev  :: EV switched to the ISO15118-2-2013 engine
+2026-12-31 13:28:10.613256 [INFO] iso15118_car:Ev  :: Ev15118: EVSE id DE*ABC*E1
+2026-12-31 13:28:10.613348 [INFO] iso15118_car:Ev  :: ISO 15118-2 session established, EVSEID DE*ABC*E1
+2026-12-31 13:28:11.130103 [INFO] iso15118_car:Ev  :: Ev15118: Plug&Charge contract installed for eMAID DEVANC00000001, stored in /home/ahzf/everest/run/26101-i2/store
+2026-12-31 13:28:30.290469 [INFO] iso15118_car:Ev  :: Ev15118: session stopped
+2026-12-31 13:28:32.629724 [INFO] manager          :: SIGTERM of child: iso15118_car (pid: 496943) succeeded.
+2026-12-31 13:28:32.639763 [INFO] manager          :: Module iso15118_car (pid 496943) shutdown [13ms] with status: signal=15
+2026-12-31 13:28:32.640306 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api_sink (signal=15) auth (signal=15) energy_manager (signal=15) error_history (signal=15) ev_api (signal=15) ev_manager (signal=15) evse_security (signal=15) grid_connection_point (signal=15) imd (signal=15) iso15118_charger (signal=15) slac (signal=15) token_provider (signal=15) token_validator (signal=15) yeti_driver (signal=15) api (signal=15) powersupply_dc (signal=15) evse_manager (signal=15) iso15118_car (signal=15)

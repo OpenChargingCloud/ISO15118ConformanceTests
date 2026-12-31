@@ -1,0 +1,138 @@
+2026-12-31 13:27:16.696031 [WARN] iso15118_charge void module::EvseV2G::init() :: DEPRECATED MODULE
+  migration guide : Migrate from EvseV2G and IsoMux to Evse15118D20
+2026-12-31 13:27:16.696631 [INFO] iso15118_charge  :: Module iso15118_charger initialized [2364ms]
+2026-12-31 13:27:16.841875 [INFO] iso15118_charge  :: TCP server on eth0 is listening on port [fe80::215:5dff:fe9a:e660%2]:61341
+2026-12-31 13:27:16.841938 [INFO] iso15118_charge  :: TLS server on eth0 is listening on port [fe80::215:5dff:fe9a:e660%2]:64109
+2026-12-31 13:27:16.995544 [INFO] iso15118_charge  :: SDP socket setup succeeded
+2026-12-31 13:27:17.114274 [INFO] iso15118_charge  :: Ignoring bidirectional SupportedEnergyTransferMode
+2026-12-31 13:27:31.605442 [INFO] iso15118_charge  :: SDP dlink_ready set to true
+2026-12-31 13:27:32.423125 [INFO] iso15118_charge  :: Received packet from [fe80::215:5dff:fe9a:e660]:15119 with security 0x00 and protocol 0x00
+2026-12-31 13:27:32.423190 [INFO] iso15118_charge  :: SDP requested TLS, announcing TLS
+2026-12-31 13:27:32.423293 [INFO] iso15118_charge  :: sendto([fe80::215:5dff:fe9a:e660]:15119) succeeded
+2026-12-31 13:27:36.415630 [INFO] iso15118_charge  :: Incoming TLS connection
+2026-12-31 13:27:36.424051 [INFO] iso15118_charge  :: V2G TCP/TLS connection established, SDP communication setup timeout cancelled
+2026-12-31 13:27:36.435486 [ERRO] iso15118_charge void {anonymous}::log_handler(openssl::log_level_t, const std::string&) :: OcspCache::lookup: not in cache: c88bbd7d29d418d4a935d1b6f5ffce310fafdeca
+2026-12-31 13:27:36.571047 [INFO] iso15118_charge  :: Handling SupportedAppProtocolReq
+2026-12-31 13:27:36.571742 [INFO] iso15118_charge  :: Protocol negotiation was successful. Selected protocol is ISO15118
+2026-12-31 13:27:36.573516 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SupportedAppProtocolReq
+2026-12-31 13:27:36.573941 [INFO] evse_manager:Ev  :: EVSE ISO V2G SupportedAppProtocolRes
+2026-12-31 13:27:36.645792 [INFO] iso15118_charge  :: SessionSetupReq.EVCCID: AB:CD:EF:01:02:03
+2026-12-31 13:27:36.645901 [INFO] iso15118_charge  :: No session_id found or not equal to the id from the preceding v2g session. Generating random session id.
+2026-12-31 13:27:36.645915 [INFO] iso15118_charge  :: Created new session with id 0x4bf228841bd37e17
+2026-12-31 13:27:36.647492 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SessionSetupReq
+2026-12-31 13:27:36.752446 [INFO] evse_manager:Ev  :: EVSE ISO V2G SessionSetupRes
+2026-12-31 13:27:36.798192 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G ServiceDiscoveryReq
+2026-12-31 13:27:36.854299 [INFO] evse_manager:Ev  :: EVSE ISO V2G ServiceDiscoveryRes
+2026-12-31 13:27:36.866804 [INFO] iso15118_charge  :: SelectedPaymentOption: Contract
+2026-12-31 13:27:36.898071 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G PaymentServiceSelectionReq
+2026-12-31 13:27:36.966304 [INFO] evse_manager:Ev  :: EVSE ISO V2G PaymentServiceSelectionRes
+2026-12-31 13:27:37.010658 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G PaymentDetailsReq
+2026-12-31 13:27:37.067226 [INFO] evse_manager:Ev  :: EVSE ISO V2G PaymentDetailsRes
+2026-12-31 13:27:37.110432 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-31 13:27:37.179477 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-31 13:27:37.309962 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-31 13:27:37.355344 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-31 13:27:37.398043 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-31 13:27:37.411793 [INFO] auth:Auth        :: Providing authorization to evse#1
+2026-12-31 13:27:37.486140 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-31 13:27:37.550150 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G AuthorizationReq
+2026-12-31 13:27:37.551034 [INFO] evse_manager:Ev  :: EVSE IEC PnC Authorization received
+2026-12-31 13:27:37.635018 [INFO] evse_manager:Ev  :: EVSE ISO V2G AuthorizationRes
+2026-12-31 13:27:37.639028 [INFO] iso15118_charge  :: Parameter-phase started
+2026-12-31 13:27:37.639753 [INFO] iso15118_charge  :: Selected energy transfer mode: DC_extended
+2026-12-31 13:27:37.678565 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G ChargeParameterDiscoveryReq
+2026-12-31 13:27:37.753601 [INFO] evse_manager:Ev  :: EVSE ISO V2G ChargeParameterDiscoveryRes
+2026-12-31 13:27:37.754116 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:37.849031 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:37.905450 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:38.021916 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:38.065999 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:38.155837 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:38.208926 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:38.342094 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:38.386050 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:38.458468 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:38.550180 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:38.681633 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:38.682368 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:38.784158 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:38.830508 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:38.917904 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:38.967473 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:39.065121 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:39.116758 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:39.215034 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:39.310088 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:39.366242 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:39.419613 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:39.530039 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:39.574230 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:39.710190 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:39.754139 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:39.819142 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:39.872694 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:39.971509 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:40.058118 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:40.122641 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:40.176628 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:40.313957 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:40.358014 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:40.426586 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:40.480107 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:40.581519 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:40.632611 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:40.756364 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:40.802216 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:40.890210 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:40.978000 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:41.066026 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:41.110139 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:41.187353 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:41.321861 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:41.366126 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:41.409873 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:41.490250 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:41.577954 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:41.642636 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:41.696503 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:41.802051 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:41.848774 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:41.947658 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:42.077878 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:42.165742 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:42.166186 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:42.254218 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:42.342160 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:42.473742 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:42.474270 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:42.561996 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:42.609982 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:42.703412 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:42.798423 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CableCheckReq
+2026-12-31 13:27:42.854964 [INFO] iso15118_charge  :: Precharge-phase started
+2026-12-31 13:27:42.855475 [INFO] evse_manager:Ev  :: EVSE ISO V2G CableCheckRes
+2026-12-31 13:27:42.856654 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G PreChargeReq
+2026-12-31 13:27:42.990031 [INFO] evse_manager:Ev  :: EVSE ISO V2G PreChargeRes
+2026-12-31 13:27:42.990437 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G PowerDeliveryReq
+2026-12-31 13:27:43.082398 [INFO] evse_manager:Ev  :: EVSE ISO V2G PowerDeliveryRes
+2026-12-31 13:27:43.082957 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CurrentDemandReq
+2026-12-31 13:27:43.213752 [INFO] evse_manager:Ev  :: EVSE ISO V2G CurrentDemandRes
+2026-12-31 13:27:43.214491 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CurrentDemandReq
+2026-12-31 13:27:43.358273 [INFO] evse_manager:Ev  :: EVSE ISO V2G CurrentDemandRes
+2026-12-31 13:27:43.401799 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G CurrentDemandReq
+2026-12-31 13:27:43.463338 [INFO] evse_manager:Ev  :: EVSE ISO V2G CurrentDemandRes
+2026-12-31 13:27:46.514386 [WARN] iso15118_charge void dlog_func(dloglevel_t, const char*, int, const char*, const char*, ...) :: Contactor not reported open within 3000 ms, sending the PowerDeliveryRes anyway
+2026-12-31 13:27:46.514728 [INFO] iso15118_charge  :: Response message (type 14) sent after 3001 ms, 3000 ms of it waiting for another module
+2026-12-31 13:27:46.516187 [INFO] iso15118_charge  :: Welding-phase started
+2026-12-31 13:27:46.558296 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G PowerDeliveryReq
+2026-12-31 13:27:46.558668 [INFO] evse_manager:Ev  :: EVSE ISO V2G PowerDeliveryRes
+2026-12-31 13:27:47.282482 [INFO] iso15118_charge  :: Response message (type 16) sent after 766 ms, 766 ms of it waiting for another module
+2026-12-31 13:27:47.326279 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G WeldingDetectionReq
+2026-12-31 13:27:47.326798 [INFO] evse_manager:Ev  :: EVSE ISO V2G WeldingDetectionRes
+2026-12-31 13:27:47.327037 [INFO] evse_manager:Ev  ::                                     CAR ISO V2G SessionStopReq
+2026-12-31 13:27:47.382478 [INFO] iso15118_charge  :: v2g_dispatch_connection exited with 0
+2026-12-31 13:27:47.414338 [INFO] evse_manager:Ev  :: EVSE ISO V2G SessionStopRes
+2026-12-31 13:27:47.507745 [INFO] iso15118_charge  :: SDP dlink_ready set to false
+2026-12-31 13:27:52.755522 [INFO] manager          :: SIGTERM of child: iso15118_charger (pid: 496456) succeeded.
+2026-12-31 13:27:52.767569 [INFO] manager          :: Module iso15118_charger (pid 496456) shutdown [15ms] with status: signal=15
+2026-12-31 13:27:52.769865 [WARN] manager         std::optional<int> Manager::handle_finish_normal_shutdown(RuntimeContext&) :: Modules that did not shut down cleanly: api_sink (signal=15) auth (signal=15) energy_manager (signal=15) error_history (signal=15) ev_manager (signal=15) ev_api (signal=15) api (signal=15) evse_security (signal=15) ovm (signal=15) iso15118_car (signal=15) grid_connection_point (signal=15) token_provider (signal=15) slac (signal=15) imd (signal=15) powersupply_dc (signal=15) yeti_driver (signal=15) iso15118_charger (signal=15) token_validator (signal=15) evse_manager (signal=15)

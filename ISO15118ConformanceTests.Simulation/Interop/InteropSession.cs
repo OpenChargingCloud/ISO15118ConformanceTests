@@ -19,6 +19,7 @@ using System.Security.Cryptography.X509Certificates;
 
 using NUnit.Framework;
 
+using cloud.charging.open.protocols.ISO15118.Sap;
 using cloud.charging.open.protocols.ISO15118.Simulation;
 using cloud.charging.open.protocols.ISO15118.Session;
 using cloud.charging.open.protocols.ISO15118.StateMachines;
@@ -210,6 +211,8 @@ internal static class InteropSession
     /// <param name="resume">-2 only: rejoin this paused session. <c>V2G_INTEROP_RESUME</c>. A -20 resume
     /// also needs the station binding and the selected service, which these two knobs do not carry, so
     /// both are refused there; the EVCC program has <c>--pause-resume</c> for it.</param>
+    /// <param name="transport">-2 only: what is underneath <paramref name="stream"/>. A recorder hides that from
+    /// the car, which pays by contract over TLS only ([V2G2-633]).</param>
     public static async Task<EvccOutcome> RunEvccAsync(Stream stream, ProtocolVariant protocol, PowerMode mode,
                                                        CancellationToken ct, Boolean preferDynamic = false,
                                                        PncEvccOptions? pnc = null, Boolean mcs = false,
@@ -221,7 +224,8 @@ internal static class InteropSession
                                                        Boolean renegotiate = false,
                                                        TimeSpan? ongoingTimeout = null,
                                                        Boolean pause = false,
-                                                       (Byte[] SessionId, Double AlreadyChargedWh)? resume = null)
+                                                       (Byte[] SessionId, Double AlreadyChargedWh)? resume = null,
+                                                       TransportSecurity transport = TransportSecurity.Unknown)
     {
 
         if (mcs)
@@ -260,6 +264,7 @@ internal static class InteropSession
 
             var evcc = new Evcc2(stream, mode, TimeProvider.System, new TaskAsyncDelay(), PerMessageTimeout)
                            {
+                               Transport          = transport,
                                Pnc                = pnc,
                                CertInstallRequest = certificateProvisioning,
                                Renegotiate        = renegotiate,
@@ -470,12 +475,15 @@ internal static class InteropSession
     /// of console logs. This is the knob that makes such a run recordable.
     /// </para></param>
     /// <param name="resume">-2 only: the paused session our station offers to rejoin.</param>
+    /// <param name="transport">-2 only: what is underneath <paramref name="stream"/>. A recorder hides that from
+    /// the station, which offers payment by contract over TLS only ([V2G2-632]).</param>
     public static async Task<SeccOutcome> RunSeccAsync(Stream stream, ProtocolVariant protocol, PowerMode mode,
                                                        CancellationToken ct, Boolean preferDynamic = false,
                                                        Boolean offerPlugAndCharge = true, Boolean mcs = false,
                                                        Action<SeccOutcome>? observed = null,
                                                        Boolean requestRenegotiation = false,
-                                                       ResumableSession? resume = null)
+                                                       ResumableSession? resume = null,
+                                                       TransportSecurity transport = TransportSecurity.Unknown)
     {
 
         if (mcs)
@@ -490,6 +498,7 @@ internal static class InteropSession
                            : new ProvisioningSecc2(mode, SequenceTimeout, TimeProvider.System, signer,
                                                    InteropEnvironment.SignsOlderForm());
 
+            secc.Transport               = transport;
             secc.OfferCertificateService = signer is not null;
             secc.RequestRenegotiation    = requestRenegotiation;
             secc.ContractChainValidator  = InteropEnvironment.ContractRootsOrNull();
