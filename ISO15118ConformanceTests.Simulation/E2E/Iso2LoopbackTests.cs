@@ -38,6 +38,11 @@ namespace ISO15118ConformanceTests.Simulation.E2E
     [TestFixture]
     public class Iso2LoopbackTests
     {
+
+        /// <summary>For the Plug &amp; Charge sessions, which stand for sessions over TLS: -2 pays by contract over
+        /// nothing else ([V2G2-632], [V2G2-633]), and both sides would see that this is a plain socket.</summary>
+        private const TransportSecurity OverTls = TransportSecurity.Tls12OrLower;
+
         [Test]
         public async Task AcSession_RunsToCompletion()
         {
@@ -131,7 +136,8 @@ namespace ISO15118ConformanceTests.Simulation.E2E
             {
                 using var seccStream = await listener.AcceptAsync(cts.Token);
                 await SapHandshake.RunSeccSideAsync(seccStream, ProtocolVariant.Iso15118_2, cts.Token);
-                var secc = new Secc2(PowerMode.Ac, TimeSpan.FromSeconds(60), TimeProvider.System);
+                var secc = new Secc2(PowerMode.Ac, TimeSpan.FromSeconds(60), TimeProvider.System)
+                           { Transport = OverTls };
                 await secc.RunAsync(seccStream, cts.Token);
                 return secc;
             }, cts.Token);
@@ -142,6 +148,7 @@ namespace ISO15118ConformanceTests.Simulation.E2E
 
             var evcc = new Evcc2(evccStream, PowerMode.Ac, TimeProvider.System, new ImmediateAsyncDelay(), LoopbackTimeouts.PerMessage)
             {
+                Transport = OverTls,
                 Pnc = new cloud.charging.open.protocols.ISO15118.StateMachines.Iso20.PncEvccOptions(contract.RawData, new[] { contract.RawData }, contractKey),
             };
             var evccTask = evcc.RunAsync(cts.Token);
@@ -224,6 +231,7 @@ namespace ISO15118ConformanceTests.Simulation.E2E
                 await SapHandshake.RunSeccSideAsync(seccStream, ProtocolVariant.Iso15118_2, cts.Token);
                 var secc = new Secc2(mode, TimeSpan.FromSeconds(60), TimeProvider.System)
                 {
+                    Transport = OverTls,
                     DemandReceiptWithoutMeterInfo = !tamper,
                 };
                 await secc.RunAsync(seccStream, cts.Token);
@@ -236,6 +244,7 @@ namespace ISO15118ConformanceTests.Simulation.E2E
 
             var evcc = new Evcc2(evccStream, mode, TimeProvider.System, new ImmediateAsyncDelay(), LoopbackTimeouts.PerMessage)
             {
+                Transport = OverTls,
                 Pnc = new cloud.charging.open.protocols.ISO15118.StateMachines.Iso20.PncEvccOptions(contract.RawData, new[] { contract.RawData }, contractKey),
                 TamperMeteringReceipt = tamper,
             };

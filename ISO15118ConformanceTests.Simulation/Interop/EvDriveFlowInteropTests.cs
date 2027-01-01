@@ -118,7 +118,8 @@ public class EvDriveFlowInteropTests
                                                             supportedServiceIds: InteropEnvironment.SupportedServiceIds(),
                                                             certificateProvisioning: InteropEnvironment.CertificateProvisioningOrNull(),
                                                             renegotiate: InteropEnvironment.Renegotiate(),
-                                                            ongoingTimeout: InteropEnvironment.OngoingTimeout());
+                                                            ongoingTimeout: InteropEnvironment.OngoingTimeout(),
+                                                            transport: Iso20Transport.Of(socket));
 
             TestContext.Out.WriteLine($"Authorization: {outcome.AuthorizationMode}" +
                                       (outcome.MeteringReceiptsSent > 0
@@ -220,7 +221,8 @@ public class EvDriveFlowInteropTests
 
             var outcome = await InteropSession.RunSeccAsync(stream, protocol, mode, cts.Token, preferDynamic, offerPnc,
                                                             mcs: InteropEnvironment.Mcs(),
-                                                            observed: o => seen = o);
+                                                            observed: o => seen = o,
+                                                            transport: Iso20Transport.Of(socket));
 
             Assert.That(outcome.IsDone, Is.True, "our SECC drove their EV to the terminal session state");
         }

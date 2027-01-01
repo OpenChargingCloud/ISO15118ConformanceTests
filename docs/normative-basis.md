@@ -982,6 +982,32 @@ none until that day, and refusing them would gain nobody anything.
 ([paying by contract](interop-runs/2026-12-31-everest-2026.10.1-iso2-install-by-contract/notes.md),
 [asking first](interop-runs/2026-12-31-everest-2026.10.1-iso2-service-detail/notes.md))
 
+### A `-2` contract needs TLS — on both sides, whatever the other one does
+
+Read on 2026-12-31, clause 7.3.4.
+
+- **`[V2G2-632]`, `[V2G2-633]`**: without TLS the station offers external payment only, and the car accepts nothing else.
+- **`[V2G2-634]`, `[V2G2-635]`**: without TLS neither side uses the Plug and Charge message sets. The certificate service
+  goes with them: installation and update are only possible after the car has selected Contract
+  ([above](#when-a--2-car-may-ask-for-a-contract--only-when-it-pays-by-contract)).
+- **`[V2G2-636]`, `[V2G2-637]`**: value-added services likewise. Neither of our sides has any.
+- **`[V2G2-639]`, `[V2G2-640]`**: without TLS the way of paying does not change, and leaving TLS ends the session.
+
+The car's half stands by itself. A station that offers a contract over plain TCP does not make it allowed.
+
+These IDs come from the revision, and [the caveat](#the--2-caveat-which-matters-more-than-it-looks) applies. The 2019
+manual, which was written against the 2014 edition, says the same in two places: Plug and Charge needs a TLS channel, and
+without one neither it nor the certificate installation works. So the rule is on by default in our stack.
+
+**What our sides do.** They ask the stream: a socket is plain TCP, an `SslStream` is TLS. Any other stream says nothing,
+and then the rule is not applied. Whoever wraps the stream, as our recorder does, states the transport. The Kotlin and
+Swift cars are told by their caller.
+
+**What is left.** `[V2G2-640]` for a session paid externally: pausing it over TLS and rejoining it over plain TCP is
+possible at our station. For a contract it is not, there the station opens a new session.
+
+([run](interop-runs/2026-12-31-everest-2026.10.1-iso2-contract-needs-tls/notes.md))
+
 ### The `-20` clock: whose time, in which unit, and who sets it
 
 - **`[V2G20-1534]`**: the `TimeStamp` of every message header is SECC time in **microseconds**. `MeterInfo.MeterTimestamp`

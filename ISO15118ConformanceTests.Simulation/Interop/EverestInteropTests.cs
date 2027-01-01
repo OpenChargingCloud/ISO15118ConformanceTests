@@ -168,7 +168,8 @@ public class EverestInteropTests
                                                             renegotiate: InteropEnvironment.Renegotiate(),
                                                             ongoingTimeout: ongoing,
                                                             pause: InteropEnvironment.Pause(),
-                                                            resume: InteropEnvironment.Resume());
+                                                            resume: InteropEnvironment.Resume(),
+                                                            transport: Iso20Transport.Of(socket));
 
             // The id is what the next run resumes with, and the code is what that run is about.
             if (outcome.SessionSetupCode is { } setup)
@@ -380,7 +381,8 @@ public class EverestInteropTests
 
             var outcome = await InteropSession.RunSeccAsync(stream, protocol, mode, cts.Token, preferDynamic, offerPnc,
                                                             mcs: InteropEnvironment.Mcs(),
-                                                            requestRenegotiation: InteropEnvironment.RequestRenegotiation());
+                                                            requestRenegotiation: InteropEnvironment.RequestRenegotiation(),
+                                                            transport: Iso20Transport.Of(socket));
 
             ReportWhatOurStationSaw(outcome);
 
@@ -477,7 +479,8 @@ public class EverestInteropTests
             await SapHandshake.RunSeccSideAsync(stream, protocol, ct, mode, transport);
 
             var outcome = await InteropSession.RunSeccAsync(stream, protocol, mode, ct, offerPlugAndCharge: offerPnc,
-                                                            resume: forget ? null : paused);
+                                                            resume: forget ? null : paused,
+                                                            transport: Iso20Transport.Of(socket));
 
             ReportWhatOurStationSaw(outcome);
 

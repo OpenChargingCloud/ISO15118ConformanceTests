@@ -124,7 +124,8 @@ public class TuxEvseInteropTests
                                                             supportedServiceIds: InteropEnvironment.SupportedServiceIds(),
                                                             certificateProvisioning: InteropEnvironment.CertificateProvisioningOrNull(),
                                                             renegotiate: InteropEnvironment.Renegotiate(),
-                                                            ongoingTimeout: InteropEnvironment.OngoingTimeout());
+                                                            ongoingTimeout: InteropEnvironment.OngoingTimeout(),
+                                                            transport: Iso20Transport.Of(socket));
 
             TestContext.Out.WriteLine($"Authorization: {outcome.AuthorizationMode}" +
                                       (outcome.MeteringReceiptsSent > 0
@@ -209,7 +210,8 @@ public class TuxEvseInteropTests
             await SapHandshake.RunSeccSideAsync(stream, protocol, cts.Token, transport: transport);
 
             var outcome = await InteropSession.RunSeccAsync(stream, protocol, mode, cts.Token,
-                                                            mcs: InteropEnvironment.Mcs());
+                                                            mcs: InteropEnvironment.Mcs(),
+                                                            transport: Iso20Transport.Of(socket));
 
             if (outcome.SelectedEnergyServiceId is { } serviceId)
                 TestContext.Out.WriteLine($"Energy transfer service: {serviceId} — their injector's pick.");

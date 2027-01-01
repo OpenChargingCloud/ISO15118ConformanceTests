@@ -93,6 +93,8 @@ namespace ISO15118ConformanceTests.Simulation.E2E
                 await SapHandshake.RunSeccSideAsync(s, ProtocolVariant.Iso15118_2, cts.Token);
                 var secc = new Secc2(PowerMode.Ac, TimeSpan.FromSeconds(60), TimeProvider.System)
                            {
+                               // stands for TLS: -2 pays by contract over nothing else ([V2G2-632], [V2G2-633])
+                               Transport = TransportSecurity.Tls12OrLower,
                                OfferCertificateService = true
                            };
                 await secc.RunAsync(s, cts.Token);
@@ -106,6 +108,7 @@ namespace ISO15118ConformanceTests.Simulation.E2E
             var evcc = new Evcc2(evccStream, PowerMode.Ac, TimeProvider.System,
                                  new ImmediateAsyncDelay(), LoopbackTimeouts.PerMessage)
                        {
+                           Transport = TransportSecurity.Tls12OrLower,
                            CertInstallRequest = new Iso2CertInstallOptions(
                                                     oemDer, signKey, agreement, action,
                                                     Emaid: action == Iso2CertificateAction.Update
