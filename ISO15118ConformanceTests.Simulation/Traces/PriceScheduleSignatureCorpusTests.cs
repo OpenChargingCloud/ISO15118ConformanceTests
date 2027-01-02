@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2026 GraphDefined GmbH <achim.friedland@graphdefined.com>
+ * Copyright (c) 2021-2027 GraphDefined GmbH <achim.friedland@graphdefined.com>
  * This file is part of ISO15118ConformanceTests
  *
  * Licensed under the Affero GPL license, Version 3.0 (the "License");

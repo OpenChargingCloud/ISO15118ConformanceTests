@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2014-2026 GraphDefined GmbH <achim.friedland@graphdefined.com>
+ * Copyright (c) 2014-2027 GraphDefined GmbH <achim.friedland@graphdefined.com>
  * This file is part of ISO15118ConformanceTests <https://github.com/OpenChargingCloud/ISO15118ConformanceTests>
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
